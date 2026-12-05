@@ -2,7 +2,6 @@
 body[data-home-seasonal] .december-eyebrow,
 body[data-home-seasonal] .december-headline,
 body[data-home-seasonal] .december-description,
-body[data-home-seasonal] .december-research,
 body[data-home-seasonal] .december-lights { display: none; }
 body[data-home-seasonal] .home-offer-copy { text-align: center; min-width: 0; }
 body[data-home-seasonal] .home-discount-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 12px 0; color: #fff6e4; font-size: 1rem; }
@@ -21,7 +20,7 @@ body[data-home-seasonal] .featured-promo-row { grid-template-columns: 1fr 1fr; }
 body[data-home-seasonal] .featured-promo-offer { display: block; }
 body[data-home-seasonal] .featured-promo-panel .featured-countdown-card { margin-inline: auto; }
 .december-home-active body[data-home-seasonal] .featured-promo-row {
-  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: '. offer' '. timer' '. notice';
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: '. offer' '. timer';
   align-content: center; gap: 0; min-height: 0; aspect-ratio: 3 / 1; padding: 22px 4% 22px 0;
   background: #05161c; isolation: isolate;
 }
@@ -38,8 +37,6 @@ body[data-home-seasonal] .featured-promo-panel .featured-countdown-card { margin
 .december-home-active body[data-home-seasonal] .home-discount-row { margin: 14px auto 0; padding-top: 11px; border-top: 1px solid #548f80; width: fit-content; max-width: 100%; gap: 22px; font-size: clamp(1rem,1.1vw,1.35rem); }
 .december-home-active body[data-home-seasonal] .home-code-status:empty { min-height: 0; }
 .december-home-active body[data-home-seasonal] .home-code-status:not(:empty) { margin-top: 5px; }
-.december-home-active body[data-home-seasonal] .home-standard-note { display: none; }
-.december-home-active body[data-home-seasonal] .december-research { display: block; grid-area: notice; margin: 8px 0 0; text-align: center; color: #a3b8b9; font: 400 .875rem/1.4 'Manrope',sans-serif; }
 .december-home-active body[data-home-seasonal] .featured-promo-panel { grid-area: timer; margin-top: 20px; }
 .december-home-active body[data-home-seasonal] .featured-countdown-card { padding: 0; max-width: 440px; }
 .december-home-active body[data-home-seasonal] .featured-countdown-title { font-size: clamp(1.2rem,1.65vw,2rem); padding: 0; }
@@ -55,20 +52,20 @@ body[data-home-seasonal] .featured-promo-panel .featured-countdown-card { margin
 .december-home-active body[data-home-seasonal] .site-header-home { overflow: visible; }
 /* Glass bulbs stay anchored to the navigation; only their light gently varies. */
 .december-home-active body[data-home-seasonal] .december-lights {
-  display: flex; position: absolute; inset: auto 3% -17px; height: 19px;
-  justify-content: space-around; border-top: 1px solid #263b2e;
-  box-shadow: 0 -1px 0 #6a7c5d24; pointer-events: none; user-select: none;
+  display: block; position: absolute; inset: auto 3% -11px; height: 20px;
+  pointer-events: none; user-select: none; isolation: isolate;
 }
+body[data-home-seasonal] .december-lights svg { position: absolute; inset: 0; width: 100%; height: 20px; overflow: visible; z-index: -1; }
 body[data-home-seasonal] .december-lights i {
   --tilt: -6deg; --glow-speed: 6.4s; --glow-delay: -1.8s;
-  position: relative; flex: 0 0 7px; width: 7px; height: 13px; margin-top: 3px;
-  border-radius: 45% 45% 50% 50% / 28% 28% 72% 72%; transform: rotate(var(--tilt));
+  position: absolute; left: var(--light-x); top: var(--light-y); width: 8px; height: 13px; margin: 0;
+  border-radius: 45% 45% 50% 50% / 28% 28% 72% 72%; transform: translateX(-50%) rotate(var(--tilt));
   transform-origin: 50% -3px;
   background:
     radial-gradient(ellipse at 35% 25%,#ffffef 0 8%,#fff4cba6 14%,transparent 42%),
     linear-gradient(90deg,#08211a55,transparent 35% 65%,#001d2866),
     radial-gradient(ellipse at 50% 36%,#fff5c9 0 8%,var(--bulb) 48%,#051c2655 100%);
-  box-shadow: inset 1px 0 1px #fff9,inset -1px -2px 2px #00130b66,0 1px 5px var(--bulb);
+  border: 1px solid #ffffff36; box-shadow: inset 1px 0 0 #fff9,inset -1px -1px 0 #00130b66,0 0 2px var(--bulb);
 }
 body[data-home-seasonal] .december-lights i::before {
   content: ''; position: absolute; top: -4px; left: 0; right: 0; height: 5px; border-radius: 2px 2px 0 0;
@@ -76,9 +73,9 @@ body[data-home-seasonal] .december-lights i::before {
   box-shadow: 0 -1px 0 #68735a;
 }
 body[data-home-seasonal] .december-lights i::after {
-  content: ''; position: absolute; left: 50%; top: 50%; width: 35px; height: 40px;
+  content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 24px;
   transform: translate(-50%,-50%); background: radial-gradient(ellipse,var(--bulb),transparent 68%);
-  filter: blur(3px); opacity: .46; pointer-events: none;
+  opacity: .22; pointer-events: none;
 }
 .december-home-active body[data-home-seasonal] .december-lights i::after {
   animation: jonezie-december-glow var(--glow-speed) ease-in-out var(--glow-delay) infinite;
@@ -88,13 +85,12 @@ body[data-home-seasonal] .december-lights i:nth-child(5n+2) { --bulb: #ffd275; -
 body[data-home-seasonal] .december-lights i:nth-child(5n+3) { --bulb: #8ed17b; --glow-delay: -4.4s; --tilt: -3deg; }
 body[data-home-seasonal] .december-lights i:nth-child(5n+4) { --bulb: #8cb8ff; --glow-speed: 7.8s; --glow-delay: -.7s; --tilt: 5deg; }
 body[data-home-seasonal] .december-lights i:nth-child(5n) { --bulb: #ff9ac4; --glow-speed: 6.9s; --glow-delay: -3.6s; --tilt: -8deg; }
-body[data-home-seasonal] .december-lights i:nth-child(3n) { margin-top: 4px; }
 @keyframes jonezie-december-glow {
-  0%,100% { opacity: .32; }
-  48% { opacity: .74; }
+  0%,100% { opacity: .14; }
+  48% { opacity: .4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .december-home-active body[data-home-seasonal] .december-lights i::after { animation: none; opacity: .46; }
+  .december-home-active body[data-home-seasonal] .december-lights i::after { animation: none; opacity: .22; }
 }
 @media (min-width: 761px) and (max-width: 1150px) {
   .december-home-active body[data-home-seasonal] .featured-promo-row { aspect-ratio: auto; min-height: 450px; padding-block: 28px; }
@@ -103,9 +99,9 @@ body[data-home-seasonal] .december-lights i:nth-child(3n) { margin-top: 4px; }
 }
 @media (max-width: 760px) {
   .december-home-active body[data-home-seasonal] .featured-promo-row {
-    display: grid; grid-template-columns: 46% minmax(0,1fr); grid-template-areas: '. headline' 'description description' 'discount discount' 'status status' 'timer timer' 'notice notice';
+    display: grid; grid-template-columns: 46% minmax(0,1fr); grid-template-areas: '. headline' 'description description' 'discount discount' 'status status' 'timer timer';
     aspect-ratio: auto; padding: 20px 18px 16px; gap: 0; min-height: 385px;
-    grid-template-rows: minmax(132px,auto) auto auto auto auto auto;
+    grid-template-rows: minmax(132px,auto) auto auto auto auto;
   }
   .december-home-active body[data-home-seasonal] .featured-promo-row::before {
     inset: 0 0 auto; height: 185px; background-size: auto clamp(150px,47.5vw,205px); background-position: 62% top;
@@ -123,25 +119,25 @@ body[data-home-seasonal] .december-lights i:nth-child(3n) { margin-top: 4px; }
   .december-home-active body[data-home-seasonal] .home-code-fallback { grid-column: 1/-1; }
   .december-home-active body[data-home-seasonal] .featured-promo-panel { margin-top: 16px; padding-top: 14px; border-top: 1px solid #37585a; }
   .december-home-active body[data-home-seasonal] .featured-countdown-card {
-    display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-areas: 'title digits' 'message digits'; align-items: center; gap: 5px 8px; max-width: none;
+    display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: 'title' 'kicker' 'digits' 'message'; justify-items: center; align-items: center; gap: 8px; max-width: none;
   }
-  .december-home-active body[data-home-seasonal] .featured-countdown-title { grid-area: title; text-align: left; font-size: 1rem; line-height: 1.2; }
-  .december-home-active body[data-home-seasonal] .featured-countdown-kicker { display: none; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-title { grid-area: title; text-align: center; font-size: 1.1rem; line-height: 1.2; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-kicker { grid-area: kicker; display: flex; width: min(100%,300px); margin: 2px 0 0; gap: 9px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-kicker p { font-size: .75rem; letter-spacing: .1em; white-space: nowrap; }
   .december-home-active body[data-home-seasonal] .featured-countdown-units { grid-area: digits; grid-template-columns: repeat(5,auto); gap: 4px; }
   .december-home-active body[data-home-seasonal] .featured-countdown-unit { min-height: 0; padding: 0; border: 0; background: none; }
-  .december-home-active body[data-home-seasonal] .featured-countdown-unit strong { font-size: clamp(1.25rem,5.3vw,1.7rem); line-height: 1.1; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit strong { font-size: clamp(1.6rem,6.4vw,2rem); line-height: 1.1; }
   .december-home-active body[data-home-seasonal] .featured-countdown-unit span { font-size: .875rem; letter-spacing: .03em; margin-top: 2px; }
   .december-home-active body[data-home-seasonal] .featured-countdown-separator { font-size: 1.25rem; align-self: start; }
-  .december-home-active body[data-home-seasonal] .featured-countdown-message { grid-area: message; justify-content: flex-start; margin: 0; font-size: .875rem; letter-spacing: 0; text-transform: none; line-height: 1.35; text-align: left; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-message { grid-area: message; justify-content: center; margin: 1px 0 0; font-size: .875rem; letter-spacing: 0; text-transform: none; line-height: 1.35; text-align: center; }
   .december-home-active body[data-home-seasonal] .featured-countdown-message::before,
   .december-home-active body[data-home-seasonal] .featured-countdown-message::after { display: none; }
-  .december-home-active body[data-home-seasonal] .december-research { margin-top: 12px; }
   .december-home-active body[data-home-seasonal] .december-lights i:nth-child(even) { display: none; }
 }
 @media (max-width: 350px) {
   .december-home-active body[data-home-seasonal] .featured-promo-row { padding-inline: 12px; }
   .december-home-active body[data-home-seasonal] .december-eyebrow { font-size: .875rem; letter-spacing: .04em; }
-  .december-home-active body[data-home-seasonal] .featured-countdown-card { grid-template-columns: 1fr; grid-template-areas: 'title' 'message' 'digits'; gap: 8px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-card { grid-template-columns: 1fr; grid-template-areas: 'title' 'kicker' 'digits' 'message'; gap: 8px; }
   .december-home-active body[data-home-seasonal] .featured-countdown-title,
   .december-home-active body[data-home-seasonal] .featured-countdown-message { text-align: center; justify-content: center; }
 }
