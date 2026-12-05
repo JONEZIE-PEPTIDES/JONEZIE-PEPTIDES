@@ -31,12 +31,12 @@ function storefront(url = 'https://www.jonezielabs.com/checkout.html') {
   return { context, window, input, spans };
 }
 
-test('VIXEN messaging, card price, and checkout all use 40% with a separate gift announcement', () => {
+test('VIXEN messaging, card price, and checkout use 40% without the retired ticker gift', () => {
   const { context, window, spans } = storefront();
   assert.equal(window.JONEZIE_PROMO.getActivePromo().code, 'VIXEN');
   assert.equal(window.JONEZIE_PROMO.getPromoByCode('vixen').rate, 0.40);
-  assert.equal(spans.filter(span => span.textContent === 'Use code VIXEN for 40% off').length, 4);
-  assert.equal(spans.filter(span => span.textContent === 'Free 10 mL BAC Water with every order').length, 4);
+  assert.equal(spans.filter(span => span.textContent === 'Use code VIXEN for 40% off').length, 8);
+  assert.equal(spans.filter(span => span.textContent === 'Free 10 mL BAC Water with every order').length, 0);
   const source = read('script.js');
   context.parsePrice = value => Number(String(value).replace(/[$,]/g, ''));
   context.escapeHtml = value => String(value);
@@ -92,5 +92,5 @@ test('the ad store keeps its single automatic 40% discount and cannot stack VIXE
   assert.equal(promo.rate, 0.40);
   assert.equal(promo.code, 'FALL40-AUTO');
   assert.equal(input.disabled, true);
-  assert(spans.some(span => span.textContent === 'Free 10 mL BAC Water with every order'));
+  assert(!spans.some(span => span.textContent === 'Free 10 mL BAC Water with every order'));
 });
