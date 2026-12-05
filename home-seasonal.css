@@ -63,7 +63,7 @@ body[data-home-seasonal] .featured-promo-panel .featured-countdown-card { margin
 .december-lights i:nth-child(5n) { --bulb: #ef8ead; }
 @media (min-width: 761px) and (max-width: 1150px) {
   .december-home-active body[data-home-seasonal] .featured-promo-row { aspect-ratio: auto; min-height: 450px; padding-block: 28px; }
-  .december-home-active body[data-home-seasonal] .featured-promo-row::before { background-size: 100% auto; background-position: left center; -webkit-mask-image: linear-gradient(transparent,#000 20%,#000 80%,transparent); mask-image: linear-gradient(transparent,#000 20%,#000 80%,transparent); }
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before { top: 50%; bottom: auto; height: auto; aspect-ratio: 3/1; transform: translateY(-50%); background-size: 100% auto; background-position: left center; -webkit-mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); }
   .december-home-active body[data-home-seasonal] .december-headline { font-size: 2rem; }
 }
 @media (max-width: 760px) {
