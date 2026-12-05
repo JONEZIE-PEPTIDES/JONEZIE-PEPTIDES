@@ -97,6 +97,46 @@ body[data-home-seasonal] .december-lights i:nth-child(5n) { --bulb: #ff9ac4; --g
   .december-home-active body[data-home-seasonal] .featured-promo-row::before { top: 50%; bottom: auto; height: auto; aspect-ratio: 3/1; transform: translateY(-50%); background-size: 100% auto; background-position: left center; -webkit-mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); }
   .december-home-active body[data-home-seasonal] .december-headline { font-size: 2rem; }
 }
+/* Desktop: the offer and cooler form the left group; shipping stays on the right. */
+@media (min-width: 761px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row {
+    grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); grid-template-areas: 'offer timer';
+    align-items: center; padding: 24px 3.2%;
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before {
+    inset: 0 auto 0 27%; width: 39%; height: auto; aspect-ratio: auto; transform: none;
+    background-size: auto 100%; background-position: 28% center;
+    -webkit-mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+    mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-offer {
+    display: grid; grid-template-columns: minmax(0,44%) minmax(0,1fr); align-items: center;
+  }
+  .december-home-active body[data-home-seasonal] .home-offer-copy { text-align: left; max-width: 330px; }
+  .december-home-active body[data-home-seasonal] .december-headline { font-size: clamp(1.8rem,2.6vw,3.05rem); }
+  .december-home-active body[data-home-seasonal] .december-description { margin-left: 0; text-wrap: pretty; }
+  .december-home-active body[data-home-seasonal] .home-discount-row { justify-content: flex-start; margin-left: 0; gap: 12px; }
+  .december-home-active body[data-home-seasonal] .featured-promo-panel { margin-top: 0; padding-left: 24px; border-left: 1px solid #42645c66; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row { grid-template-columns: minmax(0,58fr) minmax(0,42fr); min-height: 530px; }
+  .december-home-active body[data-home-seasonal] .featured-promo-offer { display: block; }
+  .december-home-active body[data-home-seasonal] .home-offer-copy { max-width: none; text-align: center; }
+  .december-home-active body[data-home-seasonal] .december-title-group { max-width: 330px; margin: 0 auto 235px; }
+  .december-home-active body[data-home-seasonal] .december-headline { font-size: 2rem; }
+  .december-home-active body[data-home-seasonal] .december-description { max-width: 320px; margin: 0 auto; font-size: 1rem; }
+  .december-home-active body[data-home-seasonal] .home-discount-row { justify-content: center; margin: 12px auto 0; }
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before {
+    inset: 100px auto auto 0; width: 58%; height: 270px; background-size: auto 270px;
+    background-position: calc(50% + 114px) center;
+    -webkit-mask-image: linear-gradient(transparent,#000 12%,#000 85%,transparent);
+    mask-image: linear-gradient(transparent,#000 12%,#000 85%,transparent);
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-panel { padding-left: 16px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-units { grid-template-columns: repeat(5,auto); gap: 6px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit { min-width: 40px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit strong { font-size: 2rem; }
+}
 @media (max-width: 760px) {
   .december-home-active body[data-home-seasonal] .featured-promo-row {
     display: grid; grid-template-columns: 46% minmax(0,1fr); grid-template-areas: '. headline' 'description description' 'discount discount' 'status status' 'timer timer';
