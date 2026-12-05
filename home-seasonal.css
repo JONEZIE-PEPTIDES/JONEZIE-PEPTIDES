@@ -1,0 +1,183 @@
+/* Scoped to the homepage; the base offer never restores the retired case or water claims. */
+body[data-home-seasonal] .december-eyebrow,
+body[data-home-seasonal] .december-headline,
+body[data-home-seasonal] .december-description,
+body[data-home-seasonal] .december-lights { display: none; }
+body[data-home-seasonal] .home-offer-copy { text-align: center; min-width: 0; }
+body[data-home-seasonal] .home-discount-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 12px 0; color: #fff6e4; font-size: 1rem; }
+body[data-home-seasonal] .home-discount-row[hidden] { display: none; }
+body[data-home-seasonal] .home-code-wrap { position: relative; display: inline-grid; }
+body[data-home-seasonal] .home-copy-code { min-height: 44px; padding: 9px 24px; border: 1px solid #9ed9c7; border-radius: 13px; background: #0b302b; color: #bcf3df; font: 700 1rem/1.3 'Manrope',sans-serif; letter-spacing: .1em; cursor: pointer; }
+body[data-home-seasonal] .home-copy-code:hover { background: #124138; }
+body[data-home-seasonal] .home-copy-code:focus-visible { outline: 3px solid #ff87bd; outline-offset: 5px; }
+body[data-home-seasonal] .home-code-hint { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 .875rem/1.3 'Manrope',sans-serif; padding: 4px 8px; border-radius: 6px; background: #fff6e4; color: #0a2428; opacity: 0; pointer-events: none; }
+body[data-home-seasonal] .home-code-wrap:hover .home-code-hint,
+body[data-home-seasonal] .home-code-wrap:focus-within .home-code-hint { opacity: 1; }
+body[data-home-seasonal] .home-code-status { display: block; min-height: 1.4em; margin: 0; color: #bcf3df; font-size: .875rem; }
+body[data-home-seasonal] .home-code-fallback { display: block; width: 170px; min-height: 44px; margin: 6px auto; text-align: center; color: #fff6e4; background: #0b302b; border: 1px solid #9ed9c7; border-radius: 8px; font: 700 1rem 'Manrope',sans-serif; }
+body[data-home-seasonal] .home-code-fallback[hidden] { display: none; }
+body[data-home-seasonal] .featured-promo-row { grid-template-columns: 1fr 1fr; }
+body[data-home-seasonal] .featured-promo-offer { display: block; }
+body[data-home-seasonal] .featured-promo-panel .featured-countdown-card { margin-inline: auto; }
+.december-home-active body[data-home-seasonal] .featured-promo-row {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: '. offer' '. timer';
+  align-content: center; gap: 0; min-height: 0; aspect-ratio: 3 / 1; padding: 22px 4% 22px 0;
+  background: #05161c; isolation: isolate;
+}
+.december-home-active body[data-home-seasonal] .featured-promo-row::before {
+  inset: 0; z-index: -1; animation: none; opacity: 1;
+  background: url('assets/promos/december-cooler-scene.webp') center / cover no-repeat;
+}
+.december-home-active body[data-home-seasonal] .featured-promo-row::after { inset: auto 0 0; background: #254147; }
+.december-home-active body[data-home-seasonal] .featured-promo-offer { grid-area: offer; max-width: none; }
+.december-home-active body[data-home-seasonal] .home-offer-copy { padding: 0; }
+.december-home-active body[data-home-seasonal] .december-eyebrow { display: block; margin: 0 0 9px; color: #a6e8d5; font: 700 clamp(.875rem,1.05vw,1.1rem)/1.4 'Manrope',sans-serif; letter-spacing: .19em; }
+.december-home-active body[data-home-seasonal] .december-headline { display: block; margin: 0; color: #fff5dd; font: 400 clamp(1.8rem,2.8vw,3.65rem)/1.08 Georgia,'Times New Roman',serif; letter-spacing: -.045em; text-wrap: balance; }
+.december-home-active body[data-home-seasonal] .december-description { display: block; max-width: 43ch; margin: 11px auto 0; color: #fff5e2; font: 400 clamp(1rem,1.14vw,1.45rem)/1.45 'Manrope',sans-serif; text-wrap: balance; }
+.december-home-active body[data-home-seasonal] .home-discount-row { margin: 14px auto 0; padding-top: 11px; border-top: 1px solid #548f80; width: fit-content; max-width: 100%; gap: 22px; font-size: clamp(1rem,1.1vw,1.35rem); }
+.december-home-active body[data-home-seasonal] .home-code-status:empty { min-height: 0; }
+.december-home-active body[data-home-seasonal] .home-code-status:not(:empty) { margin-top: 5px; }
+.december-home-active body[data-home-seasonal] .featured-promo-panel { grid-area: timer; margin-top: 20px; }
+.december-home-active body[data-home-seasonal] .featured-countdown-card { padding: 0; max-width: 440px; }
+.december-home-active body[data-home-seasonal] .featured-countdown-title { font-size: clamp(1.2rem,1.65vw,2rem); padding: 0; }
+.december-home-active body[data-home-seasonal] .featured-countdown-kicker { margin: 17px 0 12px; }
+.december-home-active body[data-home-seasonal] .featured-countdown-kicker p,
+.december-home-active body[data-home-seasonal] .featured-countdown-message { color: #b4c9cc; font-size: clamp(.875rem,.95vw,1.1rem); letter-spacing: .13em; }
+.december-home-active body[data-home-seasonal] .featured-countdown-units { grid-template-columns: minmax(50px,90px) auto minmax(50px,90px) auto minmax(50px,90px); gap: 12px; }
+.december-home-active body[data-home-seasonal] .featured-countdown-unit { min-height: 70px; padding: 9px 5px; background: #0c222b99; }
+.december-home-active body[data-home-seasonal] .featured-countdown-unit strong { font-size: clamp(2rem,2.8vw,3.4rem); color: #ff82ba; }
+.december-home-active body[data-home-seasonal] .featured-countdown-unit span { font-size: .875rem; font-weight: 500; }
+.december-home-active body[data-home-seasonal] .featured-countdown-separator { color: #ff82ba; font-size: 2rem; }
+.december-home-active body[data-home-seasonal] .featured-countdown-message { margin-top: 12px; }
+.december-home-active body[data-home-seasonal] .site-header-home { overflow: visible; }
+/* Glass bulbs stay anchored to the navigation; only their light gently varies. */
+.december-home-active body[data-home-seasonal] .december-lights {
+  display: block; position: absolute; inset: auto 3% -11px; height: 20px;
+  pointer-events: none; user-select: none; isolation: isolate;
+}
+body[data-home-seasonal] .december-lights svg { position: absolute; inset: 0; width: 100%; height: 20px; overflow: visible; z-index: -1; }
+body[data-home-seasonal] .december-lights i {
+  --tilt: -6deg; --glow-speed: 6.4s; --glow-delay: -1.8s;
+  position: absolute; left: var(--light-x); top: var(--light-y); width: 8px; height: 13px; margin: 0;
+  border-radius: 45% 45% 50% 50% / 28% 28% 72% 72%; transform: translateX(-50%) rotate(var(--tilt));
+  transform-origin: 50% -3px;
+  background:
+    radial-gradient(ellipse at 35% 25%,#ffffef 0 8%,#fff4cba6 14%,transparent 42%),
+    linear-gradient(90deg,#08211a55,transparent 35% 65%,#001d2866),
+    radial-gradient(ellipse at 50% 36%,#fff5c9 0 8%,var(--bulb) 48%,#051c2655 100%);
+  border: 1px solid #ffffff36; box-shadow: inset 1px 0 0 #fff9,inset -1px -1px 0 #00130b66,0 0 2px var(--bulb);
+}
+body[data-home-seasonal] .december-lights i::before {
+  content: ''; position: absolute; top: -4px; left: 0; right: 0; height: 5px; border-radius: 2px 2px 0 0;
+  background: repeating-linear-gradient(0deg,#14261c 0 1px,#3b4b38 1px 2px);
+  box-shadow: 0 -1px 0 #68735a;
+}
+body[data-home-seasonal] .december-lights i::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 24px;
+  transform: translate(-50%,-50%); background: radial-gradient(ellipse,var(--bulb),transparent 68%);
+  opacity: .22; pointer-events: none;
+}
+.december-home-active body[data-home-seasonal] .december-lights i::after {
+  animation: jonezie-december-glow var(--glow-speed) ease-in-out var(--glow-delay) infinite;
+}
+body[data-home-seasonal] .december-lights i:nth-child(5n+1) { --bulb: #ff7350; --glow-delay: -2.1s; }
+body[data-home-seasonal] .december-lights i:nth-child(5n+2) { --bulb: #ffd275; --glow-speed: 7.2s; --glow-delay: -5.3s; --tilt: 7deg; }
+body[data-home-seasonal] .december-lights i:nth-child(5n+3) { --bulb: #8ed17b; --glow-delay: -4.4s; --tilt: -3deg; }
+body[data-home-seasonal] .december-lights i:nth-child(5n+4) { --bulb: #8cb8ff; --glow-speed: 7.8s; --glow-delay: -.7s; --tilt: 5deg; }
+body[data-home-seasonal] .december-lights i:nth-child(5n) { --bulb: #ff9ac4; --glow-speed: 6.9s; --glow-delay: -3.6s; --tilt: -8deg; }
+@keyframes jonezie-december-glow {
+  0%,100% { opacity: .14; }
+  48% { opacity: .4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .december-home-active body[data-home-seasonal] .december-lights i::after { animation: none; opacity: .22; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row { aspect-ratio: auto; min-height: 450px; padding-block: 28px; }
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before { top: 50%; bottom: auto; height: auto; aspect-ratio: 3/1; transform: translateY(-50%); background-size: 100% auto; background-position: left center; -webkit-mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); }
+  .december-home-active body[data-home-seasonal] .december-headline { font-size: 2rem; }
+}
+/* Desktop: the offer and cooler form the left group; shipping stays on the right. */
+@media (min-width: 761px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row {
+    grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); grid-template-areas: 'offer timer';
+    align-items: center; padding: 24px 3.2%;
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before {
+    inset: 0 auto 0 27%; width: 39%; height: auto; aspect-ratio: auto; transform: none;
+    background-size: auto 100%; background-position: 28% center;
+    -webkit-mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+    mask-image: linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-offer {
+    display: grid; grid-template-columns: minmax(0,44%) minmax(0,1fr); align-items: center;
+  }
+  .december-home-active body[data-home-seasonal] .home-offer-copy { text-align: left; max-width: 330px; }
+  .december-home-active body[data-home-seasonal] .december-headline { font-size: clamp(1.8rem,2.6vw,3.05rem); }
+  .december-home-active body[data-home-seasonal] .december-description { margin-left: 0; text-wrap: pretty; }
+  .december-home-active body[data-home-seasonal] .home-discount-row { justify-content: flex-start; margin-left: 0; gap: 12px; }
+  .december-home-active body[data-home-seasonal] .featured-promo-panel { margin-top: 0; padding-left: 24px; border-left: 1px solid #42645c66; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row { grid-template-columns: minmax(0,58fr) minmax(0,42fr); min-height: 530px; }
+  .december-home-active body[data-home-seasonal] .featured-promo-offer { display: block; }
+  .december-home-active body[data-home-seasonal] .home-offer-copy { max-width: none; text-align: center; }
+  .december-home-active body[data-home-seasonal] .december-title-group { max-width: 330px; margin: 0 auto 235px; }
+  .december-home-active body[data-home-seasonal] .december-headline { font-size: 2rem; }
+  .december-home-active body[data-home-seasonal] .december-description { max-width: 320px; margin: 0 auto; font-size: 1rem; }
+  .december-home-active body[data-home-seasonal] .home-discount-row { justify-content: center; margin: 12px auto 0; }
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before {
+    inset: 100px auto auto 0; width: 58%; height: 270px; background-size: auto 270px;
+    background-position: calc(50% + 114px) center;
+    -webkit-mask-image: linear-gradient(transparent,#000 12%,#000 85%,transparent);
+    mask-image: linear-gradient(transparent,#000 12%,#000 85%,transparent);
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-panel { padding-left: 16px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-units { grid-template-columns: repeat(5,auto); gap: 6px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit { min-width: 40px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit strong { font-size: 2rem; }
+}
+@media (max-width: 760px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row {
+    display: grid; grid-template-columns: 46% minmax(0,1fr); grid-template-areas: '. headline' 'description description' 'discount discount' 'status status' 'timer timer';
+    aspect-ratio: auto; padding: 20px 18px 16px; gap: 0; min-height: 385px;
+    grid-template-rows: minmax(132px,auto) auto auto auto auto;
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before {
+    inset: 0 0 auto; height: 185px; background-size: auto clamp(150px,47.5vw,205px); background-position: 62% top;
+    -webkit-mask-image: linear-gradient(#000 75%,transparent); mask-image: linear-gradient(#000 75%,transparent);
+  }
+  .december-home-active body[data-home-seasonal] .featured-promo-offer,
+  .december-home-active body[data-home-seasonal] .home-offer-copy { display: contents; }
+  .december-home-active body[data-home-seasonal] .december-title-group { grid-area: headline; align-self: center; padding-left: 10px; text-align: left; position: relative; }
+  .december-home-active body[data-home-seasonal] .december-eyebrow { font-size: .875rem; letter-spacing: .11em; margin-bottom: 8px; }
+  .december-home-active body[data-home-seasonal] .december-headline { font-size: clamp(1.7rem,6.1vw,2.5rem); line-height: 1.06; letter-spacing: -.035em; }
+  .december-home-active body[data-home-seasonal] .december-description { grid-area: description; margin: 14px auto 0; font-size: 1rem; line-height: 1.5; text-align: center; }
+  .december-home-active body[data-home-seasonal] .home-discount-row { grid-area: discount; margin: 12px auto 0; padding: 0; border: 0; font-size: 1rem; gap: 12px; }
+  .december-home-active body[data-home-seasonal] .home-copy-code { min-height: 44px; padding: 9px 20px; font-size: 1rem; }
+  .december-home-active body[data-home-seasonal] .home-code-status { grid-area: status; text-align: center; }
+  .december-home-active body[data-home-seasonal] .home-code-fallback { grid-column: 1/-1; }
+  .december-home-active body[data-home-seasonal] .featured-promo-panel { margin-top: 16px; padding-top: 14px; border-top: 1px solid #37585a; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-card {
+    display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: 'title' 'kicker' 'digits' 'message'; justify-items: center; align-items: center; gap: 8px; max-width: none;
+  }
+  .december-home-active body[data-home-seasonal] .featured-countdown-title { grid-area: title; text-align: center; font-size: 1.1rem; line-height: 1.2; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-kicker { grid-area: kicker; display: flex; width: min(100%,300px); margin: 2px 0 0; gap: 9px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-kicker p { font-size: .75rem; letter-spacing: .1em; white-space: nowrap; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-units { grid-area: digits; grid-template-columns: repeat(5,auto); gap: 4px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit { min-height: 0; padding: 0; border: 0; background: none; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit strong { font-size: clamp(1.6rem,6.4vw,2rem); line-height: 1.1; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-unit span { font-size: .875rem; letter-spacing: .03em; margin-top: 2px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-separator { font-size: 1.25rem; align-self: start; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-message { grid-area: message; justify-content: center; margin: 1px 0 0; font-size: .875rem; letter-spacing: 0; text-transform: none; line-height: 1.35; text-align: center; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-message::before,
+  .december-home-active body[data-home-seasonal] .featured-countdown-message::after { display: none; }
+  .december-home-active body[data-home-seasonal] .december-lights i:nth-child(even) { display: none; }
+}
+@media (max-width: 350px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row { padding-inline: 12px; }
+  .december-home-active body[data-home-seasonal] .december-eyebrow { font-size: .875rem; letter-spacing: .04em; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-card { grid-template-columns: 1fr; grid-template-areas: 'title' 'kicker' 'digits' 'message'; gap: 8px; }
+  .december-home-active body[data-home-seasonal] .featured-countdown-title,
+  .december-home-active body[data-home-seasonal] .featured-countdown-message { text-align: center; justify-content: center; }
+}
