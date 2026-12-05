@@ -53,14 +53,49 @@ body[data-home-seasonal] .featured-promo-panel .featured-countdown-card { margin
 .december-home-active body[data-home-seasonal] .featured-countdown-separator { color: #ff82ba; font-size: 2rem; }
 .december-home-active body[data-home-seasonal] .featured-countdown-message { margin-top: 12px; }
 .december-home-active body[data-home-seasonal] .site-header-home { overflow: visible; }
-.december-home-active body[data-home-seasonal] .december-lights { display: flex; position: absolute; inset: auto 3% -12px; height: 15px; justify-content: space-around; border-top: 1px solid #19392b; pointer-events: none; user-select: none; }
-.december-lights i { position: relative; width: 5px; height: 9px; margin-top: 2px; border-radius: 35% 35% 50% 50%; background: radial-gradient(ellipse at 50% 35%,#fff4cf 0 12%,var(--bulb) 45%); box-shadow: 0 1px 5px var(--bulb); }
-.december-lights i::before { content: ''; position: absolute; top: -3px; left: 0; right: 0; height: 3px; border-radius: 1px; background: #26352b; }
-.december-lights i:nth-child(5n+1) { --bulb: #ef654c; }
-.december-lights i:nth-child(5n+2) { --bulb: #f5c460; }
-.december-lights i:nth-child(5n+3) { --bulb: #76bd70; }
-.december-lights i:nth-child(5n+4) { --bulb: #719fef; }
-.december-lights i:nth-child(5n) { --bulb: #ef8ead; }
+/* Glass bulbs stay anchored to the navigation; only their light gently varies. */
+.december-home-active body[data-home-seasonal] .december-lights {
+  display: flex; position: absolute; inset: auto 3% -17px; height: 19px;
+  justify-content: space-around; border-top: 1px solid #263b2e;
+  box-shadow: 0 -1px 0 #6a7c5d24; pointer-events: none; user-select: none;
+}
+body[data-home-seasonal] .december-lights i {
+  --tilt: -6deg; --glow-speed: 6.4s; --glow-delay: -1.8s;
+  position: relative; flex: 0 0 7px; width: 7px; height: 13px; margin-top: 3px;
+  border-radius: 45% 45% 50% 50% / 28% 28% 72% 72%; transform: rotate(var(--tilt));
+  transform-origin: 50% -3px;
+  background:
+    radial-gradient(ellipse at 35% 25%,#ffffef 0 8%,#fff4cba6 14%,transparent 42%),
+    linear-gradient(90deg,#08211a55,transparent 35% 65%,#001d2866),
+    radial-gradient(ellipse at 50% 36%,#fff5c9 0 8%,var(--bulb) 48%,#051c2655 100%);
+  box-shadow: inset 1px 0 1px #fff9,inset -1px -2px 2px #00130b66,0 1px 5px var(--bulb);
+}
+body[data-home-seasonal] .december-lights i::before {
+  content: ''; position: absolute; top: -4px; left: 0; right: 0; height: 5px; border-radius: 2px 2px 0 0;
+  background: repeating-linear-gradient(0deg,#14261c 0 1px,#3b4b38 1px 2px);
+  box-shadow: 0 -1px 0 #68735a;
+}
+body[data-home-seasonal] .december-lights i::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 35px; height: 40px;
+  transform: translate(-50%,-50%); background: radial-gradient(ellipse,var(--bulb),transparent 68%);
+  filter: blur(3px); opacity: .46; pointer-events: none;
+}
+.december-home-active body[data-home-seasonal] .december-lights i::after {
+  animation: jonezie-december-glow var(--glow-speed) ease-in-out var(--glow-delay) infinite;
+}
+body[data-home-seasonal] .december-lights i:nth-child(5n+1) { --bulb: #ff7350; --glow-delay: -2.1s; }
+body[data-home-seasonal] .december-lights i:nth-child(5n+2) { --bulb: #ffd275; --glow-speed: 7.2s; --glow-delay: -5.3s; --tilt: 7deg; }
+body[data-home-seasonal] .december-lights i:nth-child(5n+3) { --bulb: #8ed17b; --glow-delay: -4.4s; --tilt: -3deg; }
+body[data-home-seasonal] .december-lights i:nth-child(5n+4) { --bulb: #8cb8ff; --glow-speed: 7.8s; --glow-delay: -.7s; --tilt: 5deg; }
+body[data-home-seasonal] .december-lights i:nth-child(5n) { --bulb: #ff9ac4; --glow-speed: 6.9s; --glow-delay: -3.6s; --tilt: -8deg; }
+body[data-home-seasonal] .december-lights i:nth-child(3n) { margin-top: 4px; }
+@keyframes jonezie-december-glow {
+  0%,100% { opacity: .32; }
+  48% { opacity: .74; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .december-home-active body[data-home-seasonal] .december-lights i::after { animation: none; opacity: .46; }
+}
 @media (min-width: 761px) and (max-width: 1150px) {
   .december-home-active body[data-home-seasonal] .featured-promo-row { aspect-ratio: auto; min-height: 450px; padding-block: 28px; }
   .december-home-active body[data-home-seasonal] .featured-promo-row::before { top: 50%; bottom: auto; height: auto; aspect-ratio: 3/1; transform: translateY(-50%); background-size: 100% auto; background-position: left center; -webkit-mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); mask-image: linear-gradient(transparent,#000 15%,#000 85%,transparent); }
