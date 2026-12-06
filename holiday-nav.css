@@ -27,7 +27,8 @@ body[data-home-seasonal] .december-lights i b {
     radial-gradient(ellipse at 50% 35%, var(--bulb) 0 59%, #00231966 100%);
   border: 1px solid #ffffff36;
   box-shadow: inset 1px 0 #ffffff99, inset -1px -1px #00130b66, 0 0 2px var(--bulb);
-  opacity: .75;
+  opacity: .85;
+  filter: brightness(1.12) saturate(1.08);
 }
 body[data-home-seasonal] .december-lights i::before {
   content: ''; position: absolute; top: -4px; left: 0; right: 0; height: 5px;
@@ -53,12 +54,12 @@ body[data-home-seasonal] .december-lights i:nth-child(6n) { --bulb: #00d9ff; --t
   animation-play-state: var(--holiday-play-state, running);
 }
 @keyframes holiday-bulb-twinkle {
-  0%,18%,100% { opacity: .65; } 32% { opacity: .8; } 43% { opacity: 1; }
-  50% { opacity: .85; } 58% { opacity: 1; } 76% { opacity: .7; }
+  0%,18%,100% { opacity: .78; } 32% { opacity: .9; } 43% { opacity: 1; }
+  50% { opacity: .93; } 58% { opacity: 1; } 76% { opacity: .82; }
 }
 @keyframes holiday-bulb-glow {
-  0%,18%,100% { opacity: .13; } 32% { opacity: .3; } 43% { opacity: .7; }
-  50% { opacity: .36; } 58% { opacity: .62; } 76% { opacity: .18; }
+  0%,18%,100% { opacity: .18; } 32% { opacity: .38; } 43% { opacity: .78; }
+  50% { opacity: .44; } 58% { opacity: .7; } 76% { opacity: .24; }
 }
 .december-home-active body[data-home-seasonal] [data-holiday-nav="on"]:is(.header-scrolled-away,.header-desktop-hidden) .december-lights i b,
 .december-home-active body[data-home-seasonal] [data-holiday-nav="on"]:is(.header-scrolled-away,.header-desktop-hidden) .december-lights i::after { animation-play-state: paused; }
