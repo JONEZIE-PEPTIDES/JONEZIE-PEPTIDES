@@ -1,6 +1,7 @@
 // Homepage-only seasonal switch. Set enabled to false to disable the whole treatment.
 window.JONEZIE_HOME_SEASONAL = {
   enabled: true,
+  navigationEnabled: true, // Set false to remove only the snow and lights.
   timeZone: 'America/Detroit',
   startsOn: '2026-12-01',
   endsOn: '2027-01-01'
