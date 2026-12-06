@@ -13,7 +13,7 @@
 .home-shell main > section[id] { scroll-margin-top: 160px; }
 body .home-shell .hero-home + .trust-section-home { margin-top: 0; padding-block: clamp(24px, 3.2vw, 46px); }
 .home-shell #new-labels { margin-top: 12px; }
-body .home-shell #featured { margin-top: var(--section-space); }
+body .home-shell #featured { margin-top: clamp(12px, 2vw, 28px); }
 .home-shell .partner-home-invite { padding-block: 14px; }
 .home-shell .partner-home-lede { margin: 14px 0 0; color: var(--shop-mint); font-size: 1.05rem; line-height: 1.5; }
 .home-shell .partner-home-invite > a { background: var(--panel); }
