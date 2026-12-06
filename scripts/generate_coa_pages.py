@@ -11,7 +11,7 @@ import quickjs
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://www.jonezielabs.com'
-REV = '20261123coa1'
+REV = '20261205pine1'
 
 
 def load_records():

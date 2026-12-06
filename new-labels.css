@@ -29,7 +29,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, rgba(40, 216, 239, 0.045), transparent 65%), linear-gradient(90deg, transparent 15%, rgba(6, 16, 24, 0.65) 27%, var(--reveal-bg) 35%, var(--reveal-bg) 65%, rgba(6, 16, 24, 0.65) 73%, transparent 85%);
+  background: radial-gradient(ellipse at 50% 45%, rgba(40, 216, 239, 0.045), transparent 65%), linear-gradient(90deg, transparent 15%, rgba(7, 30, 21, 0.65) 27%, var(--reveal-bg) 35%, var(--reveal-bg) 65%, rgba(7, 30, 21, 0.65) 73%, transparent 85%);
 }
 
 .label-reveal-copy {
@@ -116,7 +116,7 @@
   .label-reveal-eyebrow { font-size: 0.58rem; letter-spacing: 0.14em; margin-bottom: 17px; }
   .label-reveal-description { font-size: 0.85rem; margin: 20px auto 22px; }
   .label-reveal::before {
-    background: radial-gradient(ellipse at 50% 45%, rgba(40, 216, 239, 0.045), transparent 65%), linear-gradient(180deg, transparent 6%, rgba(6, 16, 24, 0.7) 18%, var(--reveal-bg) 28%, var(--reveal-bg) 73%, rgba(6, 16, 24, 0.7) 84%, transparent 97%);
+    background: radial-gradient(ellipse at 50% 45%, rgba(40, 216, 239, 0.045), transparent 65%), linear-gradient(180deg, transparent 6%, rgba(7, 30, 21, 0.7) 18%, var(--reveal-bg) 28%, var(--reveal-bg) 73%, rgba(7, 30, 21, 0.7) 84%, transparent 97%);
   }
 }
 
@@ -124,3 +124,6 @@
   .label-reveal[data-running="true"] .label-reveal-card { animation-play-state: paused; }
   .label-reveal-link { transition: none; }
 }
+
+/* A local reading scrim protects the animated label copy without creating a section band. */
+.label-reveal::before { background: #08281f; -webkit-mask-image: radial-gradient(ellipse closest-side,#000 58%,transparent); mask-image: radial-gradient(ellipse closest-side,#000 58%,transparent); }

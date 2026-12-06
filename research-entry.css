@@ -1,9 +1,6 @@
 .research-entry-page {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 20% 0%, rgba(68, 216, 208, .16), transparent 32%),
-    radial-gradient(circle at 88% 62%, rgba(255, 95, 169, .15), transparent 35%),
-    #061720;
+  background: var(--page-background);
 }
 .entry-shell {
   width: min(calc(100% - 32px), 1120px);
@@ -101,8 +98,8 @@
   border: 1px solid rgba(255, 154, 197, .2);
   border-radius: 25px;
   background:
-    radial-gradient(circle at right top, rgba(255, 118, 179, .18), transparent 42%),
-    linear-gradient(145deg, #0b212b, #121820);
+    radial-gradient(circle at right top, rgba(255, 118, 179, .035), transparent 42%),
+    linear-gradient(145deg, #0a2b1e, #082016);
   box-shadow: 0 16px 34px rgba(6, 20, 26, .17);
   color: #f4fbff;
 }

@@ -181,3 +181,18 @@ body[data-home-seasonal] .december-lights i:nth-child(5n) { --bulb: #ff9ac4; --g
   .december-home-active body[data-home-seasonal] .featured-countdown-title,
   .december-home-active body[data-home-seasonal] .featured-countdown-message { text-align: center; justify-content: center; }
 }
+
+/* Blend only the artwork perimeter; the cooler pixels, copy and lights stay sharp. */
+.december-home-active body[data-home-seasonal] .featured-promo-row { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.december-home-active body[data-home-seasonal] .featured-promo-row::after { display: none; }
+.december-home-active body[data-home-seasonal] .featured-promo-row::before {
+  -webkit-mask-image: linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 12%,#000 89%,transparent);
+  mask-image: linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 12%,#000 89%,transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@media (max-width:760px) {
+  .december-home-active body[data-home-seasonal] .featured-promo-row::before {
+    -webkit-mask-image: linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 8%,#000 82%,transparent);
+    mask-image: linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 8%,#000 82%,transparent);
+  }
+}

@@ -1,17 +1,17 @@
-.batch-coa { margin-top: 28px; padding: clamp(22px, 4vw, 44px); border: 1px solid #29474d; border-radius: 26px; background: radial-gradient(ellipse at 0 0, #153b3d 0, transparent 45%), #08191f; color: #f3f9fa; scroll-margin-top: 30px; }
+.batch-coa { margin-top: 28px; padding: clamp(22px, 4vw, 44px); border: 1px solid #29474d; border-radius: 26px; background: radial-gradient(ellipse at 0 0, #0f3d2b 0, transparent 45%), #071f16; color: #f3f9fa; scroll-margin-top: 30px; }
 .batch-coa [hidden] { display: none !important; }
 .batch-coa-heading { display: flex; justify-content: space-between; gap: 22px; align-items: end; margin-bottom: 28px; }
 .batch-coa .batch-coa-eyebrow { margin: 0 0 12px; color: #9aeed9; font: 800 11px/1.5 Manrope, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
 .batch-coa-heading h2 { margin: 0; font: 800 clamp(26px, 4vw, 42px)/1.12 Manrope, sans-serif; letter-spacing: -.045em; }
 .batch-coa-heading h2 em { color: #f49bc9; font-style: normal; }
 .batch-coa-picker { display: grid; gap: 8px; color: #b5cbd1; font: 700 12px/1.5 Manrope, sans-serif; min-width: 155px; }
-.batch-coa-picker select { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #42626a; border-radius: 10px; background: #142f38; color: #effbfa; font: inherit; font-size: 16px; color-scheme: dark; }
-.batch-coa-record { position: relative; padding: clamp(20px, 3vw, 32px); border: 1px solid #345158; border-radius: 20px; background: #10262e; overflow: hidden; }
+.batch-coa-picker select { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #42626a; border-radius: 10px; background: #0d3827; color: #effbfa; font: inherit; font-size: 16px; color-scheme: dark; }
+.batch-coa-record { position: relative; padding: clamp(20px, 3vw, 32px); border: 1px solid #345158; border-radius: 20px; background: #0b2e20; overflow: hidden; }
 .batch-coa-record::before { position: absolute; content: ''; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, #96edd7, #ff8fbe); }
 .batch-coa-record-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
 .batch-coa-record-heading > div > span { color: #a8bfc7; font: 700 10px/1.5 Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 .batch-coa-record-heading h3 { margin: 5px 0 0; color: #f4faf9; font: 800 22px/1.3 Manrope, sans-serif; }
-.batch-coa-status { flex-shrink: 0; padding: 7px 11px; border: 1px solid #49766f; border-radius: 100px; color: #a2f4dc; background: #193b3d; font: 700 11px/1.4 Manrope, sans-serif; }
+.batch-coa-status { flex-shrink: 0; padding: 7px 11px; border: 1px solid #49766f; border-radius: 100px; color: #a2f4dc; background: #0f3d2b; font: 700 11px/1.4 Manrope, sans-serif; }
 .batch-coa-status[data-available="false"] { border-color: #655465; background: #302b3b; color: #ecc1d7; }
 .batch-coa-lot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 20px; color: #b5cbd1; font: 600 11px/1.5 Manrope, sans-serif; }
 .batch-coa-lot > span:first-child { color: #9aeed9; letter-spacing: .05em; }
@@ -34,7 +34,7 @@
 .batch-coa a { color: #ffc1dc; text-underline-offset: 3px; }
 .batch-coa-document > a, .batch-coa-original-actions > a, .batch-coa-unavailable > a { display: inline-flex; justify-content: center; align-items: center; gap: 10px; flex-shrink: 0; min-height: 44px; padding: 10px 16px; border: 1px solid #94718c; border-radius: 9px; color: #ffd6e9; text-decoration: none; font-size: 12px; font-weight: 800; background: #302c3e; }
 .batch-coa-original-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.batch-coa-original-actions > [data-coa-download] { border-color: #49766f; color: #a2f4dc; background: #193b3d; }
+.batch-coa-original-actions > [data-coa-download] { border-color: #49766f; color: #a2f4dc; background: #0f3d2b; }
 .batch-coa a:hover { color: #ffe6f1; }
 .batch-coa-assays { padding: 18px 0 0; }
 .batch-coa-assays summary { display: flex; justify-content: space-between; list-style: none; cursor: pointer; font-size: 12px; font-weight: 700; min-height: 30px; }
@@ -81,3 +81,5 @@
 
 .batch-coa-library-links, .batch-coa-archive-links { font-size:14px; line-height:1.8; margin-top:24px; }
 .batch-coa-archive-links { border-top:1px solid #36505a; padding-top:18px; }
+
+.batch-coa { background: transparent; border: 0; border-radius: 0; box-shadow: none; }

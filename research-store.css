@@ -91,8 +91,8 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 57% 51%, rgba(137, 239, 213, .22), transparent 43%),
-    radial-gradient(circle at 80% 22%, rgba(255, 110, 183, .2), transparent 39%),
-    linear-gradient(145deg, #09202a, #08151d 64%, #132431);
+    radial-gradient(circle at 80% 22%, rgba(255, 110, 183, .035), transparent 39%),
+    linear-gradient(145deg, #0a2a1d, #071e15 64%, #0c3122);
 }
 .ad-entry-visual::before,
 .ad-entry-visual::after {
@@ -145,7 +145,7 @@
   padding: 10px 14px;
   border: 1px solid rgba(162, 232, 215, .2);
   border-radius: 999px;
-  background: rgba(5, 19, 26, .8);
+  background: rgba(7, 30, 21, .8);
   color: #d7eee9;
   font-size: .69rem;
   font-weight: 800;
@@ -164,7 +164,7 @@
   border-radius: 26px;
   background:
     radial-gradient(circle at right top, rgba(249, 104, 170, .1), transparent 45%),
-    linear-gradient(120deg, #0b2630, #0d1822);
+    linear-gradient(120deg, #0c3022, #082218);
 }
 .ad-offer > div { display: grid; gap: 8px; }
 .ad-offer-overline {
@@ -200,7 +200,7 @@
   padding: clamp(28px, 3.4vw, 48px);
   border: 1px solid rgba(193, 234, 226, .13);
   border-radius: 26px;
-  background: #0b1c25;
+  background: #09251a;
 }
 .ad-ordering .ad-entry-kicker { margin-bottom: 12px; color: #ff8fbd; }
 .ad-ordering h2 {
@@ -304,3 +304,5 @@
 }
 .ad-entry-payment b:last-child { border-color: #efc6d8; background: #fff4f8; }
 .ad-entry-payment small { color: #607579; font-size: .67rem; line-height: 1.45; }
+
+.ad-store-page :is(.ad-offer, .ad-ordering) { background: transparent; border: 0; border-radius: 0; box-shadow: none; }

@@ -1,5 +1,5 @@
 .legal-page {
-  background: #07151d;
+  background: var(--page-background);
 }
 
 .legal-header,
