@@ -2,7 +2,7 @@
 body[data-home-seasonal] .holiday-snow,
 body[data-home-seasonal] .december-lights { display: none; pointer-events: none; user-select: none; }
 .december-home-active body[data-home-seasonal] .site-header-home[data-holiday-nav="on"] .holiday-snow {
-  display: block; position: absolute; inset: -66px -1px auto; height: 92px; z-index: 2; filter: brightness(1.08);
+  display: block; position: absolute; inset: -66px -8px auto; height: 92px; z-index: 2; filter: brightness(1.08);
   border: solid transparent; border-width: 92px 28px 0;
   border-image-source: url('assets/seasonal/nav-snow-detailed.webp?v=20261206snow3');
   border-image-slice: 460 140 264 140;
