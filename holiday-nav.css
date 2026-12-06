@@ -2,16 +2,13 @@
 body[data-home-seasonal] .holiday-snow,
 body[data-home-seasonal] .december-lights { display: none; pointer-events: none; user-select: none; }
 .december-home-active body[data-home-seasonal] .site-header-home[data-holiday-nav="on"] .holiday-snow {
-  display: block; position: absolute; inset: -14px 24px auto; height: 30px; z-index: 2;
-  background: url('assets/seasonal/nav-snow-ribbon.svg?v=20261206snow2') left top / 640px 30px repeat-x;
+  display: block; position: absolute; inset: -66px -1px auto; height: 92px; z-index: 2; filter: brightness(1.08);
+  border: solid transparent; border-width: 92px 28px 0;
+  border-image-source: url('assets/seasonal/nav-snow-detailed.webp?v=20261206snow3');
+  border-image-slice: 460 140 264 140;
+  border-image-width: 92px 28px 0;
+  border-image-repeat: round stretch;
 }
-.december-home-active body[data-home-seasonal] .holiday-snow::before,
-.december-home-active body[data-home-seasonal] .holiday-snow::after {
-  content: ''; position: absolute; top: 0; width: 32px; height: 45px;
-  background: url('assets/seasonal/nav-snow-corner.svg?v=20261206snow2') center / 32px 45px no-repeat;
-}
-.december-home-active body[data-home-seasonal] .holiday-snow::before { left: -25px; }
-.december-home-active body[data-home-seasonal] .holiday-snow::after { right: -25px; transform: scaleX(-1); }
 .december-home-active body[data-home-seasonal] .site-header-home[data-holiday-nav="on"] .december-lights {
   display: block; position: absolute; inset: auto 3% -11px; height: 20px; z-index: 1; isolation: isolate;
 }
