@@ -1,5 +1,5 @@
 /* The story page shares the site's existing typography, palette and controls. */
-.why-jonezie-page { background: #07151d; }
+.why-jonezie-page { background: var(--page-background); }
 .why-jonezie-page .announcement-bar { display: none; }
 .why-jonezie-page .page-shell { max-width: 1240px; padding: 22px 20px 0; }
 .why-jonezie-page .site-header { position: relative !important; top: auto !important; }
@@ -24,7 +24,7 @@
 .why-story-page .why-panel {
   border: 1px solid var(--shop-stroke);
   border-radius: 26px;
-  background: #0b1d26;
+  background: #09261b;
 }
 .why-story-page .why-hero {
   display: grid;
@@ -32,7 +32,7 @@
   gap: clamp(30px, 5vw, 65px);
   align-items: center;
   padding: clamp(30px, 4.5vw, 60px);
-  background: radial-gradient(ellipse at 100% 0, #ff83b50d, transparent 62%), #0b1d26;
+  background: radial-gradient(ellipse at 100% 0, #ff83b50d, transparent 62%), #09261b;
 }
 .why-story-page .why-hero h1 { font-size: clamp(2.15rem, 4.25vw, 3.6rem); line-height: 1.16; letter-spacing: -.055em; }
 .why-story-page .why-hero h1 span { display: block; }
@@ -55,7 +55,7 @@
   border-color: transparent;
   background: linear-gradient(110deg, #a6e0f4, #e5a4d8 76%, #f69bc9);
 }
-.why-story-page .why-actions .button.secondary { color: #edf7f6; background: #11252e; }
+.why-story-page .why-actions .button.secondary { color: #edf7f6; background: #0b2e20; }
 .why-story-page .why-actions .button:hover { filter: brightness(1.08); box-shadow: none; }
 .why-story-page .why-actions .button:focus-visible { outline: 3px solid var(--shop-mint); outline-offset: 4px; }
 .why-story-page .why-story {
@@ -78,7 +78,7 @@
 .why-story-page .why-founder {
   position: relative;
   padding: clamp(30px, 5vw, 64px);
-  background: radial-gradient(ellipse at 0 0, #92efd214, transparent 55%), radial-gradient(ellipse at 100% 100%, #ff83b510, transparent 60%), #0b1d26;
+  background: radial-gradient(ellipse at 0 0, #92efd214, transparent 55%), radial-gradient(ellipse at 100% 100%, #ff83b510, transparent 60%), #09261b;
   border-color: #43675f;
 }
 .why-story-page .why-founder .why-kicker { color: var(--shop-pink); }
@@ -124,3 +124,6 @@
 @media (prefers-reduced-motion: reduce) {
   .why-story-page *, .why-story-page *::before, .why-story-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.why-story-page :is(.why-hero, .why-founder) { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.why-story-page .why-benefit-card { background: var(--panel); box-shadow: none; }

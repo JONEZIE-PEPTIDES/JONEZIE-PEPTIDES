@@ -1,9 +1,9 @@
 /* The checkout is one continuous form beside one unified order review. */
-body.checkout-page { background: #071219; font-size: 14px; }
+body.checkout-page { background: var(--page-background); font-size: 14px; }
 .checkout-page .page-shell {
   width: min(calc(100% - 40px), 1200px); max-width: 1200px; padding: 0;
   margin: 24px auto; border: 1px solid #29414a; border-radius: 22px;
-  overflow: hidden; background: #08151c;
+  overflow: hidden; background: #071e15;
 }
 .checkout-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 36px; min-height: 82px; background: #faf5ef; color: #09262c; }
 .checkout-header > a { display: block; width: 178px; }
@@ -17,7 +17,7 @@ body.checkout-page:not(.checkout-order-complete) .checkout-layout { display: gri
 .checkout-page .checkout-title { margin: 0 0 10px; color: #f3f6f5; font: 800 32px/1.15 Manrope, sans-serif; letter-spacing: -1.1px; }
 .checkout-page .checkout-layout .section-heading > p:last-child { margin: 0; color: #abc1c8; font-size: 13px; line-height: 1.6; }
 .checkout-page:not(.checkout-order-complete) .checkout-panel { display: contents; }
-.checkout-page:not(.checkout-order-complete) .checkout-sidebar { grid-column: 2; grid-row: 2; min-width: 0; align-self: stretch; position: static; padding: 28px; border-left: 1px solid #29414a; background: #10242c; }
+.checkout-page:not(.checkout-order-complete) .checkout-sidebar { grid-column: 2; grid-row: 2; min-width: 0; align-self: stretch; position: static; padding: 28px; border-left: 1px solid #29414a; background: #0b2c1f; }
 .checkout-page .checkout-summary-card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .checkout-summary-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; }
 .checkout-summary-heading h2 { margin: 0; font: 800 17px/1.4 Manrope, sans-serif; letter-spacing: -.3px; }
@@ -48,8 +48,8 @@ body.checkout-page:not(.checkout-order-complete) .checkout-layout { display: gri
 .checkout-page .checkout-promo { padding-top: 17px; margin-top: 0; gap: 7px; border-top: 1px solid #29414a; }
 .checkout-page .checkout-promo > label { color: #d4e2e5; font: 700 12px/1.5 Manrope, sans-serif; letter-spacing: 0; text-transform: none; }
 .checkout-promo-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-.checkout-page .checkout-promo input { min-height: 44px; min-width: 0; padding: 10px 12px; border: 1px solid #36505a; border-radius: 8px; background: #12252e; color: #f3f6f5; font-size: 14px; }
-.checkout-promo-controls > button { padding: 0 16px; border: 1px solid #4c6570; border-radius: 8px; background: #203640; color: #f3f6f5; font: inherit; font-size: 12px; cursor: pointer; }
+.checkout-page .checkout-promo input { min-height: 44px; min-width: 0; padding: 10px 12px; border: 1px solid #36505a; border-radius: 8px; background: #0b2e20; color: #f3f6f5; font-size: 14px; }
+.checkout-promo-controls > button { padding: 0 16px; border: 1px solid #4c6570; border-radius: 8px; background: #0f402d; color: #f3f6f5; font: inherit; font-size: 12px; cursor: pointer; }
 .checkout-page .checkout-promo p { margin: 3px 0 0; color: #abc1c8; font-size: 11px; line-height: 1.6; }
 .checkout-page.ad-sale-mode [data-apply-promo] { display: none; }
 .checkout-page .checkout-cash { display: block; padding: 17px 0; margin: 0; border: 0; border-bottom: 1px solid #29414a; border-radius: 0; background: none; box-shadow: none; }
@@ -86,7 +86,7 @@ body.checkout-page:not(.checkout-order-complete) .checkout-layout { display: gri
 .checkout-page .checkout-form label[hidden] { display: none; }
 .checkout-page .checkout-form input,
 .checkout-page .checkout-form select,
-.checkout-page .checkout-form textarea { min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid #36505a; border-radius: 8px; background: #12252e; color: #f3f6f5; font: inherit; font-size: 14px; }
+.checkout-page .checkout-form textarea { min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid #36505a; border-radius: 8px; background: #0b2e20; color: #f3f6f5; font: inherit; font-size: 14px; }
 .checkout-page .checkout-form :is(input, select, textarea):focus-visible,
 .checkout-page .checkout-promo input:focus-visible { outline: 2px solid #96edd7; outline-offset: 3px; box-shadow: none; }
 .checkout-page .checkout-field-help { color: #abc1c8; font-size: 11px; line-height: 1.7; }
@@ -157,3 +157,8 @@ body.checkout-page:not(.checkout-order-complete) .checkout-layout { display: gri
   .checkout-page .checkout-cart .remove-item-button { min-height: 44px; }
   .checkout-cart-toggle { min-height: 44px; }
 }
+
+/* The page canvas continues behind the form and order review. */
+body.checkout-page .page-shell { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.checkout-page:not(.checkout-order-complete) .checkout-sidebar { background: transparent; }
+.checkout-header { border-radius: 22px 22px 0 0; }
