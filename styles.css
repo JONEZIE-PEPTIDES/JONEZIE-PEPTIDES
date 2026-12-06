@@ -28,6 +28,8 @@
   --shop-pink: #ff83b5;
   --shop-surface: #0d2e23;
   --shop-stroke: rgba(194, 232, 229, 0.16);
+  --card-stroke: rgba(194, 232, 229, 0.09);
+  --section-space: clamp(40px, 5vw, 76px);
 }
 
 * { box-sizing: border-box; }
@@ -7693,12 +7695,12 @@ body .site-footer :is(.footer-panel, .site-footer-main) {
   background: transparent; border: 0; border-radius: 0; box-shadow: none;
 }
 body .page-shell .trust-section-home::before { display: none; }
-body main > .section-shell + .section-shell { margin-top: clamp(32px, 4vw, 60px); }
+body main > .section-shell + .section-shell { margin-top: var(--section-space); }
 body .page-shell :is(.catalog-card, .featured-shop-card, .product-card, .product-related-card,
   .resource-card, .guide-article-card, .comparison-selector-card, .comparison-product-card,
   .comparison-table-card, .comparison-overview-card, .tool-card, .mini-link-card, .spec-card,
-  .purchase-panel, .faq-list details, .faq-support-card, .vendor-card) {
-  background: var(--panel); box-shadow: none; border-color: var(--shop-stroke);
+  .purchase-panel) {
+  background: var(--panel); box-shadow: none; border-color: var(--card-stroke);
 }
 body .page-shell :is(.faq-heading, .vendor-rfp-note) {
   background: transparent; border: 0; border-radius: 0; box-shadow: none;
@@ -7710,3 +7712,24 @@ body .page-shell :is(a, button, input, select, textarea, summary):focus-visible 
 }
 body.resource-page-tools { background: var(--page-background); }
 body.ad-store-page.ad-sale-mode .ad-offer { background: transparent; }
+
+/* Reusable editorial surfaces: keep the content, remove the decorative haze. */
+body .page-shell :is(.resource-card, .guide-article-card, .resource-strip-card,
+  .guide-stat-card, .comparison-overview-card, .mini-link-card, .tool-card) {
+  background: var(--panel); box-shadow: none; border-color: var(--card-stroke);
+}
+body .page-shell :is(.resource-card, .guide-article-card, .resource-strip-card,
+  .guide-stat-card, .comparison-overview-card, .mini-link-card, .tool-card)::before,
+body .page-shell :is(.resource-card, .guide-article-card, .resource-strip-card,
+  .guide-stat-card, .comparison-overview-card, .mini-link-card, .tool-card)::after { display: none; }
+body .page-shell :is(.catalog-card, .product-card, .product-related-card) {
+  border-radius: 16px; border-color: var(--card-stroke); box-shadow: none;
+}
+/* A square photographic window shows the complete approved vial image. */
+body .page-shell .featured-card-image > img,
+body .page-shell .featured-card-image .product-card-media {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
+}
+body .page-shell .featured-shop-card .product-copy { padding: clamp(12px, 1.65vw, 22px); }
+body .page-shell :is(.catalog-grid, .featured-grid) { row-gap: clamp(20px, 2.5vw, 36px); }
+body .page-shell :is(.catalog-card, .product-card):focus-within { border-color: var(--shop-mint); }
