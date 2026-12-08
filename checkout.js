@@ -39,11 +39,8 @@ const affiliatePreview = /^(localhost|127\.0\.0\.1)$/i.test(window.location.host
   && new URLSearchParams(window.location.search).has('affiliatePreview');
 if (affiliatePreview) activePartnerCodes.add('JONEZIE30');
 const AD_SALE_MODE = Boolean(window.JONEZIE_PROMO?.isAdSaleContext?.());
-if (AD_SALE_MODE && promoCodeInput) {
-  promoCodeInput.value = '';
-  promoCodeInput.disabled = true;
-  promoCodeInput.closest('.checkout-promo')?.querySelector('label')?.replaceChildren('Automatic Fall Sale');
-}
+if (promoCodeInput) promoCodeInput.value = window.JONEZIE_STOREFRONT.getCode();
+
 const shippingMethodInput = document.querySelector('[data-shipping-method]');
 const shippingHelp = document.querySelector('[data-shipping-help]');
 const PRODUCT_FALLBACK_IMAGE = 'product-placeholder.svg';
@@ -59,22 +56,7 @@ function getCartImage(item) {
   return path.includes('?') ? path : `${path}?v=20261029checkoutcards1`;
 }
 function getCurrentCatalogCartItem(item) {
-  const product = window.JONEZIE_CATALOG?.products?.find((entry) => entry.slug === item.slug);
-  if (!product) return item;
-  const option = product.options?.find((entry) => entry.code === item.code)
-    || product.options?.find((entry) => entry.mgOption === item.mgOption);
-  const packKey = item.packKey || ({ 'single vial': 'singleVialPrice', '8-kit': 'eightVialPrice',
-    '8-vial kit': 'eightVialPrice', 'full 10-kit': 'tenVialPrice',
-    '10-vial pack': 'tenVialPrice' })[String(item.packLabel || '').toLowerCase()];
-  if (!option || !packKey || !option[packKey]) return item;
-  const unitPrice = Number(String(option[packKey]).replace(/[$,]/g, ''));
-  if (!Number.isFinite(unitPrice) || unitPrice <= 0) return item;
-  const inventoryStatus = option.inventoryStatus || 'in_stock';
-  return { ...item, name: getCartDisplayName(item), code: option.code, mgOption: option.mgOption,
-    packKey, image: product.image, unitPrice,
-    unitPriceDisplay: formatMoney(unitPrice), inventoryStatus,
-    backorderNote: inventoryStatus === 'backorder'
-      ? option.backorderNote || product.backorderNote || item.backorderNote || '' : '' };
+  return window.JONEZIE_PRICING.resolveItem(item,window.JONEZIE_STOREFRONT.catalog());
 }
 const ORDER_REQUEST_CONFIG = window.JONEZIE_ORDER_REQUEST_CONFIG || {};
 const ORDER_REQUEST_FALLBACK_EMAIL = String(ORDER_REQUEST_CONFIG.fallbackEmail || 'orders@jonezielabs.com').trim() || 'orders@jonezielabs.com';
@@ -82,112 +64,7 @@ const ORDER_REQUEST_RESPONSE_TIMEOUT_MS = 12000;
 const ORDER_REQUEST_SUCCESS_MESSAGE = 'Thank you for your order request. We will review your order and email a secure invoice link shortly. Payment must be completed before your order is shipped. Orders with unpaid invoices after 48 hours may be automatically canceled. Once payment is completed, your order will be prepared for shipment and tracking information will be sent by email.';
 const FIRST_ORDER_CODE_REDEMPTIONS_KEY = 'jonezie_first_order_code_redeemed_emails';
 const LEGACY_WELCOME_CODE_REDEMPTIONS_KEY = 'jonezie_welcome7_redeemed_emails';
-const PROMO_CODES = {
-  PEPPERS: {
-    rate: 0.20,
-    freeShipping: false
-  },
-  SUMMER: {
-    rate: 0.30,
-    freeShipping: false
-  },
-  FALL25: {
-    rate: 0.25,
-    freeShipping: false
-  },
-  VIXEN: {
-    rate: 0.40,
-    freeShipping: false
-  },
-  VET40: {
-    rate: 0.40,
-    freeShipping: false
-  },
-  MRGOGO: {
-    rate: 0.40,
-    freeShipping: false,
-    enabledAt: '2026-10-09T20:54:00Z',
-    durationHours: 24,
-    eligiblePackKeys: ['singleVialPrice'],
-    eligibleVariants: {
-      retatrutide: ['10mg'],
-      tirzepatide: ['15mg'],
-      semaglutide: ['10mg'],
-      tesamorelin: ['10mg'],
-      'mots-c': ['10mg'],
-      'ghk-cu': ['50mg'],
-      'bpc-5mg-plus-tb-5mg': ['10mg'],
-      'ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg': ['80mg'],
-      kpv: ['10mg'],
-      hcg: ['5000iu']
-    }
-  },
-  FOUNDER50: {
-    rate: 0.50,
-    freeShipping: false,
-    active: false
-  },
-  LENNY04: {
-    rate: 0.40,
-    freeShipping: false
-  },
-  LENNY41: {
-    rate: 0.41,
-    freeShipping: false
-  },
-  FATHER40: {
-    rate: 0.40,
-    freeShipping: false
-  },
-  'FRIEND&FAM35': {
-    rate: 0.35,
-    freeShipping: false
-  },
-  FALL35: {
-    rate: 0.35,
-    freeShipping: false
-  },
-  'FRIEND&FAM25': {
-    rate: 0.25,
-    freeShipping: false
-  },
-  LENNYSFRIEND30: {
-    rate: 0.30,
-    freeShipping: false
-  },
-  GOODGUY25: {
-    rate: 0.25,
-    freeShipping: false
-  },
-  BIGDOG20: {
-    rate: 0.20,
-    freeShipping: false
-  },
-  MD25: {
-    rate: 0.25,
-    freeShipping: false,
-    startsAt: '2026-05-22T00:00:00-04:00',
-    endsAt: '2026-05-26T00:00:00-04:00'
-  },
-  LOCAL15: {
-    rate: 0.15,
-    freeShipping: true
-  },
-  MILKO: {
-    rate: 0.50,
-    freeShipping: false
-  },
-  WELCOME7: {
-    rate: 0.40,
-    freeShipping: false,
-    firstOrderOnly: true
-  },
-  TRIBE: {
-    rate: 0.30,
-    freeShipping: false,
-    firstOrderOnly: true
-  }
-};
+const PROMO_CODES = window.JONEZIE_PROMO_CODES || {};
 const SHIPPING_OPTIONS = [
   {
     id: 'ground-advantage',
@@ -368,7 +245,9 @@ function getCart() {
     if (!Array.isArray(items)) return [];
     const grouped = new Map();
     items.filter((item) => item && !removed.has(item.slug) && !removedOptions.has(item.code)).forEach((rawItem) => {
-      const item = getCurrentCatalogCartItem(rawItem);
+      let item;
+      try { item = getCurrentCatalogCartItem(rawItem); } catch { return; }
+      if(!item) return;
       const quantity = Math.max(1, Math.trunc(Number(item.quantity) || 1));
       const unitCents = Math.round(Number(item.unitPrice || 0) * 100);
       const variant = [item.slug || item.name, item.mgOption, item.packKey || item.packLabel, unitCents,
@@ -536,7 +415,6 @@ function createOrderId() {
 }
 
 function getReferralHandle() {
-  if (AD_SALE_MODE) return '';
   const cookie = document.cookie.split('; ').find((part) => part.startsWith('refref_handle='));
   if (!cookie) return '';
   try {
@@ -555,28 +433,10 @@ function getInventoryLabel(status) {
 }
 
 function getPromoDetails() {
-  if (AD_SALE_MODE) {
-    return { code: 'FALL40-AUTO', rate: 0.40, freeShipping: false,
-      firstOrderOnly: false, eligiblePackKeys: null, eligibleVariants: null,
-      auto: true, isValid: true };
-  }
-  const rawCode = String(promoCodeInput?.value || '').trim().toUpperCase();
-  if (affiliatePricing && activePartnerCodes.has(rawCode)) {
-    return { code: rawCode, rate: 0.30, freeShipping: false, partnerCode: true,
-      refCode: partnerRefCodes.get(rawCode) || '',
-      firstOrderOnly: false, eligiblePackKeys: null, eligibleVariants: null, isValid: true };
-  }
-  const promo = PROMO_CODES[rawCode] || null;
-  const isValid = Boolean(promo) && isPromoCurrentlyActive(promo);
-  return {
-    code: rawCode,
-    rate: isValid ? getPromoRate(promo) : 0,
-    freeShipping: isValid ? Boolean(promo?.freeShipping) : false,
-    firstOrderOnly: isValid ? Boolean(promo?.firstOrderOnly) : false,
-    eligiblePackKeys: isValid ? promo?.eligiblePackKeys || null : null,
-    eligibleVariants: isValid ? promo?.eligibleVariants || null : null,
-    isValid
-  };
+  return window.JONEZIE_STOREFRONT.promo(promoCodeInput?.value || '');
+}
+function getPricingQuote(cart=getCart(), promo=getPromoDetails()) {
+  return window.JONEZIE_PRICING.quote(cart,window.JONEZIE_STOREFRONT.catalog(),promo);
 }
 
 function isAdSaleEligibleItem(item) {
@@ -596,10 +456,10 @@ function getAdSaleLineTotal(item, quantity = item.quantity) {
   return window.JONEZIE_PROMO.getAdSaleUnitPrice(item.unitPrice) * quantity;
 }
 
-function renderCheckoutItemPrice(item, quantity = 1) {
-  if (!AD_SALE_MODE || !isAdSaleEligibleItem(item)) return formatMoney(item.unitPrice * quantity);
-  return '<span class="ad-checkout-price"><s>' + formatMoney(item.unitPrice * quantity)
-    + '</s><strong>' + formatMoney(getAdSaleLineTotal(item, quantity)) + '</strong></span>';
+function renderCheckoutItemPrice(item, quantity=1) {
+  const line = getPricingQuote().lines.find(line=>line.slug===item.slug && line.code===item.code && line.packKey===item.packKey);
+  if (!line || !line.discountBps) return formatMoney(item.unitPrice*quantity);
+  return '<span class="checkout-price-pair"><s aria-label="Original price">'+formatMoney(item.unitPrice*quantity)+'</s><strong aria-label="Current price">'+window.JONEZIE_PRICING.money(line.currentCents*quantity)+'</strong></span>';
 }
 
 function isPromoEligibleItem(item, promo) {
@@ -619,64 +479,16 @@ function isPromoEligibleItem(item, promo) {
   return catalogPriceCents > 0 && cartPriceCents === catalogPriceCents;
 }
 
-function getPromoDiscount(cart, promo) {
-  if (!promo?.isValid) return 0;
-  if (promo.partnerCode && affiliatePricing) {
-    const subtotalCents = cart.reduce((sum, item) => sum + Math.round(item.unitPrice * 100) * item.quantity, 0);
-    return affiliatePricing.percentCents(subtotalCents, affiliatePricing.PARTNER_DISCOUNT_BPS) / 100;
-  }
-  if (promo.auto) {
-    const discountCents = cart.reduce((sum, item) => {
-      if (!isAdSaleEligibleItem(item)) return sum;
-      const regularCents = Math.round(item.unitPrice * 100);
-      const saleCents = Math.round(window.JONEZIE_PROMO.getAdSaleUnitPrice(item.unitPrice) * 100);
-      return sum + (regularCents - saleCents) * item.quantity;
-    }, 0);
-    return discountCents / 100;
-  }
-  if (!promo.eligibleVariants) {
-    return cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0) * promo.rate;
-  }
-  const discountCents = cart.reduce((sum, item) => {
-    if (!isPromoEligibleItem(item, promo)) return sum;
-    const unitCents = Math.round(Number(item.unitPrice) * 100);
-    const saleCents = Math.round(unitCents * (1 - promo.rate));
-    return sum + (unitCents - saleCents) * item.quantity;
-  }, 0);
-  return discountCents / 100;
-}
+function getPromoDiscount(cart,promo) { return getPricingQuote(cart,promo).discountCents / 100; }
 
-function renderPromoStatus(promo, cart = []) {
-  if (!activePromoCopy) return;
-  if (promo.auto) {
-    activePromoCopy.innerHTML = '<strong>40% off products in this store is applied automatically.</strong> No code needed; additional offers cannot be combined.';
-    activePromoCopy.dataset.state = 'valid';
-    return;
+function renderPromoStatus(promo,cart=[]) {
+  const quote=getPricingQuote(cart,promo);
+  if (activePromoCopy) {
+    activePromoCopy.textContent = promo.partnerCode ? 'Partner code '+promo.code+' saved. '+(quote.codeWins ? '30% partner savings applied.' : 'The automatic offer gives you the better price; your referral stays linked.') : promo.code ? (promo.isValid ? (quote.codeWins ? quote.message : 'Code '+promo.code+' saved. Automatic savings give you the better price.') : 'This code is not active. Automatic savings still apply.') : 'Your best eligible discount is applied automatically.';
+    activePromoCopy.dataset.state = promo.code && !promo.isValid ? 'invalid' : 'valid';
   }
-  if (promo.partnerCode) {
-    activePromoCopy.innerHTML = `Partner code <strong>${escapeHtml(promo.code)}</strong> applied · 30% off`;
-    activePromoCopy.dataset.state = 'valid';
-    return;
-  }
-  if (!promo.code) {
-    const activePromo = window.JONEZIE_PROMO?.getActivePromo?.();
-    const activeCode = activePromo?.code || 'VIXEN';
-    const activeRate = Number(activePromo?.rate || 0.40);
-    activePromoCopy.innerHTML = `Active code: <strong>${escapeHtml(activeCode)}</strong> (${Math.round(activeRate * 100)}% off)`;
-    activePromoCopy.dataset.state = 'default';
-    return;
-  }
-  if (promo.isValid) {
-    const scope = promo.eligibleVariants ? ' on selected single-vial products' : '';
-    activePromoCopy.innerHTML = `Active code: <strong>${escapeHtml(promo.code)}</strong> (${Math.round(promo.rate * 100)}% off${scope})`;
-    if (promo.eligibleVariants && cart.length && !getPromoDiscount(cart, promo)) {
-      activePromoCopy.innerHTML += '. No eligible items in this cart.';
-    }
-    activePromoCopy.dataset.state = 'valid';
-    return;
-  }
-  activePromoCopy.innerHTML = `Code <strong>${escapeHtml(promo.code)}</strong> is not active.`;
-  activePromoCopy.dataset.state = 'invalid';
+  const status=document.querySelector('[data-tier-status]');
+  if(status) status.textContent=quote.message;
 }
 
 function renderPartnerOffer(cart, promo) {
@@ -690,8 +502,7 @@ function renderPartnerOffer(cart, promo) {
     return;
   }
   const subtotalCents = cart.reduce((sum, item) => sum + Math.round(item.unitPrice * 100) * item.quantity, 0);
-  const discountedMerchandiseCents = subtotalCents
-    - affiliatePricing.percentCents(subtotalCents, affiliatePricing.PARTNER_DISCOUNT_BPS);
+  const discountedMerchandiseCents = getPricingQuote(cart,promo).merchandiseCents;
   const remainingCents = Math.max(0, affiliatePricing.FREE_GROUND_THRESHOLD_CENTS - discountedMerchandiseCents);
   partnerShippingStatus.textContent = remainingCents
     ? `${formatMoney(remainingCents / 100)} more after discount unlocks free USPS Ground Advantage.`
@@ -940,6 +751,8 @@ function buildSubmittedOrderSnapshot(payload) {
       : 'Shipping pending',
     shippingMethodName: payload.shippingMethod?.label || 'Shipping pending',
     shippingWindow: payload.shippingMethod?.window || 'Invoice follow-up pending',
+    includedWithOrder: payload.includedWithOrder,
+    discountMessage: payload.discountMessage,
     items: payload.items
   };
 }
@@ -1013,8 +826,16 @@ function renderSubmittedOrderPremium() {
 
       <div class="checkout-complete-order">
         <span class="checkout-complete-label">Your Request</span>
-        <ul class="checkout-complete-list">${orderLines}</ul>
+        <ul class="checkout-complete-list">${orderLines}<li><span>Jonezie Gift</span><strong>Complimentary</strong></li></ul>
       </div>
+      <dl class="confirmation-totals">
+        <div><dt>Merchandise subtotal</dt><dd>${formatMoney(submittedOrderSnapshot.subtotal)}</dd></div>
+        <div><dt>Discount</dt><dd>− ${formatMoney(submittedOrderSnapshot.discountAmount)}</dd></div>
+        <div><dt>Shipping</dt><dd>${submittedOrderSnapshot.quoteRequired ? 'Quoted on invoice' : formatMoney(submittedOrderSnapshot.shippingCost)}</dd></div>
+        <div><dt>Jonezie Cash requested</dt><dd>− ${formatMoney(submittedOrderSnapshot.cashAmount)}</dd></div>
+      </dl>
+      <p class="tier-cart-status">${escapeHtml(submittedOrderSnapshot.discountMessage || '')}</p>
+
 
       <h3>What happens next</h3>
       <div class="checkout-next-grid">
@@ -1032,7 +853,7 @@ function renderSubmittedOrderPremium() {
 }
 
 function renderCart() {
-  if (cashCard) cashCard.hidden = AD_SALE_MODE || !activePartnerCodes.size;
+  if (cashCard) cashCard.hidden = false;
   if (!cartRoot) return;
   if (submittedOrderSnapshot) {
     if (completedOrderHost && cartRoot.parentElement !== completedOrderHost) completedOrderHost.appendChild(cartRoot);
@@ -1043,6 +864,7 @@ function renderCart() {
   if (cartHome && cartRoot.parentElement !== cartHome) cartHome.prepend(cartRoot);
 
   const cart = getCart();
+  renderBacOffer(cart);
   document.body.classList.toggle('checkout-cart-empty', !cart.length);
   if (!cart.length) cartPreviewExpanded = false;
   updateCartPreview(cart.length);
@@ -1156,7 +978,8 @@ cartToggle?.addEventListener('click', () => {
 });
 
 document.querySelector('[data-apply-promo]')?.addEventListener('click', () => {
-  if (submittedOrderSnapshot || AD_SALE_MODE) return;
+  if (submittedOrderSnapshot) return;
+  window.JONEZIE_STOREFRONT.saveCode(promoCodeInput?.value || '');
   const cart = getCart();
   trackPromoIfValid(getPromoDetails(), cart);
   renderCart();
@@ -1217,12 +1040,16 @@ function buildOrderRequestPayload({
       shippingCountry: country,
       shippingAddress
     },
-    promoCode: promo.isValid && (!promo.auto || discountAmount > 0) &&
-      (!promo.eligibleVariants || discountAmount > 0) ? promo.code : '',
+    pricingVersion: window.JONEZIE_PRICING.VERSION,
+    discountLabel: getPricingQuote(cart,promo).discountLabel,
+    discountMessage: getPricingQuote(cart,promo).message,
+    eligibleItemCount: getPricingQuote(cart,promo).eligibleCount,
+    promoCode: promo.isValid ? promo.code : '',
     partnerOffer: promo.partnerCode ? {
       code: promo.code,
       refCode: promo.refCode,
-      discountRate: 0.30,
+      discountRate: getPricingQuote(cart,promo).codeWins ? .30 : getPricingQuote(cart,promo).automaticBps / 10000,
+      attributionPreserved: true,
       reviewStatus: 'Verify active partner code before invoicing',
       rewardNote: 'Partner credit is earned only after full invoice payment'
     } : null,
@@ -1256,29 +1083,17 @@ function buildOrderRequestPayload({
       estimatedTotal: total,
       estimatedTotalDisplay: quoteRequired ? `${formatMoney(total)} USD + shipping` : formatMoney(total)
     },
-    items: cart.map((item) => {
-      const saleUnitPrice = promo.auto && isAdSaleEligibleItem(item)
-        ? window.JONEZIE_PROMO.getAdSaleUnitPrice(item.unitPrice) : item.unitPrice;
-      return {
-        slug: item.slug,
-        name: item.name,
-        code: item.code,
-        mgOption: item.mgOption,
-        packLabel: item.packLabel,
-        quantity: item.quantity,
-        inventoryStatus: getInventoryLabel(item.inventoryStatus),
-        backorderNote: String(item.backorderNote || '').trim(),
-        unitPrice: saleUnitPrice,
-        unitPriceDisplay: formatMoney(saleUnitPrice),
-        regularUnitPrice: promo.auto ? item.unitPrice : undefined,
-        lineTotal: saleUnitPrice * item.quantity,
-        lineTotalDisplay: formatMoney(saleUnitPrice * item.quantity)
-      };
-    }),
-    includedWithOrder: [
-      'Free vial cap cover',
-      'Free 10 mL BAC Water',
-    ],
+    items: getPricingQuote(cart,promo).lines.map(line => ({
+      slug:line.slug,name:line.name,code:line.code,mgOption:line.mgOption,packKey:line.packKey,packLabel:line.packLabel,
+      quantity:line.quantity,inventoryStatus:getInventoryLabel(line.inventoryStatus),backorderNote:line.backorderNote,
+      unitPrice:line.currentCents/100,unitPriceDisplay:window.JONEZIE_PRICING.money(line.currentCents),
+      regularUnitPrice:line.regularCents/100,regularUnitPriceDisplay:window.JONEZIE_PRICING.money(line.regularCents),
+      lineTotal:line.lineCents/100,lineTotalDisplay:window.JONEZIE_PRICING.money(line.lineCents),discountBps:line.discountBps
+    })),
+    includedWithOrder: ['Jonezie Gift'],
+    decemberCoolerOffer: new Date().toISOString().slice(0,7)==='2026-12' ? 'December first-order Jonezie Retro Cooler offer; eligibility confirmed during review.' : null,
+
+
     pageUrl: window.location.href,
     timezone: String(Intl.DateTimeFormat().resolvedOptions().timeZone || '').trim(),
     locale: String(navigator.language || '').trim(),
@@ -1315,7 +1130,7 @@ function buildOrderRequestLines(payload) {
     `Shipping Address: ${payload.customer.shippingAddress || 'Not provided'}`,
     `Shipping Method: ${shippingLine}`,
     `Promo code: ${payload.promoCode || 'None'}`,
-    ...(payload.partnerOffer ? [`Partner offer: 30% off; verify code ${payload.partnerOffer.code} before invoicing`,
+    ...(payload.partnerOffer ? [`Partner attribution: verify code ${payload.partnerOffer.code} before invoicing`,
       ...(payload.partnerOffer.refCode ? [`RefRef tracking code: ${payload.partnerOffer.refCode}`] : []),
       'Partner reward: confirm full invoice payment before issuing Jonezie Cash'] : []),
     ...(payload.creditRequest ? [`Jonezie Cash code: ${payload.creditRequest.code}`,
@@ -1331,7 +1146,7 @@ function buildOrderRequestLines(payload) {
 
   lines.push('');
   lines.push(`Subtotal: ${payload.totals.subtotalDisplay}`);
-  lines.push(`Discount: ${payload.promoCode ? `${payload.totals.discountDisplay} (${payload.promoCode})` : '$0.00'}`);
+  lines.push(`Discount: ${payload.totals.discountDisplay} (${payload.discountLabel || 'Automatic savings'})`);
   lines.push(`Shipping: ${payload.shippingMethod ? `${payload.totals.shippingDisplay} (${payload.shippingMethod.label})` : '$0.00'}`);
   if (payload.creditRequest) lines.push(`Jonezie Cash requested: ${payload.totals.creditRequestedDisplay} (pending verification)`);
   lines.push(`Estimated Total: ${payload.totals.estimatedTotalDisplay}`);
@@ -1403,58 +1218,48 @@ function buildOrderRequestSubmission(payload) {
   return { ...payload, notes };
 }
 
-async function submitOrderRequest(payload) {
-  const endpoint = getOrderRequestEndpoint();
-  if (!endpoint) {
-    if (isLocalPreview()) {
-      return { ok: true, mode: 'manual-email' };
-    }
-
-    return { ok: true, mode: 'manual-email' };
-  }
-
-  const request = fetch(endpoint, {
-      method: 'POST',
-      mode: 'no-cors',
-      cache: 'no-store',
-      credentials: 'omit',
-      keepalive: true,
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: JSON.stringify(buildOrderRequestSubmission(payload))
-    })
-    .then(() => ({ status: 'completed' }))
-    .catch((error) => ({ status: 'failed', error }));
-
-  let timeoutId = null;
-  const timeout = new Promise((resolve) => {
-    timeoutId = window.setTimeout(() => resolve({ status: 'timeout' }), ORDER_REQUEST_RESPONSE_TIMEOUT_MS);
+let receiptCallbackSequence=0;
+function readOrderReceipt(endpoint,params) {
+  return new Promise((resolve,reject)=>{
+    const callback='jonezieReceipt'+Date.now()+(++receiptCallbackSequence);
+    const url=new URL(endpoint); Object.entries({...params,callback}).forEach(([key,value])=>url.searchParams.set(key,value));
+    const script=document.createElement('script');
+    let timer;
+    const cleanup=()=>{clearTimeout(timer);delete window[callback];script.remove();};
+    window[callback]=data=>{cleanup();resolve(data);};
+    script.onerror=()=>{cleanup();reject(new Error('Order verification is unavailable. Please try again.'));};
+    timer=setTimeout(()=>{cleanup();reject(new Error('Order verification timed out. Please retry.'));},10000);
+    script.src=url.href;document.head.appendChild(script);
   });
-  const result = await Promise.race([request, timeout]);
-  if (result.status !== 'timeout' && timeoutId !== null) window.clearTimeout(timeoutId);
-
-  if (result.status === 'timeout') {
-    console.warn('Order request response timed out; the background request is still running.');
-    // The request can finish after the confirmation is shown. Count the lead only
-    // if that background request actually completes, never merely on the timer.
-    request.then((lateResult) => {
-      if (lateResult.status !== 'completed') return;
-      try {
-        window.JONEZIE_TIKTOK_PIXEL?.trackOrderRequest(payload.orderId);
-      } catch (error) {
-        console.warn('Could not track the completed order request.', error);
-      }
-    });
-    return { ok: true, mode: 'remote', reason: 'response-timeout' };
+}
+async function submitOrderRequest(payload) {
+  const endpoint=getOrderRequestEndpoint();
+  if(!endpoint) return {ok:false};
+  try {
+    const token=Array.from(crypto.getRandomValues(new Uint8Array(16)),byte=>byte.toString(16).padStart(2,'0')).join('');
+    payload.receiptToken=token;
+    if(isLocalPreview() && endpoint.startsWith('/preview/')) {
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildOrderRequestSubmission(payload))});
+      const accepted=await response.json();
+      if(!accepted.ok) throw new Error(accepted.error||'Preview validation failed.');
+      return {ok:true,mode:'preview'};
+    }
+    // Refuse to send to a backend that has not installed the matching pricing release.
+    const capabilities=await readOrderReceipt(endpoint,{action:'capabilities'});
+    if(!capabilities.ok || capabilities.pricingVersion!==payload.pricingVersion) throw new Error('Checkout is being updated. Please refresh and try again.');
+    await fetch(endpoint,{method:'POST',mode:'no-cors',cache:'no-store',credentials:'omit',keepalive:true,
+      headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(buildOrderRequestSubmission(payload))});
+    for(let attempt=0;attempt<8;attempt++) {
+      const receipt=await readOrderReceipt(endpoint,{action:'receipt',orderId:payload.orderId,receiptToken:token});
+      if(receipt.ok) return {ok:true,mode:'remote'};
+      if(!receipt.pending) throw new Error(receipt.error||'The request could not be accepted. Please refresh checkout.');
+      await new Promise(resolve=>setTimeout(resolve,1500));
+    }
+    throw new Error('We could not verify receipt yet. Your cart is saved. Please contact orders@jonezielabs.com with order '+payload.orderId+' before resubmitting.');
+  } catch(error) {
+    console.warn('Order request not confirmed.',error);
+    return {ok:false,error:error.message};
   }
-
-  if (result.status === 'failed') {
-    console.error('Order request submission failed.', result.error);
-    return { ok: true, mode: 'manual-email', reason: 'network-error' };
-  }
-
-  return { ok: true, mode: 'remote' };
 }
 
 form?.addEventListener('submit', async (event) => {
@@ -1541,7 +1346,7 @@ form?.addEventListener('submit', async (event) => {
   if (clearCartButton) clearCartButton.disabled = false;
 
   if (!submission.ok) {
-    setFeedback('We could not submit your order request. Please try again or email orders@jonezielabs.com for help.', 'error');
+    setFeedback(submission.error || 'We could not submit your order request. Your cart is saved. Please try again or email orders@jonezielabs.com for help.', 'error');
     return;
   }
 
@@ -1600,6 +1405,7 @@ clearCartButton?.addEventListener('click', () => {
 
 promoCodeInput?.addEventListener('input', () => {
   if (submittedOrderSnapshot) return;
+  window.JONEZIE_STOREFRONT.saveCode(promoCodeInput?.value || '');
   const cart = getCart();
   trackPromoIfValid(getPromoDetails(), cart);
   renderCart();
@@ -1640,4 +1446,27 @@ async function loadActivePartnerCodes() {
   }
 }
 
-if (!AD_SALE_MODE) loadActivePartnerCodes();
+loadActivePartnerCodes();
+
+// Inline add-on mutates only cart data; contact, shipping, attribution and credit inputs stay mounted.
+let addingBacWater = false;
+function renderBacOffer(cart) {
+  const host=document.querySelector('[data-bac-offer]');
+  if(!host) return;
+  const offer=window.JONEZIE_PRICING.bacOffer(cart,window.JONEZIE_STOREFRONT.catalog(),getPromoDetails());
+  host.hidden=!offer || !!submittedOrderSnapshot;
+  if(!offer) { host.replaceChildren(); return; }
+  host.innerHTML=`<div class="bac-offer-top"><img src="${escapeHtml(offer.item.image)}" alt="" width="52" height="52" /><div><strong>Need BAC Water?</strong><span>10 mL BAC Water</span></div><strong>${window.JONEZIE_PRICING.money(offer.priceCents)}</strong><button type="button" data-add-bac>Add</button></div><p>${offer.unlocks ? 'Add BAC Water to unlock 40% off your eligible items.' : 'Optional paid add-on · Counts toward 3+ eligible items.'}</p>`;
+  host.querySelector('[data-add-bac]').addEventListener('click',event=>{
+    if(addingBacWater || submittedOrderSnapshot) return;
+    addingBacWater=true; event.currentTarget.disabled=true;
+    try {
+      const latest=getCart();
+      const checked=window.JONEZIE_PRICING.bacOffer(latest,window.JONEZIE_STOREFRONT.catalog(),getPromoDetails());
+      if(checked) { setCart([...latest,checked.item]); window.JONEZIE_ANALYTICS?.addToCart({...checked.item,quantity:1}); }
+      renderCart();
+    } finally { addingBacWater=false; }
+  });
+}
+window.addEventListener('jonezie:pricing-updated',()=>{if(!submittedOrderSnapshot)renderCart();});
+window.addEventListener('storage',event=>{if(event.key===CART_KEY && !submittedOrderSnapshot)renderCart();});

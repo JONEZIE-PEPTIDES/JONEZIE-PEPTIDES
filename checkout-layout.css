@@ -2,8 +2,8 @@
 body.checkout-page { background: var(--page-background); font-size: 14px; }
 .checkout-page .page-shell {
   width: min(calc(100% - 40px), 1200px); max-width: 1200px; padding: 0;
-  margin: 24px auto; border: 1px solid var(--field-stroke); border-radius: 22px;
-  overflow: hidden; background: #071e15;
+  margin: 24px auto; border: 0; border-radius: 0;
+  overflow: visible; background: transparent;
 }
 .checkout-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 36px; min-height: 82px; background: #faf5ef; color: #09262c; }
 .checkout-header > a { display: block; width: 178px; }
@@ -17,7 +17,7 @@ body.checkout-page:not(.checkout-order-complete) .checkout-layout { display: gri
 .checkout-page .checkout-title { margin: 0 0 10px; color: #f3f6f5; font: 800 32px/1.15 Manrope, sans-serif; letter-spacing: -1.1px; }
 .checkout-page .checkout-layout .section-heading > p:last-child { margin: 0; color: #abc1c8; font-size: 13px; line-height: 1.6; }
 .checkout-page:not(.checkout-order-complete) .checkout-panel { display: contents; }
-.checkout-page:not(.checkout-order-complete) .checkout-sidebar { grid-column: 2; grid-row: 2; min-width: 0; align-self: stretch; position: static; padding: 28px; border-left: 1px solid var(--field-stroke); background: #0b2c1f; }
+.checkout-page:not(.checkout-order-complete) .checkout-sidebar { grid-column: 2; grid-row: 2; min-width: 0; align-self: stretch; position: static; padding: 28px; border-left: 1px solid var(--field-stroke); background: #061f17; }
 .checkout-page .checkout-summary-card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .checkout-summary-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; }
 .checkout-summary-heading h2 { margin: 0; font: 800 17px/1.4 Manrope, sans-serif; letter-spacing: -.3px; }

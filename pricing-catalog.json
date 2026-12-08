@@ -1,0 +1,1852 @@
+{
+  "version": "20261208-tiers1",
+  "products": [
+    {
+      "name": "MT-1 (Melanotan 1)",
+      "sourceName": "MT-1",
+      "slug": "mt-1",
+      "category": "Aesthetics",
+      "description": "MT-1 (Melanotan 1) is an active aesthetics listing at Jonezie. An aesthetics-focused research product used in skin, pigmentation, collagen, or cosmetic-pathway workflows.",
+      "startingPriceSingle": "$30.27",
+      "startingPrice8": "$211.44",
+      "startingPrice10": "$250.61",
+      "image": "assets/products/20261022/mt-1.webp",
+      "options": [
+        {
+          "code": "M15MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$30.27",
+          "eightVialPrice": "$211.44",
+          "tenVialPrice": "$250.61",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/mt-1.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "MT-2 (Melanotan 2 Acetate)",
+      "sourceName": "MT-2 (Melanotan 2 Acetate)",
+      "slug": "mt-2",
+      "category": "Aesthetics",
+      "description": "MT-2 (Melanotan 2 Acetate) is an active aesthetics listing at Jonezie. An aesthetics-focused research product used in skin, pigmentation, collagen, or cosmetic-pathway workflows.",
+      "startingPriceSingle": "$27.95",
+      "startingPrice8": "$195.21",
+      "startingPrice10": "$231.38",
+      "image": "assets/products/20261022/mt-2.webp",
+      "options": [
+        {
+          "code": "M210MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$27.95",
+          "eightVialPrice": "$195.21",
+          "tenVialPrice": "$231.38",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/mt-2.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "PT-141",
+      "sourceName": "PT-141",
+      "slug": "pt-141",
+      "category": "Performance",
+      "description": "PT-141 is an active performance listing at Jonezie. A performance research compound used in high-output, drive, and function-focused pathway studies.",
+      "startingPriceSingle": "$27.99",
+      "startingPrice8": "$195.49",
+      "startingPrice10": "$231.71",
+      "image": "assets/products/20261022/pt-141.webp",
+      "options": [
+        {
+          "code": "P110MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$27.99",
+          "eightVialPrice": "$195.49",
+          "tenVialPrice": "$231.71",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/pt-141.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Selank",
+      "sourceName": "Selank",
+      "slug": "selank",
+      "category": "Cognitive",
+      "description": "Selank is an active cognitive listing at Jonezie. A cognitive and neuro-support research compound used in focus, stress-response, and restoration-pathway studies.",
+      "startingPriceSingle": "$30.27",
+      "startingPrice8": "$211.44",
+      "startingPrice10": "$250.61",
+      "image": "assets/products/20261022/selank.webp",
+      "options": [
+        {
+          "code": "SEL5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$30.27",
+          "eightVialPrice": "$211.44",
+          "tenVialPrice": "$250.61",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "SEL10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$27.95",
+          "eightVialPrice": "$195.21",
+          "tenVialPrice": "$231.38",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/selank.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Oxytocin Acetate",
+      "sourceName": "Oxytocin Acetate",
+      "slug": "oxytocin-acetate",
+      "category": "Cognitive",
+      "description": "Oxytocin Acetate is an active cognitive listing at Jonezie. A cognitive and neuro-support research compound used in focus, stress-response, and restoration-pathway studies.",
+      "startingPriceSingle": "$20.18",
+      "startingPrice8": "$140.96",
+      "startingPrice10": "$167.08",
+      "image": "oxytocin-acetate-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "OA2MG",
+          "specification": "2mg*10vials",
+          "mgOption": "2mg",
+          "singleVialPrice": "$20.18",
+          "eightVialPrice": "$140.96",
+          "tenVialPrice": "$167.08",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Epithalon",
+      "sourceName": "Epithalon",
+      "slug": "epithalon",
+      "category": "Cellular",
+      "description": "Epithalon is an active cellular listing at Jonezie. A cellular-function research compound used in mitochondrial, longevity, or whole-cell signaling studies.",
+      "startingPriceSingle": "$27.99",
+      "startingPrice8": "$195.49",
+      "startingPrice10": "$231.71",
+      "image": "assets/products/20261022/epithalon.webp",
+      "options": [
+        {
+          "code": "EPI10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$27.99",
+          "eightVialPrice": "$195.49",
+          "tenVialPrice": "$231.71",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "EPI50MG",
+          "specification": "50mg*10vials",
+          "mgOption": "50mg",
+          "singleVialPrice": "$74.00",
+          "eightVialPrice": "$516.86",
+          "tenVialPrice": "$612.61",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/epithalon.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "BPC-157",
+      "sourceName": "BPC157",
+      "slug": "bpc-157",
+      "category": "Recovery",
+      "description": "BPC-157 is an active recovery listing at Jonezie. A recovery-focused research peptide used for tissue-repair, inflammatory-signaling, and resilience-pathway studies.",
+      "startingPriceSingle": "$26.91",
+      "startingPrice8": "$187.95",
+      "startingPrice10": "$222.77",
+      "image": "assets/products/20261022/bpc-157.webp",
+      "options": [
+        {
+          "code": "B15MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$26.91",
+          "eightVialPrice": "$187.95",
+          "tenVialPrice": "$222.77",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "B110MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$37.99",
+          "eightVialPrice": "$265.34",
+          "tenVialPrice": "$314.49",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/bpc-157.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Wolverine (BPC 5mg + TB 5mg)",
+      "sourceName": "WOLVERINE (BPC 5mg + TB 5mg)",
+      "slug": "bpc-5mg-plus-tb-5mg",
+      "category": "Recovery",
+      "description": "Wolverine (BPC 5mg + TB 5mg) is an active recovery listing at Jonezie. A recovery-focused research peptide used for tissue-repair, inflammatory-signaling, and resilience-pathway studies.",
+      "startingPriceSingle": "$65.91",
+      "startingPrice8": "$460.34",
+      "startingPrice10": "$545.62",
+      "image": "assets/products/20261022/wolverine.webp",
+      "options": [
+        {
+          "code": "B5P10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$65.91",
+          "eightVialPrice": "$460.34",
+          "tenVialPrice": "$545.62",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/wolverine.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Semax",
+      "sourceName": "Semax",
+      "slug": "semax",
+      "category": "Cognitive",
+      "description": "Semax is an active cognitive listing at Jonezie. A cognitive and neuro-support research compound used in focus, stress-response, and restoration-pathway studies.",
+      "startingPriceSingle": "$26.91",
+      "startingPrice8": "$187.95",
+      "startingPrice10": "$222.77",
+      "image": "assets/products/20261022/semax.webp",
+      "options": [
+        {
+          "code": "SEM5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$26.91",
+          "eightVialPrice": "$187.95",
+          "tenVialPrice": "$222.77",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "SEM10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$27.95",
+          "eightVialPrice": "$195.21",
+          "tenVialPrice": "$231.38",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/semax.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Semaglutide",
+      "sourceName": "Semaglutide",
+      "slug": "semaglutide",
+      "category": "Metabolic",
+      "description": "Semaglutide is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$26.91",
+      "startingPrice8": "$187.95",
+      "startingPrice10": "$222.77",
+      "image": "assets/products/20261022/semaglutide-20261028.webp",
+      "options": [
+        {
+          "code": "SEM5MG2",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$26.91",
+          "eightVialPrice": "$187.95",
+          "tenVialPrice": "$222.77",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "SEM10MG2",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$33.64",
+          "eightVialPrice": "$234.94",
+          "tenVialPrice": "$278.46",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "SEM15MG",
+          "specification": "15mg*10vials",
+          "mgOption": "15mg",
+          "singleVialPrice": "$40.36",
+          "eightVialPrice": "$281.92",
+          "tenVialPrice": "$334.15",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "SEM20MG",
+          "specification": "20mg*10vials",
+          "mgOption": "20mg",
+          "singleVialPrice": "$50.46",
+          "eightVialPrice": "$352.40",
+          "tenVialPrice": "$417.69",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "SEM30MG",
+          "specification": "30mg*10vials",
+          "mgOption": "30mg",
+          "singleVialPrice": "$63.91",
+          "eightVialPrice": "$446.38",
+          "tenVialPrice": "$529.07",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/semaglutide-20261028.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "SS-31",
+      "sourceName": "SS-31",
+      "slug": "ss-31",
+      "category": "Cellular",
+      "description": "SS-31 is an active cellular listing at Jonezie. A cellular-function research compound used in mitochondrial, longevity, or whole-cell signaling studies.",
+      "startingPriceSingle": "$47.09",
+      "startingPrice8": "$328.91",
+      "startingPrice10": "$389.84",
+      "image": "assets/products/20261022/ss-31.webp",
+      "options": [
+        {
+          "code": "S310MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$47.09",
+          "eightVialPrice": "$328.91",
+          "tenVialPrice": "$389.84",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "S350MG",
+          "specification": "50mg*10vials",
+          "mgOption": "50mg",
+          "singleVialPrice": "$195.10",
+          "eightVialPrice": "$1,362.63",
+          "tenVialPrice": "$1,615.07",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/ss-31.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Tirzepatide",
+      "sourceName": "Tirzepatide",
+      "slug": "tirzepatide",
+      "category": "Metabolic",
+      "description": "Tirzepatide is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$33.64",
+      "startingPrice8": "$234.94",
+      "startingPrice10": "$278.46",
+      "image": "assets/products/20261022/tirzepatide-20261027.webp",
+      "options": [
+        {
+          "code": "TIR10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$33.64",
+          "eightVialPrice": "$234.94",
+          "tenVialPrice": "$278.46",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "TIR15MG",
+          "specification": "15mg*10vials",
+          "mgOption": "15mg",
+          "singleVialPrice": "$43.73",
+          "eightVialPrice": "$305.42",
+          "tenVialPrice": "$362.00",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "TIR20MG",
+          "specification": "20mg*10vials",
+          "mgOption": "20mg",
+          "singleVialPrice": "$53.82",
+          "eightVialPrice": "$375.90",
+          "tenVialPrice": "$445.54",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "TIR30MG",
+          "specification": "30mg*10vials",
+          "mgOption": "30mg",
+          "singleVialPrice": "$63.91",
+          "eightVialPrice": "$446.38",
+          "tenVialPrice": "$529.07",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/tirzepatide-20261027.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "CJC-1295 Without DAC",
+      "sourceName": "CJC-1295 Without DAC",
+      "slug": "cjc-1295-without-dac",
+      "category": "Growth",
+      "description": "CJC-1295 Without DAC is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
+      "startingPriceSingle": "$43.73",
+      "startingPrice8": "$305.42",
+      "startingPrice10": "$362.00",
+      "image": "assets/products/20261022/cjc-1295-without-dac.webp",
+      "options": [
+        {
+          "code": "C1W5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$43.73",
+          "eightVialPrice": "$305.42",
+          "tenVialPrice": "$362.00",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "C1W10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$74.00",
+          "eightVialPrice": "$516.86",
+          "tenVialPrice": "$612.61",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/cjc-1295-without-dac.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "HCG",
+      "sourceName": "HCG",
+      "slug": "hcg",
+      "category": "Growth",
+      "description": "HCG is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
+      "startingPriceSingle": "$50.46",
+      "startingPrice8": "$352.40",
+      "startingPrice10": "$417.69",
+      "image": "assets/products/20261022/hcg.webp",
+      "options": [
+        {
+          "code": "HCG5KIU",
+          "specification": "5000iu*10vials",
+          "mgOption": "5000iu",
+          "singleVialPrice": "$50.46",
+          "eightVialPrice": "$352.40",
+          "tenVialPrice": "$417.69",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "HCG10KIU",
+          "specification": "10000iu/10vials",
+          "mgOption": "10000iu",
+          "singleVialPrice": "$90.82",
+          "eightVialPrice": "$634.33",
+          "tenVialPrice": "$751.84",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/hcg.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "AOD",
+      "sourceName": "AOD",
+      "slug": "aod",
+      "category": "Metabolic",
+      "description": "AOD is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$47.99",
+      "startingPrice8": "$335.18",
+      "startingPrice10": "$397.27",
+      "image": "OFFICAL%20PRODUCT%20IMAGES%20FOR%20JONEZIE%20LABS%20SITE/AOD_5MG_3ML_Vial_Jonezie_Labs_.webp?v=20260501a",
+      "options": [
+        {
+          "code": "AOD5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$47.99",
+          "eightVialPrice": "$335.18",
+          "tenVialPrice": "$397.27",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Tesamorelin",
+      "sourceName": "Tesamorelin",
+      "slug": "tesamorelin",
+      "category": "Growth",
+      "description": "Tesamorelin is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
+      "startingPriceSingle": "$53.82",
+      "startingPrice8": "$375.90",
+      "startingPrice10": "$445.54",
+      "image": "assets/products/20261022/tesamorelin.webp",
+      "options": [
+        {
+          "code": "TES5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$53.82",
+          "eightVialPrice": "$375.90",
+          "tenVialPrice": "$445.54",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "TES10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$67.99",
+          "eightVialPrice": "$474.87",
+          "tenVialPrice": "$562.84",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "TES15MG",
+          "specification": "15mg*10vials",
+          "mgOption": "15mg",
+          "singleVialPrice": "$134.55",
+          "eightVialPrice": "$939.74",
+          "tenVialPrice": "$1,113.84",
+          "inventoryStatus": "backorder",
+          "internalLeadDays": "20-23"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/tesamorelin.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "GHK-CU",
+      "sourceName": "GHK-CU",
+      "slug": "ghk-cu",
+      "category": "Aesthetics",
+      "description": "GHK-CU is an active aesthetics listing at Jonezie. An aesthetics-focused research product used in skin, pigmentation, collagen, or cosmetic-pathway workflows.",
+      "startingPriceSingle": "$25.77",
+      "startingPrice8": "$179.99",
+      "startingPrice10": "$213.33",
+      "image": "assets/products/20261022/ghk-cu.webp",
+      "options": [
+        {
+          "code": "GC50MG",
+          "specification": "50mg*10vials",
+          "mgOption": "50mg",
+          "singleVialPrice": "$25.77",
+          "eightVialPrice": "$179.99",
+          "tenVialPrice": "$213.33",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "GC100MG",
+          "specification": "100mg*10vials",
+          "mgOption": "100mg",
+          "singleVialPrice": "$33.64",
+          "eightVialPrice": "$234.94",
+          "tenVialPrice": "$278.46",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/ghk-cu.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Kisspeptin-10",
+      "sourceName": "KissPeptin-10",
+      "slug": "kisspeptin-10",
+      "category": "Performance",
+      "description": "Kisspeptin-10 is an active performance listing at Jonezie. A performance research compound used in high-output, drive, and function-focused pathway studies.",
+      "startingPriceSingle": "$33.64",
+      "startingPrice8": "$234.94",
+      "startingPrice10": "$278.46",
+      "image": "assets/products/20261022/kisspeptin-10.webp",
+      "options": [
+        {
+          "code": "K15MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$33.64",
+          "eightVialPrice": "$234.94",
+          "tenVialPrice": "$278.46",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "K110MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$47.99",
+          "eightVialPrice": "$335.18",
+          "tenVialPrice": "$397.27",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/kisspeptin-10.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "MOTS-c",
+      "sourceName": "MOTS-c",
+      "slug": "mots-c",
+      "category": "Cellular",
+      "description": "MOTS-c is an active cellular listing at Jonezie. A cellular-function research compound used in mitochondrial, longevity, or whole-cell signaling studies.",
+      "startingPriceSingle": "$37.50",
+      "startingPrice8": "$261.91",
+      "startingPrice10": "$310.43",
+      "image": "assets/products/20261022/mots-c.webp",
+      "options": [
+        {
+          "code": "MC10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$37.50",
+          "eightVialPrice": "$261.91",
+          "tenVialPrice": "$310.43",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "MC40MG",
+          "specification": "40mg*10vials",
+          "mgOption": "40mg",
+          "singleVialPrice": "$100.91",
+          "eightVialPrice": "$704.81",
+          "tenVialPrice": "$835.38",
+          "inventoryStatus": "backorder",
+          "internalLeadDays": "20-23"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/mots-c.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "KPV",
+      "sourceName": "KPV",
+      "slug": "kpv",
+      "category": "Aesthetics",
+      "description": "KPV is an active aesthetics listing at Jonezie. An aesthetics-focused research product used in skin, pigmentation, collagen, or cosmetic-pathway workflows.",
+      "startingPriceSingle": "$37.50",
+      "startingPrice8": "$261.91",
+      "startingPrice10": "$310.43",
+      "image": "assets/products/20261022/kpv.webp",
+      "options": [
+        {
+          "code": "KPV10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$37.50",
+          "eightVialPrice": "$261.91",
+          "tenVialPrice": "$310.43",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/kpv.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "GLP-3(RT)",
+      "sourceName": "Retatrutide",
+      "slug": "retatrutide",
+      "category": "Metabolic",
+      "description": "GLP-3(RT) is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$54.59",
+      "startingPrice8": "$381.28",
+      "startingPrice10": "$451.91",
+      "image": "assets/products/20261022/retatrutide.webp",
+      "options": [
+        {
+          "code": "RET10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$54.59",
+          "eightVialPrice": "$381.28",
+          "tenVialPrice": "$451.91",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "RET15MG",
+          "specification": "15mg*10vials",
+          "mgOption": "15mg",
+          "singleVialPrice": "$69.37",
+          "eightVialPrice": "$484.50",
+          "tenVialPrice": "$574.26",
+          "inventoryStatus": "backorder",
+          "internalLeadDays": "20-23"
+        },
+        {
+          "code": "RET20MG",
+          "specification": "20mg*10vials",
+          "mgOption": "20mg",
+          "singleVialPrice": "$99.00",
+          "eightVialPrice": "$691.45",
+          "tenVialPrice": "$819.55",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "RET30MG",
+          "specification": "30mg*10vials",
+          "mgOption": "30mg",
+          "singleVialPrice": "$126.55",
+          "eightVialPrice": "$883.87",
+          "tenVialPrice": "$1,047.61",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/retatrutide.webp",
+      "hideUntilNewImage": false,
+      "searchAliases": [
+        "reta",
+        "retatrutide"
+      ]
+    },
+    {
+      "name": "Dermorphin",
+      "sourceName": "Dermorphin",
+      "slug": "dermorphin",
+      "category": "Performance",
+      "description": "Dermorphin is an active performance listing at Jonezie. A performance research compound used in high-output, drive, and function-focused pathway studies.",
+      "startingPriceSingle": "$33.64",
+      "startingPrice8": "$234.94",
+      "startingPrice10": "$278.46",
+      "image": "dermorphin-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "DER5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$33.64",
+          "eightVialPrice": "$234.94",
+          "tenVialPrice": "$278.46",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Glutathione",
+      "sourceName": "Glutathione",
+      "slug": "glutathione",
+      "category": "Support",
+      "description": "Glutathione is an active support listing at Jonezie. A support product used in laboratory handling, preparation, and workflow support.",
+      "startingPriceSingle": "$26.91",
+      "startingPrice8": "$187.95",
+      "startingPrice10": "$222.77",
+      "image": "assets/products/20261022/glutathione.webp",
+      "options": [
+        {
+          "code": "GLU600MG",
+          "specification": "600mg*10vials",
+          "mgOption": "600mg",
+          "singleVialPrice": "$26.91",
+          "eightVialPrice": "$187.95",
+          "tenVialPrice": "$222.77",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "GLU1200MG",
+          "specification": "1200mg*10vials",
+          "mgOption": "1200mg",
+          "singleVialPrice": "$37.00",
+          "eightVialPrice": "$258.43",
+          "tenVialPrice": "$306.31",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "GLU1500MG",
+          "specification": "1500mg*10vials",
+          "mgOption": "1500mg",
+          "singleVialPrice": "$49.18",
+          "eightVialPrice": "$343.49",
+          "tenVialPrice": "$407.12",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/glutathione.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "BAC Water",
+      "sourceName": "BAC Water",
+      "slug": "bac-water",
+      "category": "Support",
+      "description": "BAC Water is an active support listing at Jonezie. A support product used in laboratory handling, preparation, and workflow support.",
+      "startingPriceSingle": "$10.09",
+      "startingPrice8": "$70.48",
+      "startingPrice10": "$83.54",
+      "image": "assets/products/20261022/bac-water.webp",
+      "options": [
+        {
+          "code": "BW10ML",
+          "specification": "10ml/10vials",
+          "mgOption": "10ml",
+          "singleVialPrice": "$10.09",
+          "eightVialPrice": "$70.48",
+          "tenVialPrice": "$83.54",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/bac-water.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "B12",
+      "sourceName": "B12 10000mcg 10ml",
+      "slug": "b12-10000mcg-10ml",
+      "category": "Support",
+      "description": "B12 is an active support listing at Jonezie. A support product used in laboratory handling, preparation, and workflow support.",
+      "startingPriceSingle": "$17.00",
+      "startingPrice8": "$136.00",
+      "startingPrice10": "$170.00",
+      "image": "assets/products/20261022/b12-3000mcg-3ml.webp",
+      "options": [
+        {
+          "code": "B113000MCG",
+          "specification": "3000 MCG / 3 mL*10vials",
+          "mgOption": "3000 MCG / 3 mL",
+          "singleVialPrice": "$17.00",
+          "eightVialPrice": "$136.00",
+          "tenVialPrice": "$170.00",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "B11000MCG",
+          "specification": "10,000mcg / 10ml*10vials",
+          "mgOption": "10,000mcg / 10ml",
+          "singleVialPrice": "$22.00",
+          "eightVialPrice": "$176.00",
+          "tenVialPrice": "$220.00",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/b12-3000mcg-3ml.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Cagrilintide 2.5mg + Semaglutide 2.5mg",
+      "sourceName": "Cagrilintide2.5mg+Semaglutide2.5mg",
+      "slug": "cagrilintide-2-5mg-plus-semaglutide-2-5mg",
+      "category": "Metabolic",
+      "description": "Cagrilintide 2.5mg + Semaglutide 2.5mg is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$53.82",
+      "startingPrice8": "$375.90",
+      "startingPrice10": "$445.54",
+      "image": "OFFICAL%20PRODUCT%20IMAGES%20FOR%20JONEZIE%20LABS%20SITE/CAG_SEMA_5MG_3ML_Vial.webp?v=20260501a",
+      "options": [
+        {
+          "code": "C255MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$53.82",
+          "eightVialPrice": "$375.90",
+          "tenVialPrice": "$445.54",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Cagrilintide 5mg + Semaglutide 5mg",
+      "sourceName": "Cagrilintide5mg+Semaglutide5mg",
+      "slug": "cagrilintide-5mg-plus-semaglutide-5mg",
+      "category": "Metabolic",
+      "description": "Cagrilintide 5mg + Semaglutide 5mg is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$90.82",
+      "startingPrice8": "$634.33",
+      "startingPrice10": "$751.84",
+      "image": "assets/products/20261022/cagrilintide-5mg-plus-semaglutide-5mg-20261028.webp",
+      "options": [
+        {
+          "code": "C5P10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$90.82",
+          "eightVialPrice": "$634.33",
+          "tenVialPrice": "$751.84",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/cagrilintide-5mg-plus-semaglutide-5mg-20261028.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "HMG",
+      "sourceName": "HMG",
+      "slug": "hmg",
+      "category": "Growth",
+      "description": "HMG is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
+      "startingPriceSingle": "$40.36",
+      "startingPrice8": "$281.92",
+      "startingPrice10": "$334.15",
+      "image": "hmg-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "HMG75IU",
+          "specification": "75iu*10vials",
+          "mgOption": "75iu",
+          "singleVialPrice": "$40.36",
+          "eightVialPrice": "$281.92",
+          "tenVialPrice": "$334.15",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Cerebrolysin 60mg",
+      "sourceName": "cerebrolysin",
+      "slug": "cerebrolysin",
+      "category": "Cognitive",
+      "description": "Cerebrolysin is an active cognitive listing at Jonezie. A cognitive and neuro-support research compound used in focus, stress-response, and restoration-pathway studies.",
+      "startingPriceSingle": "$37.00",
+      "startingPrice8": "$258.43",
+      "startingPrice10": "$306.31",
+      "image": "assets/products/20261022/cerebrolysin.webp",
+      "options": [
+        {
+          "code": "CER60MG",
+          "specification": "60mg*10vials",
+          "mgOption": "60mg",
+          "singleVialPrice": "$37.00",
+          "eightVialPrice": "$258.43",
+          "tenVialPrice": "$306.31",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/cerebrolysin.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Cagrilintide",
+      "sourceName": "Cagrilintide",
+      "slug": "cagrilintide",
+      "category": "Metabolic",
+      "description": "Cagrilintide is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$46.74",
+      "startingPrice8": "$326.45",
+      "startingPrice10": "$386.93",
+      "image": "assets/products/20261022/cagrilintide.webp",
+      "options": [
+        {
+          "code": "CAG5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$46.74",
+          "eightVialPrice": "$326.45",
+          "tenVialPrice": "$386.93",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "CAG10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$67.99",
+          "eightVialPrice": "$474.87",
+          "tenVialPrice": "$562.84",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/cagrilintide.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Ara-290",
+      "sourceName": "Ara-290",
+      "slug": "ara-290",
+      "category": "Recovery",
+      "description": "Ara-290 is an active recovery listing at Jonezie. A recovery-focused research peptide used for tissue-repair, inflammatory-signaling, and resilience-pathway studies.",
+      "startingPriceSingle": "$42.50",
+      "startingPrice8": "$296.83",
+      "startingPrice10": "$351.83",
+      "image": "assets/products/20261022/ara-290.webp",
+      "options": [
+        {
+          "code": "A210MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$42.50",
+          "eightVialPrice": "$296.83",
+          "tenVialPrice": "$351.83",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/ara-290.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "SNAP-8",
+      "sourceName": "SNAP-8",
+      "slug": "snap-8",
+      "category": "Aesthetics",
+      "description": "SNAP-8 is an active aesthetics listing at Jonezie. An aesthetics-focused research product used in skin, pigmentation, collagen, or cosmetic-pathway workflows.",
+      "startingPriceSingle": "$27.45",
+      "startingPrice8": "$191.72",
+      "startingPrice10": "$227.24",
+      "image": "assets/products/20261022/snap-8.webp",
+      "options": [
+        {
+          "code": "S810MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$27.45",
+          "eightVialPrice": "$191.72",
+          "tenVialPrice": "$227.24",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/snap-8.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Pinealon",
+      "sourceName": "Pinealon",
+      "slug": "pinealon",
+      "category": "Cognitive",
+      "description": "Pinealon is an active cognitive listing at Jonezie. A cognitive and neuro-support research compound used in focus, stress-response, and restoration-pathway studies.",
+      "startingPriceSingle": "$26.91",
+      "startingPrice8": "$187.95",
+      "startingPrice10": "$222.77",
+      "image": "pinealon-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "PIN5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$26.91",
+          "eightVialPrice": "$187.95",
+          "tenVialPrice": "$222.77",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "PIN10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$42.50",
+          "eightVialPrice": "$296.83",
+          "tenVialPrice": "$351.83",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "PIN20MG",
+          "specification": "20mg*10vials",
+          "mgOption": "20mg",
+          "singleVialPrice": "$53.82",
+          "eightVialPrice": "$375.90",
+          "tenVialPrice": "$445.54",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "PNC27",
+      "sourceName": "PNC27",
+      "slug": "pnc27",
+      "category": "Cellular",
+      "description": "PNC27 is an active cellular listing at Jonezie. A cellular-function research compound used in mitochondrial, longevity, or whole-cell signaling studies.",
+      "startingPriceSingle": "$53.82",
+      "startingPrice8": "$375.90",
+      "startingPrice10": "$445.54",
+      "image": "pnc27-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "PNC5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$53.82",
+          "eightVialPrice": "$375.90",
+          "tenVialPrice": "$445.54",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "PNC10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$87.46",
+          "eightVialPrice": "$610.83",
+          "tenVialPrice": "$724.00",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "KLOW",
+      "sourceName": "KLOW (GHK-CU50+TB10+BC10+KPV10)",
+      "slug": "ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg",
+      "category": "Aesthetics",
+      "description": "KLOW is an active aesthetics listing at Jonezie. An aesthetics-focused research product used in skin, pigmentation, collagen, or cosmetic-pathway workflows.",
+      "startingPriceSingle": "$97.99",
+      "startingPrice8": "$684.40",
+      "startingPrice10": "$811.19",
+      "image": "assets/products/20261022/ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg.webp",
+      "options": [
+        {
+          "code": "GC580MG",
+          "specification": "80mg*10vials",
+          "mgOption": "80mg",
+          "singleVialPrice": "$97.99",
+          "eightVialPrice": "$684.40",
+          "tenVialPrice": "$811.19",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "TB500",
+      "sourceName": "TB500",
+      "slug": "tb500",
+      "category": "Recovery",
+      "description": "TB500 is an active recovery listing at Jonezie. A recovery-focused research peptide used for tissue-repair, inflammatory-signaling, and resilience-pathway studies.",
+      "startingPriceSingle": "$40.36",
+      "startingPrice8": "$281.92",
+      "startingPrice10": "$334.15",
+      "image": "assets/products/20261022/tb500.webp",
+      "options": [
+        {
+          "code": "TB55MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$40.36",
+          "eightVialPrice": "$281.92",
+          "tenVialPrice": "$334.15",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "TB510MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$37.99",
+          "eightVialPrice": "$265.34",
+          "tenVialPrice": "$314.49",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/tb500.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Ipamorelin",
+      "sourceName": "Ipamorelin",
+      "slug": "ipamorelin",
+      "category": "Growth",
+      "description": "Ipamorelin is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
+      "startingPriceSingle": "$26.91",
+      "startingPrice8": "$187.95",
+      "startingPrice10": "$222.77",
+      "image": "assets/products/20261022/ipamorelin.webp",
+      "options": [
+        {
+          "code": "IPA5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$26.91",
+          "eightVialPrice": "$187.95",
+          "tenVialPrice": "$222.77",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "IPA10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$45.86",
+          "eightVialPrice": "$320.30",
+          "tenVialPrice": "$379.64",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/ipamorelin.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "NAD",
+      "sourceName": "NAD",
+      "slug": "nad",
+      "category": "Cellular",
+      "description": "NAD is an active cellular listing at Jonezie. A cellular-function research compound used in mitochondrial, longevity, or whole-cell signaling studies.",
+      "startingPriceSingle": "$26.91",
+      "startingPrice8": "$187.95",
+      "startingPrice10": "$222.77",
+      "image": "assets/products/20261022/nad.webp",
+      "options": [
+        {
+          "code": "NAD100MG",
+          "specification": "100mg*10vials",
+          "mgOption": "100mg",
+          "singleVialPrice": "$26.91",
+          "eightVialPrice": "$187.95",
+          "tenVialPrice": "$222.77",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "NAD500MG",
+          "specification": "500mg*10vials",
+          "mgOption": "500mg",
+          "singleVialPrice": "$54.18",
+          "eightVialPrice": "$378.41",
+          "tenVialPrice": "$448.52",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "NAD1000MG",
+          "specification": "1000mg*10vials",
+          "mgOption": "1000mg",
+          "singleVialPrice": "$80.73",
+          "eightVialPrice": "$563.85",
+          "tenVialPrice": "$668.30",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/nad.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "GLOW Stack (BPC 157 10mg + GHK-CU 50mg + TB500 10mg)",
+      "sourceName": "GLOW STACK (BPC 157 10mg+GHK-CU 50mg+TB500 10mg)",
+      "slug": "bpc-157-10mg-plus-ghk-cu-50mg-plus-tb500-10mg",
+      "category": "Aesthetics",
+      "description": "GLOW Stack (BPC 157 10mg + GHK-CU 50mg + TB500 10mg) is an active aesthetics listing at Jonezie. An aesthetics-focused research product used in skin, pigmentation, collagen, or cosmetic-pathway workflows.",
+      "startingPriceSingle": "$87.99",
+      "startingPrice8": "$614.55",
+      "startingPrice10": "$728.40",
+      "image": "assets/products/20261022/bpc-157-10mg-plus-ghk-cu-50mg-plus-tb500-10mg.webp",
+      "options": [
+        {
+          "code": "B1170MG",
+          "specification": "70mg*10vials",
+          "mgOption": "70mg",
+          "singleVialPrice": "$87.99",
+          "eightVialPrice": "$614.55",
+          "tenVialPrice": "$728.40",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/bpc-157-10mg-plus-ghk-cu-50mg-plus-tb500-10mg.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Survodutide",
+      "sourceName": "Survodutide",
+      "slug": "survodutide",
+      "category": "Metabolic",
+      "description": "Survodutide is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$158.10",
+      "startingPrice8": "$1,104.20",
+      "startingPrice10": "$1,308.76",
+      "image": "survodutide-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "SUR10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$158.10",
+          "eightVialPrice": "$1,104.20",
+          "tenVialPrice": "$1,308.76",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "SLU-PP-322",
+      "sourceName": "SLU-PP-322",
+      "slug": "slu-pp-322",
+      "category": "Metabolic",
+      "description": "SLU-PP-322 is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$67.27",
+      "startingPrice8": "$469.87",
+      "startingPrice10": "$556.92",
+      "image": "slu-pp-322-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "SP35MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$67.27",
+          "eightVialPrice": "$469.87",
+          "tenVialPrice": "$556.92",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "IGF-1LR3",
+      "sourceName": "IGF-1LR3",
+      "slug": "igf-1lr3",
+      "category": "Growth",
+      "description": "IGF-1LR3 is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
+      "startingPriceSingle": "$23.55",
+      "startingPrice8": "$164.46",
+      "startingPrice10": "$194.92",
+      "image": "assets/products/20261022/igf-1lr3.webp",
+      "options": [
+        {
+          "code": "I10P1MG",
+          "specification": "0.1mg*10vials",
+          "mgOption": "0.1mg",
+          "singleVialPrice": "$23.55",
+          "eightVialPrice": "$164.46",
+          "tenVialPrice": "$194.92",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "I11MG",
+          "specification": "1mg*10vials",
+          "mgOption": "1mg",
+          "singleVialPrice": "$67.99",
+          "eightVialPrice": "$474.87",
+          "tenVialPrice": "$562.84",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/igf-1lr3.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "VIP",
+      "sourceName": "VIP",
+      "slug": "vip",
+      "category": "Cognitive",
+      "description": "VIP is an active cognitive listing at Jonezie. A cognitive and neuro-support research compound used in focus, stress-response, and restoration-pathway studies.",
+      "startingPriceSingle": "$47.09",
+      "startingPrice8": "$328.91",
+      "startingPrice10": "$389.84",
+      "image": "assets/products/20261022/vip-20261029.webp",
+      "options": [
+        {
+          "code": "VIP5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$47.09",
+          "eightVialPrice": "$328.91",
+          "tenVialPrice": "$389.84",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "VIP10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$47.99",
+          "eightVialPrice": "$335.18",
+          "tenVialPrice": "$397.27",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/vip-20261029.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "GHRP-6 Acetate",
+      "sourceName": "GHRP-6 Acetate",
+      "slug": "ghrp-6-acetate",
+      "category": "Growth",
+      "description": "GHRP-6 Acetate is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
+      "startingPriceSingle": "$16.82",
+      "startingPrice8": "$117.47",
+      "startingPrice10": "$139.23",
+      "image": "ghrp-6-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "G6A5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$16.82",
+          "eightVialPrice": "$117.47",
+          "tenVialPrice": "$139.23",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "G6A10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$28.26",
+          "eightVialPrice": "$197.35",
+          "tenVialPrice": "$233.91",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Mazdutide",
+      "sourceName": "Mazdutide",
+      "slug": "mazdutide",
+      "category": "Metabolic",
+      "description": "Mazdutide is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
+      "startingPriceSingle": "$107.64",
+      "startingPrice8": "$751.80",
+      "startingPrice10": "$891.07",
+      "image": "mazdutide-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "MAZ10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$107.64",
+          "eightVialPrice": "$751.80",
+          "tenVialPrice": "$891.07",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Thymalin",
+      "sourceName": "Thymalin",
+      "slug": "thymalin",
+      "category": "Cellular",
+      "description": "Thymalin is an active cellular listing at Jonezie. A cellular-function research compound used in mitochondrial, longevity, or whole-cell signaling studies.",
+      "startingPriceSingle": "$33.64",
+      "startingPrice8": "$234.94",
+      "startingPrice10": "$278.46",
+      "image": "thymalin-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "THY10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$33.64",
+          "eightVialPrice": "$234.94",
+          "tenVialPrice": "$278.46",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "DSIP",
+      "sourceName": "DSIP",
+      "slug": "dsip",
+      "category": "Cognitive",
+      "description": "DSIP is an active cognitive listing at Jonezie. A cognitive and neuro-support research compound used in focus, stress-response, and restoration-pathway studies.",
+      "startingPriceSingle": "$27.45",
+      "startingPrice8": "$191.72",
+      "startingPrice10": "$227.24",
+      "image": "dsip-new-hero-product-image.webp",
+      "options": [
+        {
+          "code": "DSI5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$27.45",
+          "eightVialPrice": "$191.72",
+          "tenVialPrice": "$227.24",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "DSI15MG",
+          "specification": "15mg*10vials",
+          "mgOption": "15mg",
+          "singleVialPrice": "$53.82",
+          "eightVialPrice": "$375.90",
+          "tenVialPrice": "$445.54",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": false,
+      "cardImage": "",
+      "hideUntilNewImage": true
+    },
+    {
+      "name": "Thymosin Alpha-1",
+      "sourceName": "Thymosin Alpha-1",
+      "slug": "thymosin-alpha-1",
+      "category": "Recovery",
+      "description": "Thymosin Alpha-1 is an active recovery listing at Jonezie. A recovery-focused research peptide used for tissue-repair, inflammatory-signaling, and resilience-pathway studies.",
+      "startingPriceSingle": "$50.46",
+      "startingPrice8": "$352.40",
+      "startingPrice10": "$417.69",
+      "image": "assets/products/20261022/thymosin-alpha-1.webp",
+      "options": [
+        {
+          "code": "TA15MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$50.46",
+          "eightVialPrice": "$352.40",
+          "tenVialPrice": "$417.69",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "TA110MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$37.99",
+          "eightVialPrice": "$265.34",
+          "tenVialPrice": "$314.49",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/thymosin-alpha-1.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Lipo-B 216mg/10ml Vial",
+      "sourceName": "LC216",
+      "slug": "lc216",
+      "category": "Performance",
+      "description": "Lipo-B is supplied as 216 mg in a 10 mL vial. Available as a single vial, an 8-vial kit, or a 10-vial kit. For laboratory research use only.",
+      "startingPriceSingle": "$46.00",
+      "startingPrice8": "$321.28",
+      "startingPrice10": "$380.80",
+      "image": "assets/products/20261022/lipo-b-216mg.webp",
+      "options": [
+        {
+          "code": "LC210MG",
+          "specification": "216 MG*10vials",
+          "mgOption": "216 MG",
+          "singleVialPrice": "$46.00",
+          "eightVialPrice": "$321.28",
+          "tenVialPrice": "$380.80",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/lipo-b-216mg.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "FOXO4",
+      "sourceName": "FOXO4",
+      "slug": "foxo4",
+      "category": "Cellular",
+      "description": "FOXO4, supplied as 10 mg in a 3 mL vial. Available as a single vial, an 8-vial kit, or a 10-vial kit. For research use only; not for human or veterinary use.",
+      "startingPriceSingle": "$162.00",
+      "startingPrice8": "$1,131.46",
+      "startingPrice10": "$1,341.08",
+      "image": "assets/products/20261022/foxo4-20261029.webp",
+      "options": [
+        {
+          "code": "FOX10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$162.00",
+          "eightVialPrice": "$1,131.46",
+          "tenVialPrice": "$1,341.08",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/foxo4-20261029.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "AHK-CU",
+      "sourceName": "AHK-CU",
+      "slug": "ahk-cu",
+      "category": "Aesthetics",
+      "description": "AHK-CU, supplied as 100 mg in a 3 mL vial. Available as a single vial, an 8-vial kit, or a 10-vial kit. For research use only; not for human or veterinary use.",
+      "startingPriceSingle": "$30.00",
+      "startingPrice8": "$209.53",
+      "startingPrice10": "$248.35",
+      "image": "assets/products/20261022/ahk-cu-20261029.webp",
+      "options": [
+        {
+          "code": "AC100MG",
+          "specification": "100mg*10vials",
+          "mgOption": "100mg",
+          "singleVialPrice": "$30.00",
+          "eightVialPrice": "$209.53",
+          "tenVialPrice": "$248.35",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/ahk-cu-20261029.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "Eloralintide",
+      "sourceName": "Eloralintide",
+      "slug": "eloralintide",
+      "category": "Metabolic",
+      "description": "Eloralintide is available in 5 mg and 10 mg strengths, as single vials, 8-vial kits, or 10-vial kits. For laboratory research use only.",
+      "startingPriceSingle": "$93.00",
+      "startingPrice8": "$649.54",
+      "startingPrice10": "$769.88",
+      "image": "assets/products/20261022/eloralintide-20261117.webp",
+      "options": [
+        {
+          "code": "ELO5MG",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$93.00",
+          "eightVialPrice": "$649.54",
+          "tenVialPrice": "$769.88",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "ELO10MG",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$145.00",
+          "eightVialPrice": "$1,012.73",
+          "tenVialPrice": "$1,200.35",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/eloralintide-20261117.webp",
+      "hideUntilNewImage": false
+    },
+    {
+      "name": "5-Amino-1MQ",
+      "sourceName": "5-amino-1mq",
+      "slug": "5-amino-1mq",
+      "category": "Metabolic",
+      "description": "5-Amino-1MQ is an active metabolic listing at Jonezie. A small-molecule NNMT inhibitor for adipose-tissue, glucose-handling, hepatic lipid, and cellular-energy research workflows.",
+      "startingPriceSingle": "$23.00",
+      "startingPrice8": "$160.64",
+      "startingPrice10": "$190.40",
+      "image": "assets/products/20261022/5-amino-1mq.webp",
+      "options": [
+        {
+          "code": "5AM5",
+          "specification": "5mg*10vials",
+          "mgOption": "5mg",
+          "singleVialPrice": "$23.00",
+          "eightVialPrice": "$160.64",
+          "tenVialPrice": "$190.40",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        },
+        {
+          "code": "5AM10",
+          "specification": "10mg*10vials",
+          "mgOption": "10mg",
+          "singleVialPrice": "$35.00",
+          "eightVialPrice": "$244.45",
+          "tenVialPrice": "$289.74",
+          "inventoryStatus": "in_stock",
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/cards/5-amino-1mq.webp",
+      "hideUntilNewImage": false
+    }
+  ],
+  "merch": [
+    {
+      "slug": "jonezie-labs-signature-hat",
+      "name": "Jonezie Labs Signature Hat",
+      "image": "jonezie-labs-hat.png?v=20260410a",
+      "automaticDiscountEligible": true,
+      "category": "Merch",
+      "options": [
+        {
+          "code": "MERCH_JONEZIE_LABS_SIGNATURE_HAT_ONE_SIZE",
+          "mgOption": "Size One Size",
+          "singleVialPrice": "110.00",
+          "inventoryStatus": "in_stock"
+        }
+      ]
+    },
+    {
+      "slug": "hot-girl-summer-sticker",
+      "name": "Hot Girl Summer Sticker",
+      "image": "hot-girl-summer-sticker.png",
+      "automaticDiscountEligible": true,
+      "category": "Merch",
+      "options": [
+        {
+          "code": "MERCH_HOT_GIRL_SUMMER_STICKER_STANDARD",
+          "mgOption": "Size Standard",
+          "singleVialPrice": "5.00",
+          "inventoryStatus": "in_stock"
+        }
+      ]
+    },
+    {
+      "slug": "hot-girl-summer-shirt",
+      "name": "Hot Girl Summer Shirt",
+      "image": "hot-girl-summer-shirt.png?v=20260410a",
+      "automaticDiscountEligible": true,
+      "category": "Merch",
+      "options": [
+        {
+          "code": "MERCH_HOT_GIRL_SUMMER_SHIRT_S",
+          "mgOption": "Size S",
+          "singleVialPrice": "45.00",
+          "inventoryStatus": "in_stock"
+        },
+        {
+          "code": "MERCH_HOT_GIRL_SUMMER_SHIRT_M",
+          "mgOption": "Size M",
+          "singleVialPrice": "45.00",
+          "inventoryStatus": "in_stock"
+        },
+        {
+          "code": "MERCH_HOT_GIRL_SUMMER_SHIRT_L",
+          "mgOption": "Size L",
+          "singleVialPrice": "45.00",
+          "inventoryStatus": "in_stock"
+        },
+        {
+          "code": "MERCH_HOT_GIRL_SUMMER_SHIRT_XL",
+          "mgOption": "Size XL",
+          "singleVialPrice": "45.00",
+          "inventoryStatus": "in_stock"
+        }
+      ]
+    }
+  ]
+}

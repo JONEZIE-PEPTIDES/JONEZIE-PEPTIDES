@@ -1,17 +1,7 @@
 (() => {
-  const DEFAULT_PROMO = {
-    code: 'VIXEN',
-    rate: 0.40,
-    freeShipping: false,
-    message: 'Use code VIXEN for 40% off'
-  };
-  const AD_FALL_SALE = {
-    code: 'FALL40-AUTO',
-    rate: 0.40,
-    freeShipping: false,
-    auto: true,
-    message: 'Fall sale · 40% off automatically'
-  };
+  const DEFAULT_PROMO = { code: '', rate: .25, auto: true, tiered: true, freeShipping: false,
+    message: '25% off 1–2 eligible items · 40% off 3+ · Applied automatically' };
+  const AD_FALL_SALE = DEFAULT_PROMO;
 
   function isAdSaleContext() {
     const path = window.location.pathname;
@@ -101,25 +91,9 @@
     return now >= startsAt && now < endsAt;
   }
 
-  function getActivePromo(now = Date.now()) {
-    if (isAdSaleContext()) return AD_FALL_SALE;
-    if (isPromoActive(USA250_PROMO, now)) return USA250_PROMO;
-    if (isPromoActive(MEMORIAL_DAY_PROMO, now)) return MEMORIAL_DAY_PROMO;
-    return applyTemporaryRate(DEFAULT_PROMO, now);
-  }
+  function getActivePromo() { return DEFAULT_PROMO; }
 
-  function getPromoByCode(code, now = Date.now()) {
-    const normalized = String(code || '').trim().toUpperCase();
-    if (!normalized) return null;
-    if (normalized === USA250_PROMO.code) {
-      return isPromoActive(USA250_PROMO, now) ? USA250_PROMO : null;
-    }
-    if (normalized === MEMORIAL_DAY_PROMO.code) {
-      return isPromoActive(MEMORIAL_DAY_PROMO, now) ? MEMORIAL_DAY_PROMO : null;
-    }
-    if (normalized === DEFAULT_PROMO.code) return applyTemporaryRate(DEFAULT_PROMO, now);
-    return null;
-  }
+  function getPromoByCode(code) { return window.JONEZIE_STOREFRONT?.promo(code) || null; }
 
   function applyTemporaryRate(promo, now = Date.now()) {
     const temporaryRate = promo?.temporaryRate;
@@ -136,29 +110,11 @@
   }
 
   function renderPromoCopy() {
-    const activePromo = getActivePromo();
-    document.querySelectorAll('.promo-track span').forEach((span) => {
-      if (span.textContent.includes('Use code') || span.textContent.includes('Memorial Day sale') || span.textContent.includes('Fall sale') || span.textContent.includes('Free 10 mL BAC Water')) {
-        span.textContent = activePromo.message;
-      }
+    document.querySelectorAll('.announcement-bar').forEach(bar => {
+      bar.classList.add('automatic-announcement');
+      bar.innerHTML = '<p><span>25% off 1–2 eligible items</span><span aria-hidden="true"> · </span><span>40% off 3+</span><span class="announcement-applied"> · Applied automatically</span></p><a href="catalog.html#offer-eligibility" class="announcement-eligibility">Eligibility · Paid BAC Water counts</a>';
     });
-
-    const checkoutPromoCopy = document.querySelector('[data-active-promo-copy]');
-    if (checkoutPromoCopy && activePromo.auto) {
-      checkoutPromoCopy.innerHTML = '<strong>Fall sale: 40% off automatically applied.</strong> Other codes cannot be combined.';
-    } else if (checkoutPromoCopy) {
-      checkoutPromoCopy.innerHTML = `Active code: <strong>${activePromo.code}</strong> (${Math.round(activePromo.rate * 100)}% off)`;
-    }
-
-    document.dispatchEvent(new CustomEvent('jonezie:promo-updated', {
-      detail: {
-        code: activePromo.code,
-        rate: activePromo.rate,
-        message: activePromo.message,
-        freeShipping: activePromo.freeShipping,
-        auto: Boolean(activePromo.auto)
-      }
-    }));
+    document.dispatchEvent(new CustomEvent('jonezie:promo-updated', {detail:DEFAULT_PROMO}));
   }
 
   window.JONEZIE_PROMO = {
