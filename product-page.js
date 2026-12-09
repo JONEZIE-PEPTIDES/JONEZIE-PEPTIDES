@@ -308,7 +308,7 @@ function renderProductPage() {
   const titleNode = document.querySelector('[data-product-title]');
   const eyebrowNode = document.querySelector('[data-product-category]');
   const descriptionNode = document.querySelector('[data-product-description]');
-  if (descriptionNode) descriptionNode.insertAdjacentHTML('afterend', '<p class="offer-eligibility-link"><a href="catalog.html#offer-eligibility">Automatic savings · Paid BAC Water counts toward 3+</a></p>');
+  if (descriptionNode) descriptionNode.insertAdjacentHTML('afterend', '<p class="offer-eligibility-link"><a href="catalog.html#offer-eligibility">Automatic savings · See offer eligibility</a></p>');
   const heroImageNode = document.querySelector('[data-product-hero-image]');
   const optionsGrid = document.querySelector('[data-product-options]');
   const highlightsGrid = document.querySelector('[data-product-highlights]');

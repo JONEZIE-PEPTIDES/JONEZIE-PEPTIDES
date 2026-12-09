@@ -18,7 +18,7 @@ product selection, checkout, the paid BAC Water offer, and server validation.
 Per-unit discounted cents are rounded once, then multiplied by paid quantity.
 Each kit counts as one paid catalog unit. All previously eligible catalog and
 merchandise listings remain eligible; complimentary gifts and shipping do not.
-BAC Water is eligible and counts toward the three-item tier.
+BAC Water receives the active eligible discount but never counts toward the three-item tier. The optional reminder and Add action are retained.
 
 promo-codes.js preserves other existing code definitions and retires VIXEN.
 storefront-pricing.js manages the current code, partner-code lookup, card markup
@@ -53,7 +53,7 @@ cache prevents replay of the same accepted request within its six-hour lifetime.
 Existing long-term order/queue deduplication must remain in the deployed project.
 
 Preview verification
-16 automated pricing/reward/shipping/receipt tests pass, plus 2 large-cart layout
+17 automated pricing/reward/shipping/receipt tests pass, plus 2 large-cart layout
 tests and 2 existing Standards redirect / TikTok tracking checks.
 Actual local browser UI: empty-cart 25% cards; three-item 40% cards; product quantity
 selection; paid water add/remove; double-tap adds one unit; typed contact fields,
@@ -62,9 +62,9 @@ A real preview form submission exercised the actual Apps Script source with loca
 service doubles. No real email, paid event, invoice or partner credit was created.
 The captured customer HTML/plain-text email and staff details match the checkout.
 
-Sample: 2 x AHK-CU at regular $30 plus paid BAC Water at regular $10.09.
-Regular subtotal $70.09; 40% tier discount $28.04; net items $42.05;
-Priority Mail $12.25; requested Cash $5.00; estimated invoice $49.30.
+Sample: 3 x AHK-CU at regular $30 plus paid BAC Water at regular $10.09.
+Regular subtotal $100.09; 40% tier discount $40.04; net items $60.05;
+Priority Mail $12.25; requested Cash $5.00; estimated invoice $67.30.
 AHK-CU discounted unit $18.00; BAC Water discounted unit $6.05;
 Jonezie Gift shown once, separately, as complimentary.
 
@@ -80,3 +80,5 @@ Remaining verification before a live launch
 - Verify actual iPhone Safari and intended email clients. Rendered mobile previews
   here use an iPhone-size viewport in Brave/Chromium, not a physical iPhone.
 - No live orders, existing emails, historical records or partner credits changed.
+
+BAC Water revision: 2 x $30 AHK-CU + $10.09 paid BAC Water remains at 25%: net items $52.57, plus $8 shipping = $60.57. BAC-only quantities also cannot unlock 40%.

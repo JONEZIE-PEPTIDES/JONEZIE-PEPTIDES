@@ -1,7 +1,7 @@
 /* Shared, integer-cent rules. This exact file is also installed in Apps Script. */
 var JoneziePricing = (function () {
   'use strict';
-  var VERSION = '20261208-tiers1';
+  var VERSION = '20261208-tiers2';
   var PACKS = { 'single vial': 'singleVialPrice', '8-kit': 'eightVialPrice',
     '8-vial kit': 'eightVialPrice', 'full 10-kit': 'tenVialPrice', '10-vial pack': 'tenVialPrice' };
   function cents(value) {
@@ -51,7 +51,7 @@ var JoneziePricing = (function () {
   function saleCents(regularCents, bps) { return Math.round(regularCents * (10000 - bps) / 10000); }
   function quote(cart, catalog, promo) {
     var lines = (cart || []).map(function (item) { return resolveItem(item, catalog); }).filter(Boolean);
-    var eligibleCount = lines.reduce(function (sum, item) { return sum + (item.eligible ? item.quantity : 0); }, 0);
+    var eligibleCount = lines.reduce(function (sum, item) { return sum + (item.eligible && item.slug !== 'bac-water' ? item.quantity : 0); }, 0);
     var automaticBps = eligibleCount >= 3 ? 4000 : 2500;
     var codeBps = promo && promo.isValid ? Math.round(Number(promo.rate || 0) * 10000) : 0;
     if (codeBps < 0 || codeBps > 10000) throw new Error('Invalid discount');
@@ -71,6 +71,7 @@ var JoneziePricing = (function () {
     var discount = codeWins ? codeDiscount : automaticDiscount;
     var message = eligibleCount >= 3 ? '40% savings applied.' : eligibleCount ?
       '25% savings applied. Add ' + (3 - eligibleCount) + ' more eligible item' + (eligibleCount === 1 ? 's' : '') + ' for 40% off.' : '';
+    if (!eligibleCount && lines.some(function (item) { return item.eligible; })) message = '25% savings applied. BAC Water does not count toward the 3-item threshold.';
     if (codeWins) message = Math.round(codeBps / 100) + '% savings applied with ' + promo.code + '.';
     return { version: VERSION, lines: lines, eligibleCount: eligibleCount, automaticBps: automaticBps,
       codeWins: codeWins, discountBps: codeWins ? codeBps : automaticBps, discountLabel: codeWins ? promo.code : 'Automatic savings',
@@ -96,8 +97,7 @@ var JoneziePricing = (function () {
     if (!option) return null;
     var item = resolveItem({slug:product.slug,code:option.code,packKey:'singleVialPrice',quantity:1},catalog);
     var after = quote(lines.concat([item]), catalog, promo);
-    return { item: item, priceCents: after.lines[after.lines.length - 1].currentCents,
-      unlocks: quote(lines,catalog,promo).eligibleCount === 2 && after.discountCents > quote(lines,catalog,promo).discountCents && !after.codeWins };
+    return { item: item, priceCents: after.lines[after.lines.length - 1].currentCents };
   }
   return { VERSION:VERSION, cents:cents, money:money, saleCents:saleCents, resolveItem:resolveItem,
     quote:quote, displayPrice:displayPrice, bacOffer:bacOffer, isGift:isGift };

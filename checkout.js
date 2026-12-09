@@ -1456,7 +1456,7 @@ function renderBacOffer(cart) {
   const offer=window.JONEZIE_PRICING.bacOffer(cart,window.JONEZIE_STOREFRONT.catalog(),getPromoDetails());
   host.hidden=!offer || !!submittedOrderSnapshot;
   if(!offer) { host.replaceChildren(); return; }
-  host.innerHTML=`<div class="bac-offer-top"><img src="${escapeHtml(offer.item.image)}" alt="" width="52" height="52" /><div><strong>Need BAC Water?</strong><span>10 mL BAC Water</span></div><strong>${window.JONEZIE_PRICING.money(offer.priceCents)}</strong><button type="button" data-add-bac>Add</button></div><p>${offer.unlocks ? 'Add BAC Water to unlock 40% off your eligible items.' : 'Optional paid add-on · Counts toward 3+ eligible items.'}</p>`;
+  host.innerHTML=`<div class="bac-offer-top"><img src="${escapeHtml(offer.item.image)}" alt="" width="52" height="52" /><div><strong>Need BAC Water?</strong><span>10 mL BAC Water</span></div><strong>${window.JONEZIE_PRICING.money(offer.priceCents)}</strong><button type="button" data-add-bac>Add</button></div><p>Optional paid add-on · Does not count toward the 3-item offer.</p>`;
   host.querySelector('[data-add-bac]').addEventListener('click',event=>{
     if(addingBacWater || submittedOrderSnapshot) return;
     addingBacWater=true; event.currentTarget.disabled=true;
