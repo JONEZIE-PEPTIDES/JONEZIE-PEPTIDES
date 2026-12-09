@@ -1,6 +1,6 @@
 JONEZIE LABS — AUTOMATIC SAVINGS PREVIEW — DECEMBER 8, 2026
 
-Not deployed to the live storefront.
+Release authorized. Frontend deployment is held until the matching Google Apps Script authorization and verification complete.
 
 Phone-friendly rendered review:
 https://jonezie-peptides.github.io/jonezie-labs-staging/automatic-savings-20261208/
@@ -53,7 +53,7 @@ cache prevents replay of the same accepted request within its six-hour lifetime.
 Existing long-term order/queue deduplication must remain in the deployed project.
 
 Preview verification
-17 automated pricing/reward/shipping/receipt tests pass, plus 2 large-cart layout
+18 automated pricing/reward/shipping/receipt tests pass, plus 2 large-cart layout
 tests and 2 existing Standards redirect / TikTok tracking checks.
 Actual local browser UI: empty-cart 25% cards; three-item 40% cards; product quantity
 selection; paid water add/remove; double-tap adds one unit; typed contact fields,
@@ -82,3 +82,5 @@ Remaining verification before a live launch
 - No live orders, existing emails, historical records or partner credits changed.
 
 BAC Water revision: 2 x $30 AHK-CU + $10.09 paid BAC Water remains at 25%: net items $52.57, plus $8 shipping = $60.57. BAC-only quantities also cannot unlock 40%.
+
+Release preparation: original storefront 780ad015506f5cf8c30ca12cf800eb1d8c38d06a is pushed to backup/live-before-automatic-savings-20261208. A ZIP, original Apps Script source and Version 3 rollback details are saved in Website - Backups/2026-12-08-before-automatic-savings. Live signup/import helpers were preserved byte-for-byte in the merged private order script. Existing checkout tabs are repriced and retained; failed submissions also reach the staff recovery email with the full payload. The top announcement now links only to Offer details; BAC Water exclusion remains in offer details and the checkout reminder.

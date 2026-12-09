@@ -24,6 +24,27 @@ function trustedOrderPromo(code) {
     || def.durationHours && (now<Date.parse(def.enabledAt) || now>=Date.parse(def.enabledAt)+def.durationHours*3600000)) throw new Error('This code is not active. Refresh checkout.');
   return Object.assign({},def,{code:code,isValid:true});
 }
+// Preserve requests from already-open checkout tabs during and after the release.
+// Their prices are replaced with the current trusted quote before staff/customer mail.
+function upgradeLegacyCheckoutOrder(payload) {
+  const code=String(payload.promoCode||'').trim().toUpperCase();
+  payload=Object.assign({},payload,{promoCode:code==='VIXEN'?'':code});
+  const catalog=getTrustedPricingCatalog(),promo=trustedOrderPromo(payload.promoCode);
+  const quote=JoneziePricing.quote(payload.items||[],catalog,promo);
+  if(!quote.lines.length) throw new Error('This request has no available paid items.');
+  const method=payload.shippingMethod||{},australia=payload.customer&&payload.customer.shippingCountry==='AU';
+  const prices={'ground-advantage':800,'priority-mail':1225,'ups-2nd-day-air':2500,'backorder-fulfillment':2900};
+  if(!australia && !Object.prototype.hasOwnProperty.call(prices,method.id)) throw new Error('A valid shipping method is required.');
+  const free=!australia&&(promo.freeShipping||method.id==='priority-mail'&&quote.merchandiseCents>100000||method.id==='ground-advantage'&&promo.partnerCode&&quote.merchandiseCents>=15000);
+  const shipping=australia||free?0:prices[method.id];
+  const credit=payload.creditRequest?Math.min(JoneziePricing.cents(payload.creditRequest.amountRequested),quote.merchandiseCents+shipping):0;
+  return Object.assign({},payload,{pricingVersion:JoneziePricing.VERSION,legacyCheckout:true,
+    receiptToken:Utilities.getUuid().replace(/-/g,''),
+    items:quote.lines.map(line=>Object.assign({},line,{unitPrice:line.currentCents/100,lineTotal:line.lineCents/100})),
+    totals:{subtotal:quote.subtotalCents/100,discount:quote.discountCents/100,shipping:australia?null:shipping/100,
+      creditRequested:credit/100,estimatedTotal:(quote.merchandiseCents+shipping-credit)/100},
+    notes:[payload.notes,'Current automatic pricing was verified for this request from an older checkout tab. Confirm the final invoice with the customer before payment.'].filter(Boolean).join('\n')});
+}
 function validateAndPriceOrder(payload) {
   if(payload.pricingVersion!==JoneziePricing.VERSION) throw new Error('Please refresh checkout to use current pricing.');
   if(!Array.isArray(payload.items)||!payload.items.length||payload.items.length>200) throw new Error('Your cart is empty or invalid.');

@@ -7,6 +7,7 @@ const cache=new Map();
 function backend() {
   const emails=[];
   const context=vm.createContext({console,MailApp:{sendEmail:email=>emails.push(email)},
+    Utilities:{getUuid:()=>require('node:crypto').randomUUID()},
     LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
     CacheService:{getScriptCache:()=>({put:(key,value)=>cache.set(key,value),get:key=>cache.get(key)})},
     UrlFetchApp:{fetch:url=>({getResponseCode:()=>200,getContentText:()=>JSON.stringify(url.endsWith('affiliate-codes.json')?partners:catalog)})},

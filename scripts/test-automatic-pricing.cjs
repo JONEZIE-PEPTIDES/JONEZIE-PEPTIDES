@@ -94,6 +94,16 @@ test('receipt endpoint confirms backend version and rejects arbitrary JSONP call
 });
 module.exports={payload};
 
+test('already-open legacy checkouts are received, repriced and mailed without the retired code',()=>{
+  const legacy=payload([item('ahk-cu',2)],null,0);
+  delete legacy.pricingVersion;delete legacy.receiptToken;
+  legacy.promoCode='VIXEN';legacy.totals.estimatedTotal=44;
+  const {result,emails}=submit(legacy);
+  assert.equal(result.ok,true);assert.equal(emails.length,2);
+  assert.match(emails[1].body,/\$53\.00/);assert.doesNotMatch(emails[1].body,/VIXEN/);
+  assert.match(emails[0].body,/older checkout tab/);
+});
+
 test('BAC Water never unlocks the tier; it receives the tier earned by other items',()=>{
   const two=[item('ahk-cu',2)];
   const withWater=two.concat([item('bac-water',10)]);

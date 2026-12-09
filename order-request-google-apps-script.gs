@@ -33,6 +33,7 @@ function doPost(event) {
       return handleLeadCapture(payload);
     }
 
+    if (!payload.pricingVersion) payload = upgradeLegacyCheckoutOrder(payload);
     receiptPayload = payload;
     const receiptKey = orderStatusKey(payload);
     orderLock = LockService.getScriptLock();
@@ -76,7 +77,7 @@ function doPost(event) {
     MailApp.sendEmail({
       to: ADMIN_EMAIL,
       subject: 'Jonezie order request endpoint error',
-      body: error && error.stack ? error.stack : String(error),
+      body: (error && error.stack ? error.stack : String(error)) + '\n\nRECOVERY PAYLOAD — review before invoicing\n' + String(event && event.postData && event.postData.contents || ''),
       name: FROM_NAME,
       replyTo: REPLY_TO_EMAIL
     });
