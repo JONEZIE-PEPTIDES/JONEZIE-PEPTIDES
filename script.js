@@ -204,26 +204,10 @@ function formatDiscountedPrice(price, rate) {
   return `$${(numeric * (1 - rate)).toFixed(2)}`;
 }
 
-function renderCardPricing(product, selectedPrice) {
-  const price = selectedPrice || getLowestOfferedPrice(product);
-  if (!price) return '<span class="catalog-price-rule">View all pricing</span>';
-  const promo = getActiveCardPromo();
-  if (promo?.auto) {
-    const original = parsePrice(price);
-    const sale = window.JONEZIE_PROMO.getAdSaleUnitPrice(original);
-    return '<div class="card-pricing ad-card-pricing"><span class="ad-card-original">Regular <s>'
-      + escapeHtml(price) + '</s></span><strong class="ad-card-sale">$' + sale.toFixed(2)
-      + '</strong><span class="ad-card-sale-note">40% off · applied automatically</span></div>';
-  }
-  const promoPrice = promo ? formatDiscountedPrice(price, promo.rate) : '';
-  const promoLine = promoPrice
-    ? `<span class="card-promo-price">${escapeHtml(promoPrice)} with code ${escapeHtml(promo.code)} · ${Math.round(promo.rate * 100)}% off</span>`
-    : '';
-  return `
-    <div class="card-pricing">
-      <span class="card-from-price">${escapeHtml(price)}</span>
-      ${promoLine}
-    </div>`;
+function renderCardPricing(product, selectedPrice, selection) {
+  const chosen = selection || getFeaturedQuickAdd(product);
+  if (!chosen) return '<span class="catalog-price-rule">View all pricing</span>';
+  return window.JONEZIE_STOREFRONT.markup({slug:product.slug, code:chosen.option.code, packKey:chosen.pack.key, quantity:1});
 }
 
 function getFeaturedQuickAdd(product) {
@@ -259,7 +243,7 @@ function getCatalogCardSelection(product, strength, stock, format) {
 function renderShopCard(product, selectionOverride = undefined) {
     const selection = selectionOverride === undefined ? getFeaturedQuickAdd(product) : selectionOverride;
     const canAdd = selection && String(selection.option.inventoryStatus || 'in_stock').toLowerCase() === 'in_stock';
-    const pricing = renderCardPricing(product, selection?.pack.price);
+    const pricing = renderCardPricing(product, selection?.pack.price, selection);
     const imageSrc = getImageSrc(product.cardImage || product.image);
     const fallbackImageSrc = `${PRODUCT_FALLBACK_IMAGE}?v=${IMAGE_ASSET_VERSION}`;
     const loadingMode = 'lazy';
@@ -644,3 +628,6 @@ document.addEventListener('jonezie:promo-updated', handlePromoUpdated);
 initDeferredCatalogRender();
 initMerchImageLightbox();
 initMerchPurchases();
+
+window.addEventListener('jonezie:pricing-updated', refreshProductCardPricing);
+window.addEventListener('jonezie:cart-updated', refreshProductCardPricing);

@@ -21,9 +21,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="favicon.png?v=20260728a" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20260728a" />
-  <link rel="stylesheet" href="styles.css?v=20261206correction1" />
+  <link rel="stylesheet" href="styles.css?v=20261208release1" />
   <link rel="stylesheet" href="affiliate-checkout.css?v=20261205pine1" />
-  <link rel="stylesheet" href="checkout-layout.css?v=20261206correction1" />
+  <link rel="stylesheet" href="checkout-layout.css?v=20261208release1" />
   <style>
     .checkout-form label[hidden] { display: none; }
     .checkout-form select {
@@ -136,24 +136,24 @@
               <div class="checkout-cart" id="checkout-cart-products" data-checkout-cart></div>
               <button type="button" class="checkout-cart-toggle" data-cart-toggle aria-expanded="false" aria-controls="checkout-cart-products" hidden>Show all products</button>
             </div>
+            <aside class="bac-offer" data-bac-offer hidden aria-label="Optional paid BAC Water"></aside>
             <div class="checkout-freebies">
 
               <ul class="checkout-freebies-list">
-                <li>Free 10 mL BAC Water with every order</li>
-                <li>Free vial cap cover included with your order</li>
+                <li>Jonezie Gift <span>· Complimentary</span></li>
               </ul>
             </div>
             <div class="checkout-promo">
               <label for="checkout-promo-code">Promo or Partner Code</label>
               <div class="checkout-promo-controls"><input id="checkout-promo-code" type="text" data-promo-code autocomplete="off" /><button type="button" data-apply-promo>Apply</button></div>
-              <p data-active-promo-copy>Active code: <strong>VIXEN</strong> (40% off)</p>
+              <p data-active-promo-copy>Your best eligible discount is applied automatically.</p>
             </div>
             <div class="checkout-partner-offer" data-partner-offer hidden>
               <div class="checkout-partner-offer-top">
                 <span class="checkout-partner-offer-icon" aria-hidden="true">✦</span>
                 <div>
                   <span class="checkout-partner-offer-eyebrow">Jonezie Partner Offer</span>
-                  <strong>30% off your order</strong>
+                  <strong>Your referral stays linked</strong>
                 </div>
               </div>
               <p data-partner-shipping-status></p>
@@ -173,7 +173,8 @@
               <p class="checkout-cash-status" data-cash-status aria-live="polite"></p>
             </details>
             <div class="checkout-summary-totals">
-              <div class="checkout-summary-row"><span>Subtotal</span><strong data-summary-subtotal>$0.00</strong></div>
+              <p class="tier-cart-status" data-tier-status role="status" aria-live="polite"></p>
+              <div class="checkout-summary-row"><span>Merchandise subtotal</span><strong data-summary-subtotal>$0.00</strong></div>
               <div class="checkout-summary-row"><span>Discount</span><strong data-summary-discount>$0.00</strong></div>
               <div class="checkout-summary-row"><span>Shipping</span><strong data-summary-shipping>$0.00</strong></div>
               <div class="checkout-summary-row" data-summary-cash-row hidden><span>Jonezie Cash requested</span><strong data-summary-cash>$0.00</strong></div>
@@ -280,7 +281,7 @@
           <div class="checkout-success-card" data-checkout-success hidden>
             <p>Thank you for your order request. We'll review your order and email a secure invoice link shortly. Payment must be completed before your order is shipped. Orders with unpaid invoices after 48 hours may be automatically canceled. Once payment is completed, your order will be prepared for shipment and tracking information will be sent by email.</p>
           </div>
-          <p class="purchase-note">Every order includes free 10 mL BAC Water and a free vial cap cover. Product information is provided for research reference only and not for human consumption.</p>
+          <p class="purchase-note">Product information is provided for research reference only and not for human consumption.</p>
         </aside>
       </section>
     </main>
@@ -299,14 +300,18 @@
   <script src="catalog-image-overrides.js?v=20261107imagefit1"></script>
   <script src="analytics-events.js?v=20261110australiashipping"></script>
   <script src="tiktok-pixel.js?v=20261107b"></script>
-  <script src="promo-banner.js?v=20261122vixen1"></script>
+  <script src="store-pricing.js?v=20261208release1"></script>
+  <script src="promo-codes.js?v=20261208release1"></script>
+  <script src="merch-pricing.js?v=20261208release1"></script>
+  <script src="storefront-pricing.js?v=20261208release1"></script>
+  <script src="promo-banner.js?v=20261208release1"></script>
   <script src="cart-nav.js?v=20261123coa1"></script>
   <script src="nav-search.js?v=20261206correction1"></script>
   <script src="age-gate.js?v=20261120wordmark1"></script>
   <script src="order-request-config.js?v=20260527a"></script>
   <script src="site-library.js?v=20261123coa1"></script>
   <script src="affiliate-pricing.js?v=20261110a"></script>
-  <script src="checkout.js?v=20261122vixen1"></script>
+  <script src="checkout.js?v=20261208release1"></script>
   <script>
     (function polishCheckoutSuccess() {
       if (typeof renderSubmittedOrder !== 'function') return;
@@ -365,7 +370,7 @@
 
             <div class="checkout-complete-order">
               <span class="checkout-complete-label">Your Request</span>
-              <ul class="checkout-complete-list">${orderLines}</ul>
+              <ul class="checkout-complete-list">${orderLines}<li><span>Jonezie Gift</span><strong>Complimentary</strong></li></ul>
             </div>
 
             <h3>What happens next</h3>

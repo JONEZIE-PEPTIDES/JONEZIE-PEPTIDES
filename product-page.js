@@ -290,13 +290,13 @@ function renderProductPage() {
   if (!product) return;
   const displayName = siteLibrary?.getProductDisplayName?.(product) || product.name;
   const adSale = Boolean(window.JONEZIE_PROMO?.isAdSaleContext?.());
-  const adSalePrice = (price) => window.JONEZIE_PROMO.getAdSaleUnitPrice(price);
-  const adPriceMarkup = (price, quantity = 1) => {
-    const regular = parsePrice(price);
-    if (!adSale || regular === null) return escapeHtml(String(price));
-    return '<span class="ad-price-pair"><s>' + formatMoney(regular * quantity)
-      + '</s><strong>' + formatMoney(adSalePrice(regular) * quantity) + '</strong></span>';
-  };
+  const adSalePrice = price => price;
+  const adPriceMarkup = (price, quantity=1) => window.JONEZIE_STOREFRONT.markup({
+    slug:product.slug, code:selectedOption.code,
+    packKey:['singleVialPrice','eightVialPrice','tenVialPrice'].find(key=>selectedOption[key]===price) || selectedPackKey,
+    quantity:1
+  }, {support:false,quantity,items:purchasePricingCart()});
+
 
   const firstAvailableOption = product.options.find((option) => getInventoryStatus(option) !== 'sold_out');
   let selectedOption = firstAvailableOption || product.options[0] || null;
@@ -308,9 +308,7 @@ function renderProductPage() {
   const titleNode = document.querySelector('[data-product-title]');
   const eyebrowNode = document.querySelector('[data-product-category]');
   const descriptionNode = document.querySelector('[data-product-description]');
-  if (adSale && descriptionNode) {
-    descriptionNode.insertAdjacentHTML('afterend', '<div class="ad-product-offer"><b>Fall sale · 40% off</b><span>Shown below and applied automatically at checkout. No code needed.</span></div>');
-  }
+  if (descriptionNode) descriptionNode.insertAdjacentHTML('afterend', '<p class="offer-eligibility-link"><a href="catalog.html#offer-eligibility">Automatic savings · See offer eligibility</a></p>');
   const heroImageNode = document.querySelector('[data-product-hero-image]');
   const optionsGrid = document.querySelector('[data-product-options]');
   const highlightsGrid = document.querySelector('[data-product-highlights]');
@@ -591,8 +589,16 @@ function renderProductPage() {
     });
   }
 
+  function purchasePricingCart() {
+    const cart=getCart();
+    const item=getSelectedCartItem();
+    if(item && lastAddedSelectionKey!==cartSelectionKey(item)) cart.push(item);
+    return cart;
+  }
+
   function renderSelectionSummary() {
     if (!selectedOption) return;
+    renderPackPicker();
     const quantity = Math.max(1, Number.parseInt(qtyInput.value || '1', 10) || 1);
     qtyInput.value = String(quantity);
     const packMap = {
@@ -617,11 +623,11 @@ function renderProductPage() {
       }
     }
     if (selectedPrice) {
-      if (adSale && !isSoldOut && unitPrice !== null) selectedPrice.innerHTML = adPriceMarkup(unitPrice);
+      if (!isSoldOut && unitPrice !== null) selectedPrice.innerHTML = window.JONEZIE_STOREFRONT.markup({slug:product.slug,code:selectedOption.code,packKey:selectedPackKey,quantity:1},{items:purchasePricingCart()});
       else selectedPrice.textContent = isSoldOut ? 'Sold Out' : (unitPrice !== null ? formatMoney(unitPrice) : 'Pending');
     }
     if (selectedTotal) {
-      if (adSale && !isSoldOut && unitPrice !== null) selectedTotal.innerHTML = adPriceMarkup(unitPrice, quantity);
+      if (!isSoldOut && unitPrice !== null) selectedTotal.innerHTML = adPriceMarkup(unitPrice, quantity);
       else selectedTotal.textContent = isSoldOut ? 'Sold Out' : (total !== null ? formatMoney(total) : 'Pending');
     }
 
@@ -670,6 +676,8 @@ function renderProductPage() {
     renderSelectionSummary();
   });
   qtyInput?.addEventListener('input', renderSelectionSummary);
+  window.addEventListener('jonezie:cart-updated', () => { renderPackPicker(); renderSelectionSummary(); });
+  window.addEventListener('jonezie:pricing-updated', () => { renderPackPicker(); renderSelectionSummary(); });
 
   let lastAddedSelectionKey = '';
   const cartSelectionKey = (item) => `${item.code}:${item.packKey}:${item.quantity}`;
@@ -677,7 +685,7 @@ function renderProductPage() {
   function syncStickyBar() {
     const item = getSelectedCartItem();
     if (stickySelection) stickySelection.textContent = item ? `${item.mgOption} · ${item.packLabel} · Qty ${item.quantity}` : 'Choose an available option';
-    if (stickyTotal) stickyTotal.textContent = item ? formatMoney((adSale ? adSalePrice(item.unitPrice) : item.unitPrice) * item.quantity) : 'Unavailable';
+    if (stickyTotal) stickyTotal.textContent = item ? window.JONEZIE_PRICING.money(window.JONEZIE_PRICING.displayPrice(item,window.JONEZIE_STOREFRONT.catalog(),purchasePricingCart(),window.JONEZIE_STOREFRONT.promo()).currentCents * item.quantity) : 'Unavailable';
     if (stickyAction) {
       stickyAction.disabled = !item;
       stickyAction.textContent = item && lastAddedSelectionKey === cartSelectionKey(item) ? 'Go to checkout' : 'Add to cart';
@@ -724,8 +732,8 @@ function renderProductPage() {
   addToCartButton?.addEventListener('click', () => {
     const item = getSelectedCartItem();
     if (!item) return;
-    addItemToCart(item);
     lastAddedSelectionKey = cartSelectionKey(item);
+    addItemToCart(item);
     window.JONEZIE_ANALYTICS?.addToCart(item);
     syncStickyBar();
     addToCartButton.textContent = 'Added To Cart';
@@ -780,7 +788,7 @@ function renderProductPage() {
               </a>
               <div class="product-related-content">
                 <a class="product-related-name" href="${escapeHtml(href)}">${escapeHtml(name)}</a>
-                ${pack ? `<p class="product-related-selection">${escapeHtml(option.mgOption)} · ${escapeHtml(pack.label)}<strong>${adPriceMarkup(pack.price)}</strong>${relatedPromoMarkup(pack.price)}</p>` : '<p class="product-related-selection">View available options</p>'}
+                ${pack ? `<div class="product-related-selection">${escapeHtml(option.mgOption)} · ${escapeHtml(pack.label)}${window.JONEZIE_STOREFRONT.markup({slug:relatedProduct.slug,code:option.code,packKey:pack.key,quantity:1},{support:false})}</div>` : '<p class="product-related-selection">View available options</p>'}
                 <div class="product-related-actions">
                   ${pack ? `<button type="button" data-related-add="${escapeHtml(relatedProduct.slug)}">+ Add to cart</button>` : ''}
                   <a href="${escapeHtml(href)}">View options &rarr;</a>
