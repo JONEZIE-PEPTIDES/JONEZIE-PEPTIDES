@@ -10,41 +10,53 @@ body[data-home-seasonal] .december-lights { display: none; pointer-events: none;
   border-image-repeat: round stretch;
 }
 .december-home-active body[data-home-seasonal] .site-header-home[data-holiday-nav="on"] .december-lights {
-  display: block; position: absolute; inset: auto 3% -11px; height: 20px; z-index: 1; isolation: isolate;
+  display: block; position: absolute; inset: auto 0 -16px; height: 24px; z-index: 1; isolation: isolate;
 }
-body[data-home-seasonal] .december-lights svg { position: absolute; inset: 0; width: 100%; height: 20px; overflow: visible; z-index: -1; }
-body[data-home-seasonal] .december-lights svg path { stroke: #173d2b; }
+body[data-home-seasonal] .december-lights svg { position: absolute; inset: 0; width: 100%; height: 24px; overflow: visible; z-index: -1; }
+body[data-home-seasonal] .december-lights .december-wire { stroke: #163f2e; stroke-width: 2; }
+body[data-home-seasonal] .december-lights .december-wire-highlight { stroke: #71947b; stroke-width: .55; transform: translateY(-.6px); opacity: .7; }
 body[data-home-seasonal] .december-lights i {
   --bulb: #ff178e; --tilt: -6deg; --glow-speed: 3.7s; --glow-delay: -.3s;
-  position: absolute; left: var(--light-x); top: var(--light-y); width: 8px; height: 13px;
+  position: absolute; left: var(--light-x); top: var(--light-y); width: 11px; height: 21px;
   margin: 0; transform: translateX(-50%) rotate(var(--tilt)); transform-origin: 50% -3px; isolation: isolate;
 }
 body[data-home-seasonal] .december-lights i b {
   display: block; position: absolute; inset: 0;
-  border-radius: 45% 45% 50% 50% / 28% 28% 72% 72%;
-  background: radial-gradient(ellipse at 34% 23%, #fffff2 0 6%, #ffffff8c 10%, transparent 34%),
-    linear-gradient(90deg, #001c184d, transparent 38% 64%, #001b224d),
-    radial-gradient(ellipse at 50% 35%, var(--bulb) 0 59%, #00231966 100%);
-  border: 1px solid #ffffff36;
-  box-shadow: inset 1px 0 #ffffff99, inset -1px -1px #00130b66, 0 0 2px var(--bulb);
-  opacity: .85;
-  filter: brightness(1.12) saturate(1.08);
+  border-radius: 43% 43% 50% 50% / 24% 24% 76% 76%;
+  background: radial-gradient(ellipse at 36% 15%, #ffffffed 0 3%, #ffffff70 8%, transparent 26%),
+    linear-gradient(90deg, #001b2366, transparent 31% 62%, #00131f88),
+    radial-gradient(ellipse at 46% 40%, #ffffff55, transparent 62%), var(--bulb);
+  border: .7px solid #ffffff65;
+  box-shadow: inset 1px 0 1px #ffffffb3, inset -1px -1px 1px #00130b80, 0 0 3px var(--bulb);
+  opacity: 1;
+  filter: brightness(1.12) saturate(1.15);
+}
+/* Crisp specular reflection and a warm filament stay inside the colored glass. */
+body[data-home-seasonal] .december-lights i b::before {
+  content: ''; position: absolute; left: 20%; top: 13%; width: 24%; height: 58%;
+  border-radius: 60%; background: linear-gradient(#fffffff2, #ffffff12); transform: rotate(-5deg);
+}
+body[data-home-seasonal] .december-lights i b::after {
+  content: ''; position: absolute; left: 49%; top: 28%; width: 1px; height: 50%;
+  border-radius: 50%; background: #fffbe9cb; box-shadow: 0 0 2px #fff3bc8c;
 }
 body[data-home-seasonal] .december-lights i::before {
-  content: ''; position: absolute; top: -4px; left: 0; right: 0; height: 5px;
-  border-radius: 2px 2px 0 0; background: repeating-linear-gradient(0deg,#10261b 0 1px,#304a33 1px 2px);
-  box-shadow: 0 -1px #52684b;
+  content: ''; position: absolute; top: -6px; left: -.5px; right: -.5px; height: 7px; z-index: 1;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg,#061e15aa,transparent 45%,#031a12aa), repeating-linear-gradient(0deg,#153c2a 0 1px,#3d6347 1px 2px);
+  border-top: 1px solid #799375; border-bottom: 1px solid #65805b;
+  box-shadow: inset 1px 0 #91ad7b55, 0 1px 1px #00120b;
 }
 body[data-home-seasonal] .december-lights i::after {
-  content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 24px; z-index: -1;
-  transform: translate(-50%,-50%); background: radial-gradient(ellipse,var(--bulb),transparent 68%); opacity: .22;
+  content: ''; position: absolute; left: 50%; top: 50%; width: 32px; height: 40px; z-index: -1;
+  transform: translate(-50%,-50%); background: radial-gradient(ellipse,var(--bulb),transparent 68%); opacity: .28;
 }
-body[data-home-seasonal] .december-lights i:nth-child(6n+1) { --bulb: #ff178e; }
-body[data-home-seasonal] .december-lights i:nth-child(6n+2) { --bulb: #00e2b5; --tilt: 7deg; }
-body[data-home-seasonal] .december-lights i:nth-child(6n+3) { --bulb: #ffc928; --tilt: -3deg; }
-body[data-home-seasonal] .december-lights i:nth-child(6n+4) { --bulb: #5feb1a; --tilt: 5deg; }
-body[data-home-seasonal] .december-lights i:nth-child(6n+5) { --bulb: #ff372c; --tilt: -8deg; }
-body[data-home-seasonal] .december-lights i:nth-child(6n) { --bulb: #00d9ff; --tilt: 4deg; }
+body[data-home-seasonal] .december-lights i:nth-of-type(6n+1) { --bulb: #ff178e; }
+body[data-home-seasonal] .december-lights i:nth-of-type(6n+2) { --bulb: #00e2b5; --tilt: 7deg; }
+body[data-home-seasonal] .december-lights i:nth-of-type(6n+3) { --bulb: #ffc928; --tilt: -3deg; }
+body[data-home-seasonal] .december-lights i:nth-of-type(6n+4) { --bulb: #5feb1a; --tilt: 5deg; }
+body[data-home-seasonal] .december-lights i:nth-of-type(6n+5) { --bulb: #ff372c; --tilt: -8deg; }
+body[data-home-seasonal] .december-lights i:nth-of-type(6n) { --bulb: #00d9ff; --tilt: 4deg; }
 .december-home-active body[data-home-seasonal] [data-holiday-nav="on"] .december-lights i b {
   animation: holiday-bulb-twinkle var(--glow-speed) ease-in-out var(--glow-delay) infinite;
   animation-play-state: var(--holiday-play-state, running);
@@ -54,12 +66,13 @@ body[data-home-seasonal] .december-lights i:nth-child(6n) { --bulb: #00d9ff; --t
   animation-play-state: var(--holiday-play-state, running);
 }
 @keyframes holiday-bulb-twinkle {
-  0%,18%,100% { opacity: .78; } 32% { opacity: .9; } 43% { opacity: 1; }
-  50% { opacity: .93; } 58% { opacity: 1; } 76% { opacity: .82; }
+  0%,18%,100% { filter: brightness(1) saturate(1.15); } 32% { filter: brightness(1.15) saturate(1.15); }
+  43%,58% { filter: brightness(1.45) saturate(1.1); } 50% { filter: brightness(1.2) saturate(1.15); }
+  76% { filter: brightness(1.08) saturate(1.15); }
 }
 @keyframes holiday-bulb-glow {
-  0%,18%,100% { opacity: .18; } 32% { opacity: .38; } 43% { opacity: .78; }
-  50% { opacity: .44; } 58% { opacity: .7; } 76% { opacity: .24; }
+  0%,18%,100% { opacity: .24; } 32% { opacity: .4; } 43% { opacity: .68; }
+  50% { opacity: .44; } 58% { opacity: .6; } 76% { opacity: .3; }
 }
 .december-home-active body[data-home-seasonal] [data-holiday-nav="on"]:is(.header-scrolled-away,.header-desktop-hidden) .december-lights i b,
 .december-home-active body[data-home-seasonal] [data-holiday-nav="on"]:is(.header-scrolled-away,.header-desktop-hidden) .december-lights i::after { animation-play-state: paused; }
@@ -89,13 +102,7 @@ body[data-home-seasonal] .promo-track::after { padding-left: 0; }
   body[data-home-seasonal] .promo-track { --holiday-ticker-gap: 20px; font-size: .74rem; line-height: 16px; letter-spacing: .065em; }
 }
 @media (max-width: 760px) {
-  body[data-home-seasonal] .december-lights i:nth-child(even) { display: none; }
-  body[data-home-seasonal] .december-lights i:nth-child(12n+1) { --bulb: #ff178e; }
-  body[data-home-seasonal] .december-lights i:nth-child(12n+3) { --bulb: #00e2b5; }
-  body[data-home-seasonal] .december-lights i:nth-child(12n+5) { --bulb: #ffc928; }
-  body[data-home-seasonal] .december-lights i:nth-child(12n+7) { --bulb: #5feb1a; }
-  body[data-home-seasonal] .december-lights i:nth-child(12n+9) { --bulb: #ff372c; }
-  body[data-home-seasonal] .december-lights i:nth-child(12n+11) { --bulb: #00d9ff; }
+  body[data-home-seasonal] .december-lights i { width: 10px; height: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-home-seasonal] .december-lights i b { animation: none !important; opacity: .9; }
