@@ -7,14 +7,6 @@
   snow.className = 'holiday-snow';
   snow.setAttribute('aria-hidden', 'true');
   header.appendChild(snow);
-  const cycles = [3.7, 4.3, 3.2, 4.7, 2.9];
-  header.querySelectorAll('.december-lights i').forEach((bulb, index) => {
-    const glass = document.createElement('b');
-    bulb.appendChild(glass);
-    bulb.style.setProperty('--glow-speed', `${cycles[Math.floor(index / 4) % cycles.length]}s`);
-    // Neighbouring bulbs share a cadence, with staggered peaks; each group has its own period.
-    bulb.style.setProperty('--glow-delay', `${-((index % 4) * .34 + Math.floor(index / 4) * .83)}s`);
-  });
 
   const loop = document.querySelector('.promo-loop');
   const ticker = document.querySelector('.promo-ticker');
