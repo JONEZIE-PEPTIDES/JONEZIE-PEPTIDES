@@ -1729,7 +1729,7 @@
           "singleVialPrice": "$93.00",
           "eightVialPrice": "$649.54",
           "tenVialPrice": "$769.88",
-          "inventoryStatus": "in_stock",
+          "inventoryStatus": "sold_out",
           "internalLeadDays": "5-10"
         },
         {
@@ -1739,7 +1739,7 @@
           "singleVialPrice": "$145.00",
           "eightVialPrice": "$1,012.73",
           "tenVialPrice": "$1,200.35",
-          "inventoryStatus": "in_stock",
+          "inventoryStatus": "sold_out",
           "internalLeadDays": "5-10"
         }
       ],
