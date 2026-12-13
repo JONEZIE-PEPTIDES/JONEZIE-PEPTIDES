@@ -468,16 +468,33 @@ function renderProductPage() {
   if (descriptionNode) descriptionNode.textContent = productContent?.heroSummary
     || `Available in ${product.options.map((option) => option.mgOption).filter(Boolean).join(', ')}. Choose a pack format to see current pricing.`;
   if (heroImageNode) {
-    heroImageNode.src = getProductImageSrc(product.image);
-    heroImageNode.alt = productContent?.imageAlt || `${displayName} product image`;
     heroImageNode.loading = 'eager';
     heroImageNode.decoding = 'async';
     heroImageNode.setAttribute('fetchpriority', 'high');
-    heroImageNode.onerror = () => {
-      heroImageNode.onerror = null;
-      heroImageNode.src = `${PRODUCT_FALLBACK_IMAGE}?v=${PRODUCT_ASSET_VERSION}`;
-    };
   }
+
+  const defaultHeroSrc = getProductImageSrc(product.image);
+  const defaultHeroAlt = productContent?.imageAlt || `${displayName} product image`;
+  let requestedHeroSrc;
+  function renderHeroImage() {
+    if (!heroImageNode) return;
+    const optionImage = product.optionImages?.[selectedOption?.code];
+    const src = optionImage ? getProductImageSrc(optionImage) : defaultHeroSrc;
+    if (requestedHeroSrc === src) return;
+    requestedHeroSrc = src;
+    heroImageNode.alt = optionImage ? `${displayName} ${selectedOption.mgOption} vial` : defaultHeroAlt;
+    heroImageNode.onerror = () => {
+      heroImageNode.alt = defaultHeroAlt;
+      if (heroImageNode.getAttribute('src') !== defaultHeroSrc && defaultHeroSrc !== src) {
+        heroImageNode.src = defaultHeroSrc;
+        return;
+      }
+      heroImageNode.onerror = null;
+      heroImageNode.src = getProductImageSrc(PRODUCT_FALLBACK_IMAGE);
+    };
+    heroImageNode.src = src;
+  }
+  renderHeroImage();
 
   function closeCoaLightbox() {
     if (!coaLightbox || coaLightbox.hidden) return;
@@ -598,6 +615,7 @@ function renderProductPage() {
 
   function renderSelectionSummary() {
     if (!selectedOption) return;
+    renderHeroImage();
     renderPackPicker();
     const quantity = Math.max(1, Number.parseInt(qtyInput.value || '1', 10) || 1);
     qtyInput.value = String(quantity);

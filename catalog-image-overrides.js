@@ -110,7 +110,9 @@
       const override = IMAGE_OVERRIDES_BY_SLUG[product?.slug];
       if (override) product.image = override;
       product.hasUpdatedLabel = approvedSlugs.has(product.slug);
-      product.cardImage = approvedArtwork.get(product.slug)?.cardImage || '';
+      const artwork = approvedArtwork.get(product.slug);
+      product.cardImage = artwork?.cardImage || '';
+      if (artwork?.optionImages) product.optionImages = artwork.optionImages;
       // Keep older artwork out of discovery until an approved new label is added.
       product.hideUntilNewImage = !product.hasUpdatedLabel;
       const displayName = DISPLAY_NAME_OVERRIDES[product?.slug];
