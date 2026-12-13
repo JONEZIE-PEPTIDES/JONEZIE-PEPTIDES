@@ -28,38 +28,21 @@ assert(order.includes('ahk-cu'));
 assert(order.includes('lc216'));
 assert(order.includes('eloralintide'));
 const vipLabel = labels.find(item => item.slug === 'vip');
-assert.equal(vipLabel.image, 'assets/products/2027/vip-10-mg-2027.webp');
-assert.equal(vipLabel.thumbnail, 'assets/products/2027/reveal/vip-10-mg-2027.webp');
+assert.equal(vipLabel.image, 'assets/products/20261022/vip-20261029.webp');
+assert.equal(vipLabel.thumbnail, 'assets/products/label-reveal/vip-20261029.webp');
 const vipPage = read('products/vip.html');
 assert(vipPage.includes(`data-product-hero-image src="${vipLabel.image}"`));
 assert(vipPage.includes(`"image": "https://www.jonezielabs.com/${vipLabel.image}"`));
 assert(vipPage.includes(`property="og:image" content="https://www.jonezielabs.com/${vipLabel.image}"`));
 assert(vipPage.includes(`name="twitter:image" content="https://www.jonezielabs.com/${vipLabel.image}"`));
 assert(read('vip.html').includes('url=products/vip.html'));
-let variantCount = 0;
 for (const item of labels) {
   assert(fs.existsSync(path.join(root, item.image)), item.image);
   assert(fs.existsSync(path.join(root, item.thumbnail)), item.thumbnail);
-  const product = catalog.products.find(p => p.slug === item.slug);
-  assert.equal(product.image, item.image);
-  assert(fs.existsSync(path.join(root, item.cardImage)), item.cardImage);
-  if (item.slug === 'bac-water') {
-    assert.equal(item.image, 'assets/products/20261022/bac-water.webp');
-    assert.equal(item.thumbnail, 'assets/products/label-reveal/bac-water.webp');
-    assert.equal(item.cardImage, 'assets/products/cards/bac-water.webp');
-    assert.equal(product.optionImages, undefined);
-    continue;
-  }
-  const optionCodes = Array.from(product.options, option => option.code).sort();
-  assert.deepEqual(Object.keys(product.optionImages).sort(), optionCodes, item.slug);
-  for (const image of Object.values(product.optionImages)) {
-    assert(fs.existsSync(path.join(root, image)), image);
-    variantCount += 1;
-  }
+  assert.equal(catalog.products.find(p => p.slug === item.slug).image, item.image);
 }
-assert.equal(variantCount, 74);
 const stripPresentation = product => {
-  const { image, cardImage, optionImages, hasUpdatedLabel, hideUntilNewImage, name, searchAliases, ...data } = product;
+  const { image, cardImage, hasUpdatedLabel, hideUntilNewImage, name, searchAliases, ...data } = product;
   return data;
 };
 assert.deepEqual(JSON.parse(JSON.stringify(catalog.products)).map(stripPresentation), before.map(stripPresentation), 'Inventory, options and prices stay unchanged');

@@ -17,7 +17,6 @@ TEMPLATE_PATH = ROOT / "product.html"
 CATALOG_SYNC_PATH = ROOT / "catalog-sheet-sync.js"
 CATALOG_ADMIN_CONFIG_PATH = ROOT / "catalog-admin-config.js"
 CATALOG_ADMIN_PATH = ROOT / "catalog-admin.js"
-LABEL_PRODUCTS_PATH = ROOT / "new-label-products.js"
 PRODUCT_CONTENT_PATH = ROOT / "product-content.js"
 SITE_LIBRARY_PATH = ROOT / "site-library.js"
 FALLBACK_IMAGE = "product-placeholder.svg"
@@ -52,7 +51,6 @@ def main() -> None:
     template = TEMPLATE_PATH.read_text()
     catalog = load_json(ctx, "window.JONEZIE_CATALOG")
     products = dedupe_products(catalog)
-    label_images = {item["slug"]: item["image"] for item in load_json(ctx, "window.JONEZIE_NEW_LABELS")}
     if args.slug:
         requested = set(args.slug)
         missing = requested - {product["slug"] for product in products}
@@ -68,8 +66,6 @@ def main() -> None:
                 existing.unlink()
     for product in products:
         slug = product["slug"]
-        if slug in label_images:
-            product = {**product, "image": label_images[slug]}
         product_content = load_json(ctx, f"window.JONEZIE_PRODUCT_CONTENT.products[{json.dumps(slug)}] || null")
         profile = load_json(
             ctx,
@@ -128,7 +124,7 @@ def build_context() -> quickjs.Context:
         var fetch = function(){ return Promise.resolve({}); };
         """
     )
-    for path in (CATALOG_SYNC_PATH, CATALOG_ADMIN_CONFIG_PATH, CATALOG_ADMIN_PATH, LABEL_PRODUCTS_PATH, PRODUCT_CONTENT_PATH, SITE_LIBRARY_PATH):
+    for path in (CATALOG_SYNC_PATH, CATALOG_ADMIN_CONFIG_PATH, CATALOG_ADMIN_PATH, PRODUCT_CONTENT_PATH, SITE_LIBRARY_PATH):
         ctx.eval(path.read_text())
     return ctx
 

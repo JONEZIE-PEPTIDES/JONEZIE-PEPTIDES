@@ -25,9 +25,7 @@ for (const list of [catalog.products, catalog.featured]) {
   assert.equal(original.code, 'B11000MCG', 'Preserve existing cart/order option identifiers');
   assert.equal(original.mgOption, '10,000mcg / 10ml');
   assert.deepEqual([original.singleVialPrice, original.eightVialPrice, original.tenVialPrice], ['$22.00', '$176.00', '$220.00']);
-  assert.equal(b12.image, 'assets/products/2027/b12-3-000-mcg-2027.webp');
-  assert.equal(b12.optionImages[small.code], b12.image);
-  assert.equal(b12.optionImages[original.code], 'assets/products/2027/b12-10-000-mcg-2027.webp');
+  assert.equal(b12.image, 'assets/products/20261022/b12-3000mcg-3ml.webp');
 }
 const codes = catalog.products.flatMap(product => Array.from(product.options, option => option.code));
 assert.equal(new Set(codes).size, codes.length, 'Every strength must have a unique ordering code');

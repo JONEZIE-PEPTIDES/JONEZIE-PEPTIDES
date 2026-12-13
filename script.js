@@ -240,12 +240,11 @@ function getCatalogCardSelection(product, strength, stock, format) {
   return pack ? { option, pack } : null;
 }
 
-function renderShopCard(product, selectionOverride = undefined, showSelectedStrength = false) {
+function renderShopCard(product, selectionOverride = undefined) {
     const selection = selectionOverride === undefined ? getFeaturedQuickAdd(product) : selectionOverride;
     const canAdd = selection && String(selection.option.inventoryStatus || 'in_stock').toLowerCase() === 'in_stock';
     const pricing = renderCardPricing(product, selection?.pack.price, selection);
-    const optionImage = showSelectedStrength ? product.optionImages?.[selection?.option.code] : '';
-    const imageSrc = getImageSrc(optionImage && optionImage !== product.image ? optionImage : product.cardImage || product.image);
+    const imageSrc = getImageSrc(product.cardImage || product.image);
     const fallbackImageSrc = `${PRODUCT_FALLBACK_IMAGE}?v=${IMAGE_ASSET_VERSION}`;
     const loadingMode = 'lazy';
     const fetchPriority = 'low';
@@ -341,7 +340,7 @@ function renderCatalog() {
     return;
   }
   grid.innerHTML = products.map((product) =>
-    renderShopCard(product, getCatalogCardSelection(product, strength, stock, format), Boolean(strength))).join('');
+    renderShopCard(product, getCatalogCardSelection(product, strength, stock, format))).join('');
 }
 
 function initCatalogControls() {
