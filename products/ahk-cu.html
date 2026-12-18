@@ -32,40 +32,106 @@
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="favicon.png?v=20260728a" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20260728a" />
-  <link rel="stylesheet" href="styles.css?v=20261218pine1" />
+  <link rel="stylesheet" href="styles.css?v=20261218catalog2" />
   <link rel="stylesheet" href="coa-panel.css?v=20261208coa1" />
   <script type="application/ld+json" data-product-schema>
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Product",
+      "@type": "ProductGroup",
+      "@id": "https://www.jonezielabs.com/products/ahk-cu.html#product",
       "name": "AHK-CU",
       "description": "AHK-CU at Jonezie Labs. View 100mg, pack formats, pricing, and available test documentation. For laboratory research only.",
-      "category": "Aesthetics",
       "image": "https://www.jonezielabs.com/assets/products/20261022/ahk-cu-20261029.webp",
-      "sku": "AC100MG",
+      "url": "https://www.jonezielabs.com/products/ahk-cu.html",
+      "category": "Aesthetics",
       "brand": {
         "@type": "Brand",
         "name": "Jonezie Labs"
       },
-      "url": "https://www.jonezielabs.com/products/ahk-cu.html",
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "USD",
-        "price": "30.00",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.jonezielabs.com/products/ahk-cu.html",
-        "seller": {
-          "@type": "Organization",
-          "name": "Jonezie Labs"
-        }
-      },
-      "additionalProperty": [
+      "productGroupID": "ahk-cu",
+      "variesBy": [
+        "https://schema.org/size"
+      ],
+      "hasVariant": [
         {
-          "@type": "PropertyValue",
-          "name": "MG Option",
-          "value": "100mg"
+          "@type": "Product",
+          "@id": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=singleVialPrice#product",
+          "name": "AHK-CU | 100mg | Single Vial",
+          "description": "AHK-CU at Jonezie Labs. View 100mg, pack formats, pricing, and available test documentation. For laboratory research only.",
+          "image": "https://www.jonezielabs.com/assets/products/20261022/ahk-cu-20261029.webp",
+          "sku": "AC100MG",
+          "productID": "AC100MG-singleVialPrice",
+          "url": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=singleVialPrice",
+          "size": "100mg \u00b7 Single Vial",
+          "brand": {
+            "@type": "Brand",
+            "name": "Jonezie Labs"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=singleVialPrice",
+            "priceCurrency": "USD",
+            "price": "22.50",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@type": "Organization",
+              "name": "Jonezie Labs"
+            }
+          }
+        },
+        {
+          "@type": "Product",
+          "@id": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=eightVialPrice#product",
+          "name": "AHK-CU | 100mg | 8-Kit",
+          "description": "AHK-CU at Jonezie Labs. View 100mg, pack formats, pricing, and available test documentation. For laboratory research only.",
+          "image": "https://www.jonezielabs.com/assets/products/20261022/ahk-cu-20261029.webp",
+          "sku": "AC100MG",
+          "productID": "AC100MG-eightVialPrice",
+          "url": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=eightVialPrice",
+          "size": "100mg \u00b7 8-Kit",
+          "brand": {
+            "@type": "Brand",
+            "name": "Jonezie Labs"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=eightVialPrice",
+            "priceCurrency": "USD",
+            "price": "157.15",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@type": "Organization",
+              "name": "Jonezie Labs"
+            }
+          }
+        },
+        {
+          "@type": "Product",
+          "@id": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=tenVialPrice#product",
+          "name": "AHK-CU | 100mg | Full 10-Kit",
+          "description": "AHK-CU at Jonezie Labs. View 100mg, pack formats, pricing, and available test documentation. For laboratory research only.",
+          "image": "https://www.jonezielabs.com/assets/products/20261022/ahk-cu-20261029.webp",
+          "sku": "AC100MG",
+          "productID": "AC100MG-tenVialPrice",
+          "url": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=tenVialPrice",
+          "size": "100mg \u00b7 Full 10-Kit",
+          "brand": {
+            "@type": "Brand",
+            "name": "Jonezie Labs"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://www.jonezielabs.com/products/ahk-cu.html?variant=AC100MG&pack=tenVialPrice",
+            "priceCurrency": "USD",
+            "price": "186.26",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+              "@type": "Organization",
+              "name": "Jonezie Labs"
+            }
+          }
         }
       ]
     },
@@ -212,15 +278,15 @@
             <div class="pack-picker" data-pack-picker>
       <button type="button" class="pack-choice is-selected" data-pack-key="singleVialPrice">
         <span>Single Vial</span>
-        <strong>$30.00</strong>
+        <strong>$22.50</strong>
       </button>
       <button type="button" class="pack-choice" data-pack-key="eightVialPrice">
         <span>8-Vial Kit</span>
-        <strong>$209.53</strong>
+        <strong>$157.15</strong>
       </button>
       <button type="button" class="pack-choice" data-pack-key="tenVialPrice">
         <span>10-Vial Pack</span>
-        <strong>$248.35</strong>
+        <strong>$186.26</strong>
       </button></div>
             <p class="product-selection-note" data-selected-subtitle>100mg · Single Vial · In stock</p>
             <div class="product-quantity-price">
@@ -233,8 +299,8 @@
                 </div>
               </div>
               <div class="selection-summary">
-                <span>Unit <strong data-selected-price>$30.00</strong></span>
-                <div><span>Total</span><strong data-selected-total>$30.00</strong></div>
+                <span>Unit <strong data-selected-price>$22.50</strong></span>
+                <div><span>Total</span><strong data-selected-total>$22.50</strong></div>
               </div>
             </div>
             <div class="purchase-actions">
@@ -307,13 +373,14 @@
   <script src="promo-banner.js?v=20261208release1"></script>
   <script src="product-content.js?v=20261117productseo1"></script>
   <script src="lead-capture-config.js?v=20260513a"></script>
-  <script src="site-library.js?v=20261123coa1"></script>
+  <script src="site-library.js?v=20261218seo2"></script>
   <script src="cart-nav.js?v=20261123coa1"></script>
   <script src="nav-search.js?v=20261206correction1"></script>
   <script src="age-gate.js?v=20261120wordmark1"></script>
   <script src="coa-data.js?v=20261122kpv1"></script>
   <script src="coa-panel.js?v=20261123coa1"></script>
-  <script src="product-page.js?v=20261218purchase1"></script>
+  <script src="product-seo.js?v=20261218seo1"></script>
+  <script src="product-page.js?v=20261218seo2"></script>
   <script src="site-footer.js?v=20261123coa1"></script>
   <script src="lead-capture.js?v=20261120wordmark1"></script>
 </body>

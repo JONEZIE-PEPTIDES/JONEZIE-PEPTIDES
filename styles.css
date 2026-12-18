@@ -5186,7 +5186,7 @@ body.lightbox-open {
   border-radius: 18px;
   background: #dfe5e8;
 }
-.product-page-media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--photo-matte); }
+.product-page-media img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; background: transparent; }
 .product-page-order { min-width: 0; }
 .product-back-link { color: #b7cbd0; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
 .product-back-link:hover { color: var(--shop-mint); }
@@ -7313,7 +7313,7 @@ body.product-sticky-visible { padding-bottom: 100px; }
 }
 @media (max-width: 360px) {
   .featured-grid,
-  .catalog-grid { grid-template-columns: 1fr; gap: 12px; }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .featured-card-image > img,
   .featured-card-image .product-card-media { height: auto; aspect-ratio: 4 / 3; }
   .featured-shop-card .product-copy { padding: 11px 9px 12px; }
@@ -7711,11 +7711,13 @@ body .page-shell :is(.resource-card, .guide-article-card, .resource-strip-card,
 body .page-shell :is(.catalog-card, .product-card, .product-related-card) {
   border-radius: 16px; border-color: var(--card-stroke); box-shadow: none;
 }
-/* Landscape windows contain the complete approved photograph without cropping. */
+/* Keep the complete approved photograph at its natural ratio; no added side matte. */
 body .page-shell .featured-card-image > img,
 body .page-shell .featured-card-image .product-card-media {
-  width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain;
+  width: 100%; height: auto; aspect-ratio: auto; object-fit: contain;
 }
+body .page-shell .product-related-image img { aspect-ratio:auto; height:auto; background:transparent; }
+body .page-shell .featured-card-image .product-card-media img { position: static; display: block; width: 100%; height: auto; aspect-ratio: auto; }
 body .page-shell .featured-shop-card .product-copy { padding: clamp(12px, 1.65vw, 22px); }
 body .page-shell :is(.catalog-grid, .featured-grid) { row-gap: clamp(20px, 2.5vw, 36px); }
 body .page-shell :is(.catalog-card, .product-card):focus-within { border-color: var(--shop-mint); }
@@ -7760,7 +7762,19 @@ body .page-shell :is(.catalog-card, .product-card):focus-within { border-color: 
 .bac-offer p { color:var(--shop-mint); font-size:.75rem; line-height:1.55; margin:10px 0 0; }
 @media(max-width:430px) { .automatic-announcement { padding:8px 8px; } .automatic-announcement p { font-size:.71rem; } .automatic-announcement .announcement-applied { display:block; margin-top:2px; } .tier-price-row { gap:4px 8px; } }
 
-@media(max-width:480px) { body .page-shell :is(.catalog-grid,.featured-grid) { grid-template-columns:minmax(0,1fr); } .featured-shop-card .tier-support { min-height:0; } }
+@media(max-width:640px) {
+  body .page-shell .catalog-page { padding-inline:20px; }
+  body .page-shell :is(.catalog-grid,.featured-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 10px; }
+  body .page-shell .featured-shop-card .product-copy { padding:12px 10px; }
+  .featured-shop-card .tier-price-row { gap:3px 6px; }
+  .featured-shop-card .tier-current-group { gap:5px; }
+  .featured-shop-card .tier-current { font-size:clamp(1rem,4.4vw,1.35rem); }
+  .featured-shop-card .tier-original { font-size:.7rem; }
+  .featured-shop-card .tier-discount { font-size:.65rem; }
+  .featured-shop-card .tier-support { font-size:.72rem; min-height:4.5em; }
+  .featured-shop-card .featured-card-selection { min-height:2.9em; }
+  .featured-shop-card .featured-card-actions :is(button,a) { min-height:44px; }
+}
 
 .confirmation-totals { margin:24px 0; border-top:1px solid var(--field-stroke); padding-top:16px; }
 .confirmation-totals > div { display:flex; justify-content:space-between; gap:16px; margin:8px 0; font-size:.85rem; }

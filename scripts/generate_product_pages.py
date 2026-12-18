@@ -48,7 +48,7 @@ def main() -> None:
     parser.add_argument("--slug", action="append", help="Generate only this product; may be repeated.")
     args = parser.parse_args()
     ctx = build_context()
-    template = TEMPLATE_PATH.read_text()
+    template = TEMPLATE_PATH.read_text(encoding="utf-8")
     catalog = load_json(ctx, "window.JONEZIE_CATALOG")
     products = dedupe_products(catalog)
     if args.slug:
@@ -70,25 +70,25 @@ def main() -> None:
         profile = load_json(
             ctx,
             "window.JONEZIE_SITE_LIBRARY.getProductInfoProfile("
-            f"window.JONEZIE_SITE_LIBRARY.getProductBySlug(window.JONEZIE_CATALOG, {json.dumps(slug)}), "
+            f"{json.dumps(product)}, "
             f"window.JONEZIE_PRODUCT_CONTENT.products[{json.dumps(slug)}] || null, "
             "window.JONEZIE_CATALOG)"
         )
         faqs = load_json(
             ctx,
             "window.JONEZIE_SITE_LIBRARY.getProductFaqs("
-            f"window.JONEZIE_SITE_LIBRARY.getProductBySlug(window.JONEZIE_CATALOG, {json.dumps(slug)}), "
+            f"{json.dumps(product)}, "
             f"window.JONEZIE_PRODUCT_CONTENT.products[{json.dumps(slug)}] || null)"
         )
         title = load_str(
             ctx,
             "window.JONEZIE_SITE_LIBRARY.getProductPageTitle("
-            f"window.JONEZIE_SITE_LIBRARY.getProductBySlug(window.JONEZIE_CATALOG, {json.dumps(slug)}))"
+            f"{json.dumps(product)})"
         )
         meta_description = load_str(
             ctx,
             "window.JONEZIE_SITE_LIBRARY.getProductMetaDescription("
-            f"window.JONEZIE_SITE_LIBRARY.getProductBySlug(window.JONEZIE_CATALOG, {json.dumps(slug)}), "
+            f"{json.dumps(product)}, "
             f"window.JONEZIE_PRODUCT_CONTENT.products[{json.dumps(slug)}] || null)"
         )
         canonical = load_str(ctx, f"window.JONEZIE_SITE_LIBRARY.getProductCanonicalUrl({json.dumps(slug)})")
@@ -101,8 +101,9 @@ def main() -> None:
             title=title,
             meta_description=meta_description,
             canonical=canonical,
+            product_schema=load_json(ctx, f"window.JONEZIE_PRODUCT_SEO.build({json.dumps(product)}, window.JONEZIE_CATALOG)"),
         )
-        (OUTPUT_DIR / f"{slug}.html").write_text(html)
+        (OUTPUT_DIR / f"{slug}.html").write_text(html, encoding="utf-8", newline="\n")
 
 
 def build_context() -> quickjs.Context:
@@ -124,8 +125,10 @@ def build_context() -> quickjs.Context:
         var fetch = function(){ return Promise.resolve({}); };
         """
     )
-    for path in (CATALOG_SYNC_PATH, CATALOG_ADMIN_CONFIG_PATH, CATALOG_ADMIN_PATH, PRODUCT_CONTENT_PATH, SITE_LIBRARY_PATH):
-        ctx.eval(path.read_text())
+    for path in (CATALOG_SYNC_PATH, CATALOG_ADMIN_CONFIG_PATH, CATALOG_ADMIN_PATH, ROOT / "new-label-products.js", ROOT / "catalog-image-overrides.js", ROOT / "store-pricing.js", PRODUCT_CONTENT_PATH, SITE_LIBRARY_PATH, ROOT / "product-seo.js"):
+        ctx.eval(path.read_text(encoding="utf-8"))
+        if path.name == "store-pricing.js":
+            ctx.eval("window.JONEZIE_PRICING = JoneziePricing")
     return ctx
 
 
@@ -151,7 +154,7 @@ def dedupe_products(catalog: dict) -> list[dict]:
     return products
 
 
-def render_product_page(*, template: str, product: dict, product_content: dict, profile: dict, faqs: list[dict], title: str, meta_description: str, canonical: str) -> str:
+def render_product_page(*, template: str, product: dict, product_content: dict, profile: dict, faqs: list[dict], title: str, meta_description: str, canonical: str, product_schema: dict) -> str:
     display_name = get_display_name(product)
     hero_summary = product_content.get("heroSummary") or f"Available in {', '.join(option.get('mgOption') for option in product.get('options') or [] if option.get('mgOption'))}. Choose a pack format to see current pricing."
     og_image = absolute_url(product.get("image") or FALLBACK_IMAGE)
@@ -168,11 +171,17 @@ def render_product_page(*, template: str, product: dict, product_content: dict, 
         "tenVialPrice": "10-Vial Pack",
     }[selected_pack_key]
     selected_price = selected_option.get(selected_pack_key) or "Pending"
+    public_prices = {
+        variant["productID"]: f"${float(variant['offers']['price']):,.2f}"
+        for variant in product_schema["@graph"][0].get("hasVariant", [])
+    }
+    selected_price = public_prices.get(f"{selected_option.get('code')}-{selected_pack_key}", selected_price)
     selected_code = selected_option.get("code") or "Option"
     selected_subtitle = (
         f"{selected_option.get('mgOption') or 'This strength'} is currently on backorder."
         if selected_option.get("inventoryStatus") == "backorder"
-        else f"{selected_option.get('mgOption') or 'This strength'} · {selected_pack_label} · In stock"
+        else f"{selected_option.get('mgOption') or 'This strength'} · {selected_pack_label} · "
+        + ("Sold out" if selected_option.get("inventoryStatus") == "sold_out" else "In stock")
     )
     strengths = ", ".join(profile.get("strengths") or [option.get("mgOption") for option in product.get("options") or [] if option.get("mgOption")])
     research_findings = product_content.get("researchFindings") or []
@@ -183,41 +192,6 @@ def render_product_page(*, template: str, product: dict, product_content: dict, 
     storage_profile = profile.get("storageProfile") or {"title": "Storage information", "shortSummary": "", "bullets": []}
     mixing_profile = profile.get("mixingProfile") or {"steps": []}
 
-    product_schema = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Product",
-                "name": display_name,
-                "description": meta_description,
-                "category": product.get("category"),
-                "image": og_image,
-                "sku": selected_option.get("code") or product["slug"],
-                "brand": {"@type": "Brand", "name": "Jonezie Labs"},
-                "url": canonical,
-                "offers": {
-                    "@type": "Offer",
-                    "priceCurrency": "USD",
-                    "price": normalize_price(selected_price),
-                    "availability": "https://schema.org/" + {"backorder": "BackOrder", "sold_out": "OutOfStock"}.get(selected_option.get("inventoryStatus"), "InStock"),
-                    "url": canonical,
-                    "seller": {"@type": "Organization", "name": "Jonezie Labs"},
-                },
-                "additionalProperty": [
-                    {"@type": "PropertyValue", "name": "MG Option", "value": option.get("mgOption")}
-                    for option in product.get("options") or []
-                    if option.get("mgOption")
-                ],
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.jonezielabs.com/"},
-                    {"@type": "ListItem", "position": 2, "name": display_name, "item": canonical},
-                ],
-            },
-        ],
-    }
 
     html = template
 
@@ -259,7 +233,7 @@ def render_product_page(*, template: str, product: dict, product_content: dict, 
     html = re.sub(r'<meta name="twitter:image" content=".*?" />', f'<meta name="twitter:image" content="{escape(og_image, quote=True)}" />', html, count=1)
     html = re.sub(
         r'<script type="application/ld\+json" data-product-schema>.*?</script>',
-        '<script type="application/ld+json" data-product-schema>\n'
+        lambda _: '<script type="application/ld+json" data-product-schema>\n'
         + json.dumps(product_schema, indent=2)
         + "\n  </script>",
         html,
@@ -294,7 +268,7 @@ def render_product_page(*, template: str, product: dict, product_content: dict, 
     )
     html = html.replace(
         '<div class="pack-picker" data-pack-picker></div>',
-        f'<div class="pack-picker" data-pack-picker>{render_pack_picker(selected_option, selected_pack_key)}</div>',
+        f'<div class="pack-picker" data-pack-picker>{render_pack_picker(selected_option, selected_pack_key, public_prices)}</div>',
         1,
     )
     html = replace_wrapped(r'(<strong data-selected-price>).*?(</strong>)', escape(selected_price))
@@ -328,7 +302,7 @@ def render_option_cards(product: dict, selected_option: dict) -> str:
     return "".join(cards)
 
 
-def render_pack_picker(option: dict, selected_pack_key: str) -> str:
+def render_pack_picker(option: dict, selected_pack_key: str, public_prices: dict) -> str:
     labels = {
         "singleVialPrice": "Single Vial",
         "eightVialPrice": "8-Vial Kit",
@@ -339,6 +313,7 @@ def render_pack_picker(option: dict, selected_pack_key: str) -> str:
         price = option.get(key)
         if not price:
             continue
+        price = public_prices.get(f"{option.get('code')}-{key}", price)
         selected = " is-selected" if key == selected_pack_key else ""
         markup.append(
             f"""

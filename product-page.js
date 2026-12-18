@@ -382,14 +382,7 @@ function renderProductPage() {
   });
 
   function updateProductSeo() {
-    const offerPrice = parsePrice(selectedOption?.[selectedPackKey] || selectedOption?.singleVialPrice || selectedOption?.eightVialPrice || selectedOption?.tenVialPrice);
-    const packMap = {
-      singleVialPrice: 'Single Vial',
-      eightVialPrice: '8-Kit',
-      tenVialPrice: 'Full 10-Kit'
-    };
-    const packLabel = packMap[selectedPackKey] || 'Research pricing';
-    const metaDescription = `${shortDescription} ${selectedOption ? `${selectedOption.mgOption} ${packLabel.toLowerCase()} available.` : ''}`.replace(/\s+/g, ' ').trim();
+    const metaDescription = baseMetaDescription;
     if (meta) meta.setAttribute('content', metaDescription);
     upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'product' });
     upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: 'Jonezie Labs' });
@@ -402,59 +395,7 @@ function renderProductPage() {
     upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: metaDescription });
     upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: ogImageUrl });
 
-    const productSchema = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Product',
-          name: displayName,
-          description: metaDescription,
-          category: product.category,
-          image: ogImageUrl,
-          sku: selectedOption?.code || product.slug,
-          brand: {
-            '@type': 'Brand',
-            name: 'Jonezie Labs'
-          },
-          url: canonicalUrl,
-          offers: offerPrice ? {
-            '@type': 'Offer',
-            priceCurrency: 'USD',
-            price: offerPrice.toFixed(2),
-            availability: getInventoryStatus(selectedOption) === 'sold_out'
-              ? 'https://schema.org/OutOfStock'
-              : (getInventoryStatus(selectedOption) === 'backorder' ? 'https://schema.org/BackOrder' : 'https://schema.org/InStock'),
-            url: canonicalUrl,
-            seller: {
-              '@type': 'Organization',
-              name: 'Jonezie Labs'
-            }
-          } : undefined,
-          additionalProperty: product.options.map((option) => ({
-            '@type': 'PropertyValue',
-            name: 'MG Option',
-            value: option.mgOption
-          }))
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${SITE_ORIGIN}/`
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: displayName,
-              item: canonicalUrl
-            }
-          ]
-        }
-      ]
-    };
+    const productSchema = window.JONEZIE_PRODUCT_SEO.build(product, catalogData);
     setStructuredData('script[data-product-schema]', productSchema);
   }
 

@@ -513,6 +513,7 @@ window.JONEZIE_SITE_LIBRARY = (() => {
 
   function getProductPageTitle(product) {
     if (!product?.name) return 'Research Product | Jonezie Labs';
+    if (product.slug === 'retatrutide') return 'GLP-3(RT) | Jonezie Labs';
     const seoTitle = window.JONEZIE_PRODUCT_CONTENT?.products?.[product.slug]?.seoTitle;
     return seoTitle || `${getProductDisplayName(product)} | Jonezie Labs`;
   }
@@ -649,6 +650,7 @@ window.JONEZIE_SITE_LIBRARY = (() => {
   }
 
   function getProductDisplayName(product) {
+    if (product?.slug === 'retatrutide') return 'GLP-3(RT)';
     if (product?.slug === 'bpc-157-10mg-plus-ghk-cu-50mg-plus-tb500-10mg') return 'GLOW';
     return product?.name || '';
   }
