@@ -258,7 +258,8 @@ function getCoaImageForSlug(slug) {
 
 function getCart() {
   try {
-    return JSON.parse(window.localStorage.getItem(CART_KEY) || '[]');
+    const saved = JSON.parse(window.localStorage.getItem(CART_KEY) || '[]');
+    return Array.isArray(saved) ? saved : [];
   } catch {
     return [];
   }
@@ -298,12 +299,15 @@ function renderProductPage() {
   }, {support:false,quantity,items:purchasePricingCart()});
 
 
+  const requestedSelection = new URLSearchParams(window.location.search);
+  const requestedOption = product.options.find((option) => option.code === requestedSelection.get('variant') && getInventoryStatus(option) !== 'sold_out');
   const firstAvailableOption = product.options.find((option) => getInventoryStatus(option) !== 'sold_out');
-  let selectedOption = firstAvailableOption || product.options[0] || null;
+  let selectedOption = requestedOption || firstAvailableOption || product.options[0] || null;
   let selectedPackKey = selectedOption && selectedOption.singleVialPrice ? 'singleVialPrice' : 'eightVialPrice';
   if (selectedOption && !selectedOption[selectedPackKey]) {
     selectedPackKey = selectedOption.eightVialPrice ? 'eightVialPrice' : 'tenVialPrice';
   }
+  if (selectedOption && getAvailablePacks(selectedOption).some((pack) => pack.key === requestedSelection.get('pack'))) selectedPackKey = requestedSelection.get('pack');
 
   const titleNode = document.querySelector('[data-product-title]');
   const eyebrowNode = document.querySelector('[data-product-category]');
@@ -554,7 +558,7 @@ function renderProductPage() {
       const inventoryStatus = getInventoryStatus(option);
       const isSoldOut = inventoryStatus === 'sold_out';
       return `
-        <button type="button" class="spec-card spec-card-button${isActive ? ' is-selected' : ''}${isSoldOut ? ' is-sold-out' : ''}" data-option-code="${escapeHtml(option.code)}" ${isSoldOut ? 'disabled aria-disabled="true"' : ''}>
+        <button type="button" class="spec-card spec-card-button${isActive ? ' is-selected' : ''}${isSoldOut ? ' is-sold-out' : ''}" data-option-code="${escapeHtml(option.code)}" aria-pressed="${Boolean(isActive)}" ${isSoldOut ? 'disabled aria-disabled="true"' : ''}>
           <strong>${escapeHtml(option.mgOption)}</strong>
           <span class="inventory-pill inventory-${inventoryStatus}">${getInventoryLabel(inventoryStatus)}</span>
         </button>`;
@@ -575,9 +579,9 @@ function renderProductPage() {
     if (!packPicker || !selectedOption) return;
     const packs = getAvailablePacks(selectedOption);
     packPicker.innerHTML = packs.map((pack) => `
-      <button type="button" class="pack-choice${pack.key === selectedPackKey ? ' is-selected' : ''}" data-pack-key="${pack.key}">
+      <button type="button" class="pack-choice${pack.key === selectedPackKey ? ' is-selected' : ''}" data-pack-key="${pack.key}" aria-pressed="${pack.key === selectedPackKey}">
         <span>${pack.label}</span>
-        <strong>${adPriceMarkup(pack.price)}</strong>
+        ${adPriceMarkup(pack.price)}
       </button>`).join('');
 
     packPicker.querySelectorAll('[data-pack-key]').forEach((button) => {
@@ -590,7 +594,9 @@ function renderProductPage() {
   }
 
   function purchasePricingCart() {
-    const cart=getCart();
+    // Unavailable saved items must not stop the option pickers from initializing.
+    // Keep the saved cart intact; the storefront resolves only currently orderable lines.
+    const cart=window.JONEZIE_STOREFRONT.cart();
     const item=getSelectedCartItem();
     if(item && lastAddedSelectionKey!==cartSelectionKey(item)) cart.push(item);
     return cart;

@@ -55,6 +55,11 @@ function getCartImage(item) {
   const path = String(product?.image || item.image || PRODUCT_FALLBACK_IMAGE).replace(/^(\.\.\/)+/, '').trim();
   return path.includes('?') ? path : `${path}?v=20261029checkoutcards1`;
 }
+function getCartProductUrl(item) {
+  if (!window.JONEZIE_CATALOG?.products?.some((product) => product.slug === item.slug)) return null;
+  const path = window.JONEZIE_SITE_LIBRARY?.getProductUrl?.(item.slug) || `products/${encodeURIComponent(item.slug)}.html`;
+  return path + '?' + new URLSearchParams({variant: item.code, pack: item.packKey}).toString();
+}
 function getCurrentCatalogCartItem(item) {
   return window.JONEZIE_PRICING.resolveItem(item,window.JONEZIE_STOREFRONT.catalog());
 }
@@ -918,9 +923,9 @@ function renderCart() {
 
   cartRoot.innerHTML = cart.map((item, index) => `
     <article class="checkout-item-card"${index >= 3 && !cartPreviewExpanded && cartToggle ? ' hidden' : ''}>
-      <div class="checkout-item-visual"><img src="${escapeHtml(getCartImage(item))}" alt="${escapeHtml(getCartDisplayName(item))} product image" onerror="this.onerror=null;this.src='${PRODUCT_FALLBACK_IMAGE}'" /></div>
+      ${getCartProductUrl(item) ? `<a class="checkout-item-visual" href="${escapeHtml(getCartProductUrl(item))}" aria-label="View ${escapeHtml(getCartDisplayName(item))} product">` : '<div class="checkout-item-visual">'}<img src="${escapeHtml(getCartImage(item))}" alt="${escapeHtml(getCartDisplayName(item))} product image" onerror="this.onerror=null;this.src='${PRODUCT_FALLBACK_IMAGE}'" />${getCartProductUrl(item) ? '</a>' : '</div>'}
       <div class="checkout-item-copy">
-        <div class="checkout-item-topline"><h2>${escapeHtml(getCartDisplayName(item))}</h2><strong>${renderCheckoutItemPrice(item, item.quantity)}</strong></div>
+        <div class="checkout-item-topline"><h2>${getCartProductUrl(item) ? `<a class="checkout-product-link" href="${escapeHtml(getCartProductUrl(item))}">${escapeHtml(getCartDisplayName(item))}</a>` : escapeHtml(getCartDisplayName(item))}</h2><strong>${renderCheckoutItemPrice(item, item.quantity)}</strong></div>
         <p class="checkout-item-variant">${escapeHtml(item.mgOption)} · ${escapeHtml(item.packLabel)}</p>
         <p class="checkout-item-unit">${renderCheckoutItemPrice(item)} each · ${escapeHtml(getInventoryLabel(item.inventoryStatus))}</p>
         ${item.backorderNote ? `<p class="checkout-item-note">${escapeHtml(item.backorderNote)}</p>` : ''}
