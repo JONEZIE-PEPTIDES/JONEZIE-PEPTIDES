@@ -7686,6 +7686,10 @@ body .page-shell :is(a, button, input, select, textarea, summary):focus-visible 
 body .page-shell .product-choice-group :is(button, input):focus-visible {
   outline-color: var(--shop-pink);
 }
+/* Give available choices a clear ivory outline without competing with selected pink. */
+body .page-shell .product-choice-group :is(.spec-card-button, .pack-choice):not(.is-selected) {
+  border-color: rgba(255, 250, 244, 0.55);
+}
 @media(max-width:480px) {
   .product-choice-group .spec-grid.product-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-choice-group .selection-summary { grid-template-columns: 1fr; }
