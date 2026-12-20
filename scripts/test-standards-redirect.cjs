@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const data = fs.readFileSync(path.join(root, 'standards/merch-data.js'), 'utf8');
 
-function redirect(page, query = '', override = {}) {
+function redirect(page, query = '', override = { enabled: true }) {
   const calls = [];
   const timers = [];
   const location = new URL(`https://www.jonezielabs.com/${page}${query}`);
@@ -28,6 +28,7 @@ function redirect(page, query = '', override = {}) {
 }
 
 for (const page of ['standards/index.html', 'standards/checkout.html']) {
+  assert.deepEqual(redirect(page, '', {}).calls, [], 'The live redirect is currently switched off');
   assert.deepEqual(redirect(page).calls, ['https://www.jonezielabs.com/']);
   const tracked = redirect(page, '?utm_source=chatgpt&utm_medium=paid&utm_campaign=order_requests&oppref=offline-test&olref=offline-view&ttclid=offline-tiktok&gclid=offline-google&email=private&rev=old');
   assert.equal(tracked.calls.length, 1);
