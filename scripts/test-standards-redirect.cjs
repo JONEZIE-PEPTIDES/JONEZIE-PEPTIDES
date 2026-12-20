@@ -29,7 +29,7 @@ function redirect(page, query = '', override = {}, useConfigured = false) {
 }
 
 for (const page of ['standards/index.html', 'standards/checkout.html']) {
-  assert.deepEqual(redirect(page, '', {}, true).calls, [], 'The live redirect is currently switched off');
+  assert.deepEqual(redirect(page, '', {}, true).calls, ['https://www.jonezielabs.com/'], 'The live redirect is currently switched on');
   assert.deepEqual(redirect(page).calls, ['https://www.jonezielabs.com/']);
   const tracked = redirect(page, '?utm_source=chatgpt&utm_medium=paid&utm_campaign=order_requests&oppref=offline-test&olref=offline-view&ttclid=offline-tiktok&gclid=offline-google&email=private&rev=old');
   assert.equal(tracked.calls.length, 1);
