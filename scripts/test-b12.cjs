@@ -20,9 +20,10 @@ for (const list of [catalog.products, catalog.featured]) {
   const [small, original] = b12.options;
   assert.equal(small.code, 'B113000MCG');
   assert.equal(small.mgOption, '3000 MCG / 3 mL');
-  assert.equal(small.inventoryStatus, 'in_stock');
+  assert.equal(small.inventoryStatus, 'sold_out');
   assert.deepEqual([small.singleVialPrice, small.eightVialPrice, small.tenVialPrice], ['$17.00', '$136.00', '$170.00']);
   assert.equal(original.code, 'B11000MCG', 'Preserve existing cart/order option identifiers');
+  assert.equal(original.inventoryStatus, 'in_stock');
   assert.equal(original.mgOption, '10,000mcg / 10ml');
   assert.deepEqual([original.singleVialPrice, original.eightVialPrice, original.tenVialPrice], ['$22.00', '$176.00', '$220.00']);
   assert.equal(b12.image, 'assets/products/20261022/b12-3000mcg-3ml.webp');

@@ -13,6 +13,7 @@ window.JONEZIE_ADMIN_CONFIG = {
   // Allowed status values: in_stock, backorder, sold_out
   // internalLeadDays is intentionally not shown in the storefront UI.
   optionInventory: {
+    B113000MCG: { status: 'sold_out' },
     ELO5MG: { status: 'sold_out' },
     ELO10MG: { status: 'sold_out' },
     LC210MG: { status: 'in_stock' },
