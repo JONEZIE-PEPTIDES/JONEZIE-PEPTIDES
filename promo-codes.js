@@ -1,5 +1,11 @@
 /* Existing valid codes; public VIXEN is retired. */
 var JoneziePromoCodes = {
+  SANTASBAG: {
+    rate: 0.50,
+    freeShipping: false,
+    startsAt: '2026-12-23T00:00:00-05:00',
+    endsAt: '2026-12-26T00:00:00-05:00'
+  },
   PEPPERS: {
     rate: 0.20,
     freeShipping: false
