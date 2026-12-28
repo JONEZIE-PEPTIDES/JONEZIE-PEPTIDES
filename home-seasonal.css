@@ -26,7 +26,7 @@ body[data-home-seasonal] .featured-promo-panel .featured-countdown-card { margin
 }
 .december-home-active body[data-home-seasonal] .featured-promo-row::before {
   inset: 0; z-index: -1; animation: none; opacity: 1;
-  background: url('assets/promos/december-cooler-scene.webp') center / cover no-repeat;
+  background: url('assets/promos/drive-in-86-scene.webp') center / cover no-repeat;
 }
 .december-home-active body[data-home-seasonal] .featured-promo-row::after { inset: auto 0 0; background: #254147; }
 .december-home-active body[data-home-seasonal] .featured-promo-offer { grid-area: offer; max-width: none; }
