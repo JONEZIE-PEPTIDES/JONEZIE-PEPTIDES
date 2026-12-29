@@ -489,7 +489,7 @@ function getPromoDiscount(cart,promo) { return getPricingQuote(cart,promo).disco
 function renderPromoStatus(promo,cart=[]) {
   const quote=getPricingQuote(cart,promo);
   if (activePromoCopy) {
-    activePromoCopy.textContent = promo.partnerCode ? 'Partner code '+promo.code+' saved. '+(quote.codeWins ? '30% partner savings applied.' : 'The automatic offer gives you the better price; your referral stays linked.') : promo.code ? (promo.isValid ? (quote.codeWins ? quote.message : 'Code '+promo.code+' saved. Automatic savings give you the better price.') : 'This code is not active. Automatic savings still apply.') : 'Your best eligible discount is applied automatically.';
+    activePromoCopy.textContent = promo.partnerCode ? 'Partner code '+promo.code+' saved. '+(quote.codeWins ? '30% partner savings applied.' : 'Automatic savings applied; your referral stays linked.') : promo.code ? (promo.isValid ? (quote.codeWins ? quote.message : 'Code '+promo.code+' saved. Automatic savings give you the better price.') : 'This code is not active. Automatic savings still apply.') : 'Your best eligible discount is applied automatically.';
     activePromoCopy.dataset.state = promo.code && !promo.isValid ? 'invalid' : 'valid';
   }
   const status=document.querySelector('[data-tier-status]');

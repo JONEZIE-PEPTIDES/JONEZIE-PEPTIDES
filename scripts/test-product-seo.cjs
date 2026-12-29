@@ -28,7 +28,7 @@ test('every published product uses matching static/runtime schema and trusted pu
   }
   assert(variants > 200);
   const ahk = window.JONEZIE_PRODUCT_SEO.build(catalog.products.find(p => p.slug === 'ahk-cu'), catalog)['@graph'][0];
-  assert.equal(ahk.hasVariant[0].offers.price, '22.50');
+  assert.equal(ahk.hasVariant[0].offers.price, '25.50');
 });
 test('Reta is a search alias only; public names, metadata and schema retain GLP-3(RT)', () => {
   const product = catalog.products.find(p => p.slug === 'retatrutide');

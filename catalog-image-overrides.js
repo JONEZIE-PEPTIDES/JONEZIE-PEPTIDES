@@ -120,7 +120,7 @@
   }
 
   const featuredLookup = new Map(
-    [...(catalog.featured || []), ...(catalog.products || []), ...Object.values(FEATURED_FALLBACK_PRODUCTS)]
+    [...Object.values(FEATURED_FALLBACK_PRODUCTS), ...(catalog.featured || []), ...(catalog.products || [])]
       .filter((product) => product?.slug)
       .map((product) => [product.slug, product])
   );

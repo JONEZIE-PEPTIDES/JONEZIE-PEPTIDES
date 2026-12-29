@@ -15,7 +15,7 @@
       if (['hidden', 'test', 'gift', 'complimentary', 'discontinued'].includes(option.inventoryStatus)) continue;
       for (const [packKey, label] of Object.entries(packs)) {
         if (!option[packKey] || rules.cents(option[packKey]) <= 0 || product.hideUntilNewImage) continue;
-        // Search pricing is the public one-item offer, never a cart-specific 40% tier or partner code.
+        // Search pricing is the public one-item offer, never a cart-specific 30% tier or partner code.
         const price = rules.displayPrice({ slug: product.slug, code: option.code, packKey, quantity: 1 }, catalog, [], null);
         const variantUrl = `${url}?variant=${encodeURIComponent(option.code)}&pack=${packKey}`;
         variants.push({

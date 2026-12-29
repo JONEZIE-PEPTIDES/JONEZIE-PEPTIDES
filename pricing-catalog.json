@@ -487,8 +487,8 @@
           "singleVialPrice": "$50.46",
           "eightVialPrice": "$352.40",
           "tenVialPrice": "$417.69",
-          "inventoryStatus": "in_stock",
-          "internalLeadDays": "5-10"
+          "inventoryStatus": "backorder",
+          "internalLeadDays": "20-23"
         },
         {
           "code": "HCG10KIU",
@@ -497,8 +497,8 @@
           "singleVialPrice": "$90.82",
           "eightVialPrice": "$634.33",
           "tenVialPrice": "$751.84",
-          "inventoryStatus": "in_stock",
-          "internalLeadDays": "5-10"
+          "inventoryStatus": "backorder",
+          "internalLeadDays": "20-23"
         }
       ],
       "hasUpdatedLabel": true,

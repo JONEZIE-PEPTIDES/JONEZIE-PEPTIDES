@@ -6,28 +6,28 @@ const partner={code:'ZLEONARD',rate:.30,isValid:true,partnerCode:true,refCode:'e
 const code50={code:'MILKO',rate:.50,isValid:true};
 test('$30 display, exact support, both tier directions and rounding',()=>{
   let price=rules.displayPrice(item(),catalog,[]);
-  assert.equal(price.regularCents,3000);assert.equal(price.currentCents,2250);assert.equal(price.support,'$18.00 each when you mix & match 3+ eligible items.');
-  for(const [qty,amount] of [[1,2250],[2,4500],[3,5400],[2,4500]]) assert.equal(rules.quote([item('ahk-cu',qty)],catalog).merchandiseCents,amount);
-  price=rules.displayPrice(item(),catalog,[item('ahk-cu',3)]);assert.equal(price.currentCents,1800);assert.equal(price.support,'40% savings applied');
-  assert.equal(rules.quote([item('bac-water',3)],catalog).merchandiseCents,2271);
+  assert.equal(price.regularCents,3000);assert.equal(price.currentCents,2550);assert.equal(price.support,'$21.00 each when you mix & match 3+ eligible items.');
+  for(const [qty,amount] of [[1,2550],[2,5100],[3,6300],[2,5100]]) assert.equal(rules.quote([item('ahk-cu',qty)],catalog).merchandiseCents,amount);
+  price=rules.displayPrice(item(),catalog,[item('ahk-cu',3)]);assert.equal(price.currentCents,2100);assert.equal(price.support,'30% savings applied');
+  assert.equal(rules.quote([item('bac-water',3)],catalog).merchandiseCents,2574);
 });
 test('mixed variants, repeated quantities, kits count once, gifts never count',()=>{
   const mixed=[item(),item('bac-water'),item('bpc-157')];assert.equal(rules.quote(mixed,catalog).eligibleCount,2);
-  assert.equal(rules.quote([item('ahk-cu',2),item('bac-water')],catalog).discountBps,2500);
-  assert.equal(rules.quote([item('ahk-cu',2),item('bpc-157')],catalog).discountBps,4000);
+  assert.equal(rules.quote([item('ahk-cu',2),item('bac-water')],catalog).discountBps,1500);
+  assert.equal(rules.quote([item('ahk-cu',2),item('bpc-157')],catalog).discountBps,3000);
   assert.equal(rules.quote([item('ahk-cu',1,'eightVialPrice')],catalog).eligibleCount,1);
   assert.equal(rules.quote([item(),{...item('bac-water'),complimentary:true}],catalog).eligibleCount,1);
 });
-test('partner attribution wins at 30%, automatic wins at 40%, stronger code has no threshold incentive',()=>{
+test('partner attribution wins at 30%, automatic wins the 30% tie, stronger code has no threshold incentive',()=>{
   let q=rules.quote([item()],catalog,partner);assert.equal(q.merchandiseCents,2100);assert.equal(q.codeWins,true);
-  q=rules.quote([item('ahk-cu',3)],catalog,partner);assert.equal(q.merchandiseCents,5400);assert.equal(q.codeWins,false);
+  q=rules.quote([item('ahk-cu',3)],catalog,partner);assert.equal(q.merchandiseCents,6300);assert.equal(q.codeWins,false);
   assert.equal(rules.displayPrice(item(),catalog,[item()],code50).support,'');
   assert.equal(rules.quote([item('ahk-cu',3)],catalog,code50).merchandiseCents,4500);
 });
 test('BAC offer quotes post-add price, hides for empty, already purchased, merch only, unavailable',()=>{
-  const two=[item('ahk-cu',2)];const offer=rules.bacOffer(two,catalog);assert.equal(offer.priceCents,757);
-  const after=two.concat([offer.item]);assert.equal(rules.quote(after,catalog).merchandiseCents,5257);
-  assert.equal(rules.quote(two,catalog).merchandiseCents,4500);assert.equal(rules.bacOffer(after,catalog),null);assert.equal(rules.bacOffer([],catalog),null);
+  const two=[item('ahk-cu',2)];const offer=rules.bacOffer(two,catalog);assert.equal(offer.priceCents,858);
+  const after=two.concat([offer.item]);assert.equal(rules.quote(after,catalog).merchandiseCents,5958);
+  assert.equal(rules.quote(two,catalog).merchandiseCents,5100);assert.equal(rules.bacOffer(after,catalog),null);assert.equal(rules.bacOffer([],catalog),null);
   const merch=catalog.merch[0];assert.equal(rules.bacOffer([{slug:merch.slug,code:merch.options[0].code,packKey:'merch_one_size',quantity:1}],catalog),null);
   const sold=JSON.parse(JSON.stringify(catalog));sold.products.find(p=>p.slug==='bac-water').options[0].inventoryStatus='sold_out';assert.equal(rules.bacOffer(two,sold),null);
 });
@@ -45,10 +45,10 @@ function payload(cart=[item('ahk-cu',3),item('bac-water')],promo=partner,credit=
 }
 test('server validates trusted prices; customer HTML/plain text and staff emails share totals and separate paid water/gift',()=>{
   const p=payload();const output=submit(p);assert.equal(output.result.ok,true);assert.equal(output.emails.length,2);
-  for(const email of output.emails){assert.match(email.body,/\$63\.05/);assert.match(email.body,/Jonezie Gift/);assert.doesNotMatch(email.body,/Free 10 mL|Free vial cap/);}
-  const customer=output.emails[1];assert.match(customer.body,/BAC Water.*\$6\.05/);assert.match(customer.htmlBody,/BAC Water/);assert.match(customer.htmlBody,/Jonezie Gift/);assert.match(customer.htmlBody,/\$63\.05/);
+  for(const email of output.emails){assert.match(email.body,/\$73\.06/);assert.match(email.body,/Jonezie Gift/);assert.doesNotMatch(email.body,/Free 10 mL|Free vial cap/);}
+  const customer=output.emails[1];assert.match(customer.body,/BAC Water.*\$7\.06/);assert.match(customer.htmlBody,/BAC Water/);assert.match(customer.htmlBody,/Jonezie Gift/);assert.match(customer.htmlBody,/\$73\.06/);
   const canonical=backend().context.validateAndPriceOrder(p);assert.equal(canonical.partnerOffer.refCode,partner.refCode);assert.equal(canonical.partnerOffer.attributionPreserved,true);
-  assert.equal(canonical.totals.creditRequested,5);assert.equal(canonical.totals.discount,40.04);
+  assert.equal(canonical.totals.creditRequested,5);assert.equal(canonical.totals.discount,30.03);
 });
 test('server rejects stale prices, unknown SKU, spoofed shipping, gifts as paid items and retired VIXEN',()=>{
   for(const change of [p=>p.totals.estimatedTotal=1,p=>p.items[0].code='BAD',p=>p.totals.shipping=0,p=>p.items[0].complimentary=true,p=>p.promoCode='VIXEN']){
@@ -72,7 +72,7 @@ test('different strengths count together, merchandise eligibility is preserved, 
   const mixed=p.options.slice(0,2).map((o,index)=>({slug:p.slug,code:o.code,packKey:'singleVialPrice',quantity:index+1}));
   assert.equal(rules.quote(mixed,catalog).eligibleCount,3);
   const merch=catalog.merch[0];
-  assert.equal(rules.quote([{slug:merch.slug,code:merch.options[0].code,packKey:'merch_one_size',quantity:1}],catalog).discountBps,2500);
+  assert.equal(rules.quote([{slug:merch.slug,code:merch.options[0].code,packKey:'merch_one_size',quantity:1}],catalog).discountBps,1500);
 });
 test('server preserves free Priority and partner Ground thresholds, separate credits and Australia quotes',()=>{
   const {context}=backend();
@@ -100,7 +100,7 @@ test('already-open legacy checkouts are received, repriced and mailed without th
   legacy.promoCode='VIXEN';legacy.totals.estimatedTotal=44;
   const {result,emails}=submit(legacy);
   assert.equal(result.ok,true);assert.equal(emails.length,2);
-  assert.match(emails[1].body,/\$53\.00/);assert.doesNotMatch(emails[1].body,/VIXEN/);
+  assert.match(emails[1].body,/\$59\.00/);assert.doesNotMatch(emails[1].body,/VIXEN/);
   assert.match(emails[0].body,/older checkout tab/);
 });
 
@@ -108,13 +108,13 @@ test('BAC Water never unlocks the tier; it receives the tier earned by other ite
   const two=[item('ahk-cu',2)];
   const withWater=two.concat([item('bac-water',10)]);
   const q=rules.quote(withWater,catalog);
-  assert.equal(q.eligibleCount,2);assert.equal(q.discountBps,2500);
-  assert.equal(q.message,'25% savings applied. Add 1 more eligible item for 40% off.');
+  assert.equal(q.eligibleCount,2);assert.equal(q.discountBps,1500);
+  assert.equal(q.message,'15% savings applied. Add 1 more eligible item for 30% off.');
   assert.equal(rules.quote([item('bac-water',3)],catalog).eligibleCount,0);
   const three=[item('ahk-cu',3)];
-  assert.equal(rules.bacOffer(three,catalog).priceCents,605);
+  assert.equal(rules.bacOffer(three,catalog).priceCents,706);
   assert.equal(rules.quote(three.concat([item('bac-water')]),catalog).eligibleCount,3);
-  assert.equal(rules.quote(three.concat([item('bac-water')]),catalog).merchandiseCents,6005);
+  assert.equal(rules.quote(three.concat([item('bac-water')]),catalog).merchandiseCents,7006);
   assert.equal(rules.bacOffer(two,catalog,partner).priceCents,706);
   assert.equal(rules.quote(two.concat([item('bac-water')]),catalog,partner).codeWins,true);
 });

@@ -23,7 +23,7 @@ test('SANTASBAG halves regular catalog prices at both automatic tiers, without s
  for(const quantity of [1,2,3,5]){
   const q=rules.quote([paid(quantity)],catalog,offer);assert.equal(q.subtotalCents,3000*quantity);assert.equal(q.merchandiseCents,1500*quantity);assert.equal(q.discountBps,5000);assert.equal(q.codeWins,true);assert.equal(q.lines[0].currentCents,1500);
  }
- assert.equal(rules.quote([paid()],catalog).merchandiseCents,2250);assert.equal(rules.quote([paid(3)],catalog).merchandiseCents,5400);
+ assert.equal(rules.quote([paid()],catalog).merchandiseCents,2550);assert.equal(rules.quote([paid(3)],catalog).merchandiseCents,6300);
  const display=rules.displayPrice(paid(),catalog,[],offer);assert.equal(display.regularCents,3000);assert.equal(display.currentCents,1500);assert.equal(display.support,'');
 });
 test('kits use their original pack prices; paid BAC Water discounts, gifts and shipping do not inflate discounts',()=>{
@@ -37,7 +37,7 @@ test('frontend and server enforce the exact Eastern start and expiry boundary',(
  for(const [at,valid] of [[start-1,false],[start,true],[end-1,true],[end,false],[end+1,false]]){
   const p=client(at).promo('SANTASBAG');assert.equal(p.isValid,valid);
   const c=server(at);if(valid)assert.equal(c.trustedOrderPromo('santasbag').rate,.5);else assert.throws(()=>c.trustedOrderPromo('SANTASBAG'),/not active/);
-  if(!valid){assert.equal(rules.quote([paid()],catalog,p).merchandiseCents,2250);assert.equal(rules.quote([paid(3)],catalog,p).merchandiseCents,5400);}
+  if(!valid){assert.equal(rules.quote([paid()],catalog,p).merchandiseCents,2550);assert.equal(rules.quote([paid(3)],catalog,p).merchandiseCents,6300);}
  }
 });
 function checkOrder(c){

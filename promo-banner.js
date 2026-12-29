@@ -1,6 +1,6 @@
 (() => {
-  const DEFAULT_PROMO = { code: '', rate: .25, auto: true, tiered: true, freeShipping: false,
-    message: '25% off 1–2 eligible items · 40% off 3+ · Applied automatically' };
+  const DEFAULT_PROMO = { code: '', rate: .15, auto: true, tiered: true, freeShipping: false,
+    message: '15% off 1–2 eligible items · 30% off 3+ · Applied automatically' };
   const AD_FALL_SALE = DEFAULT_PROMO;
 
   function isAdSaleContext() {
@@ -112,7 +112,7 @@
   function renderPromoCopy() {
     document.querySelectorAll('.announcement-bar').forEach(bar => {
       bar.classList.add('automatic-announcement');
-      bar.innerHTML = '<p><span>25% off 1–2 eligible items</span><span aria-hidden="true"> · </span><span>40% off 3+</span><span class="announcement-applied"> · Applied automatically</span></p><a href="catalog.html#offer-eligibility" class="announcement-eligibility">Offer details</a>';
+      bar.innerHTML = '<p><span>15% off 1–2 eligible items</span><span aria-hidden="true"> · </span><span>30% off 3+</span><span class="announcement-applied"> · Applied automatically</span></p><a href="catalog.html#offer-eligibility" class="announcement-eligibility">Offer details</a>';
     });
     document.dispatchEvent(new CustomEvent('jonezie:promo-updated', {detail:DEFAULT_PROMO}));
   }

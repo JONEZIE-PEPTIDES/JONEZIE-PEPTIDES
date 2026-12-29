@@ -12,7 +12,7 @@ test('unavailable saved item cannot stop purchase pricing and strict order valid
  const context={window:{JONEZIE_STOREFRONT:store},getSelectedCartItem:()=>selected,lastAddedSelectionKey:'',cartSelectionKey:i=>`${i.code}:${i.packKey}:${i.quantity}`};vm.createContext(context);vm.runInContext(source.slice(start,end),context);
  const cart=context.purchasePricingCart();assert.equal(cart.length,2);assert(cart.every(i=>i.slug==='retatrutide'));
  assert.doesNotThrow(()=>store.markup(selected,{items:cart}));assert.equal(storage.get('jonezie_cart'),before);
- for(const packKey of ['singleVialPrice','eightVialPrice','tenVialPrice'])assert.match(store.markup({...selected,packKey},{items:cart}),/25% off/);
+ for(const packKey of ['singleVialPrice','eightVialPrice','tenVialPrice'])assert.match(store.markup({...selected,packKey},{items:cart}),/15% off/);
 });
 test('malformed saved cart does not break purchase UI or erase saved contents',()=>{for(const saved of [{not:'an array'},null]){const {store,storage}=storefront(saved),before=storage.get('jonezie_cart');assert.equal(store.cart().length,0);assert.doesNotThrow(()=>store.markup(selected));assert.equal(storage.get('jonezie_cart'),before);}});
 test('cart product links preserve the chosen strength and pack using canonical catalog routes',()=>{

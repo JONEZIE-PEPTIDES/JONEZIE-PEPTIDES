@@ -52,7 +52,7 @@ var JoneziePricing = (function () {
   function quote(cart, catalog, promo) {
     var lines = (cart || []).map(function (item) { return resolveItem(item, catalog); }).filter(Boolean);
     var eligibleCount = lines.reduce(function (sum, item) { return sum + (item.eligible && item.slug !== 'bac-water' ? item.quantity : 0); }, 0);
-    var automaticBps = eligibleCount >= 3 ? 4000 : 2500;
+    var automaticBps = eligibleCount >= 3 ? 3000 : 1500;
     var codeBps = promo && promo.isValid ? Math.round(Number(promo.rate || 0) * 10000) : 0;
     if (codeBps < 0 || codeBps > 10000) throw new Error('Invalid discount');
     var automaticDiscount = 0, codeDiscount = 0, subtotal = 0;
@@ -69,9 +69,9 @@ var JoneziePricing = (function () {
       return Object.assign({}, item, { discountBps: bps, currentCents: currentCents, lineCents: currentCents * item.quantity });
     });
     var discount = codeWins ? codeDiscount : automaticDiscount;
-    var message = eligibleCount >= 3 ? '40% savings applied.' : eligibleCount ?
-      '25% savings applied. Add ' + (3 - eligibleCount) + ' more eligible item' + (eligibleCount === 1 ? 's' : '') + ' for 40% off.' : '';
-    if (!eligibleCount && lines.some(function (item) { return item.eligible; })) message = '25% savings applied. BAC Water does not count toward the 3-item threshold.';
+    var message = eligibleCount >= 3 ? '30% savings applied.' : eligibleCount ?
+      '15% savings applied. Add ' + (3 - eligibleCount) + ' more eligible item' + (eligibleCount === 1 ? 's' : '') + ' for 30% off.' : '';
+    if (!eligibleCount && lines.some(function (item) { return item.eligible; })) message = '15% savings applied. BAC Water does not count toward the 3-item threshold.';
     if (codeWins) message = Math.round(codeBps / 100) + '% savings applied with ' + promo.code + '.';
     return { version: VERSION, lines: lines, eligibleCount: eligibleCount, automaticBps: automaticBps,
       codeWins: codeWins, discountBps: codeWins ? codeBps : automaticBps, discountLabel: codeWins ? promo.code : 'Automatic savings',
@@ -84,8 +84,8 @@ var JoneziePricing = (function () {
     var automaticBps = resolved.eligible ? q.automaticBps : 0;
     var bps = q.lines.length ? (q.codeWins ? codeBps : automaticBps) : Math.max(codeBps,automaticBps);
     var currentCents = saleCents(resolved.regularCents, bps);
-    var support = bps === 4000 && resolved.eligible ? '40% savings applied' : '';
-    if (resolved.eligible && q.eligibleCount < 3 && bps < 4000) support = money(saleCents(resolved.regularCents, 4000)) + ' each when you mix & match 3+ eligible items.';
+    var support = bps === 3000 && resolved.eligible ? '30% savings applied' : '';
+    if (resolved.eligible && q.eligibleCount < 3 && bps < 3000) support = money(saleCents(resolved.regularCents, 3000)) + ' each when you mix & match 3+ eligible items.';
     return { regularCents: resolved.regularCents, currentCents: currentCents, bps: bps, support: support };
   }
   function bacOffer(cart, catalog, promo) {
