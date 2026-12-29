@@ -1,7 +1,7 @@
 (() => {
   if (!document.body.hasAttribute('data-home-seasonal')) return;
   function refresh() {
-    document.documentElement.classList.toggle('december-home-active',window.JONEZIE_HOME_SEASONAL?.isActive()===true);
+    window.JONEZIE_HOME_SEASONAL?.refresh();
   }
   const lights = document.createElement('span');
   lights.className = 'december-lights';
@@ -70,5 +70,12 @@
   document.addEventListener('visibilitychange', refresh);
   refresh();
   fitLights();
-  setInterval(refresh, 15000); // Expire an already-open static page at the Detroit date boundary.
+  // Align updates to the minute so open tabs change at Detroit midnight.
+  function scheduleRefresh() {
+    setTimeout(() => {
+      refresh();
+      scheduleRefresh();
+    }, 60000 - (Date.now() % 60000));
+  }
+  scheduleRefresh();
 })();
