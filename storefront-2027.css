@@ -58,7 +58,7 @@ body .page-shell .studio-card .product-copy {
 }
 body .page-shell .studio-card .featured-card-name h3 {
   color:var(--paper);
-  font:700 clamp(18px,1.5vw,22px)/1.15 'Space Grotesk',Arial,sans-serif;
+  font:400 clamp(18px,1.5vw,22px)/1.15 Georgia,serif;
   letter-spacing:-.03em;
   margin:0;
   min-height:2.3em;

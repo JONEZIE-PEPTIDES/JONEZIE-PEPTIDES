@@ -229,6 +229,12 @@
   color: #94e9cf;
   font: 700 .88rem "Space Grotesk", sans-serif;
 }
+.ad-store-page .studio-card .featured-card-name h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
 .ad-ordering h3 { margin: 0 0 4px; font: 700 1.06rem "Space Grotesk", sans-serif; }
 .ad-ordering p { margin: 0; color: #abc4c8; font-size: .86rem; line-height: 1.55; }
 #full-catalog { scroll-margin-top: 150px; }

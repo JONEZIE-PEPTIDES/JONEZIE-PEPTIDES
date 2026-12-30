@@ -156,6 +156,7 @@ function getCardSummary(product, productContent) {
 }
 
 function getCardTitle(product) {
+  if (product.slug === 'retatrutide') return 'GLP-3 (RT)';
   return window.JONEZIE_SITE_LIBRARY?.getProductDisplayName?.(product) || product.name;
 }
 
