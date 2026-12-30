@@ -530,7 +530,7 @@ function renderProductPage() {
       return `
         <button type="button" class="spec-card spec-card-button${isActive ? ' is-selected' : ''}${isSoldOut ? ' is-sold-out' : ''}" data-option-code="${escapeHtml(option.code)}" aria-pressed="${Boolean(isActive)}" ${isSoldOut ? 'disabled aria-disabled="true"' : ''}>
           <strong>${escapeHtml(option.mgOption)}</strong>
-          ${preview ? '' : `<span class="inventory-pill inventory-${inventoryStatus}">${getInventoryLabel(inventoryStatus)}</span>`}
+          ${preview ? '' : `<span class="inventory-pill inventory-${inventoryStatus}">${option.availabilityPending ? 'Unavailable' : getInventoryLabel(inventoryStatus)}</span>`}
         </button>`;
     }).join('');
 
@@ -619,7 +619,9 @@ function renderProductPage() {
       if (selectedStatus === 'backorder') {
         selectedSubtitle.textContent = getBackorderNote(product, selectedOption);
       } else if (isSoldOut) {
-        selectedSubtitle.textContent = `${selectedOption.mgOption} is currently sold out.`;
+        selectedSubtitle.textContent = selectedOption.availabilityPending
+          ? 'Single vial · Availability pending'
+          : `${selectedOption.mgOption} is currently sold out.`;
       } else {
         selectedSubtitle.textContent = `${selectedOption.mgOption} · ${packLabel} · In stock`;
       }
@@ -800,7 +802,7 @@ function renderProductPage() {
           if (quickOption && pack) quickAdds.set(relatedProduct.slug, { product: relatedProduct, option, pack });
           const price = relatedProduct.hideUntilNewImage ? window.JONEZIE_STOREFRONT.previewMarkup : window.JONEZIE_STOREFRONT.markup;
           const note = relatedProduct.hideUntilNewImage ? ' · Preview only' : quickOption || !option ? '' :
-            getInventoryStatus(option) === 'backorder' ? ' · Backorder' : ' · Sold out';
+            option.availabilityPending ? ' · Unavailable' : getInventoryStatus(option) === 'backorder' ? ' · Backorder' : ' · Sold out';
           const url = new URL(siteLibrary.getProductUrl(relatedProduct.slug), document.baseURI);
           if (option) url.searchParams.set('variant', option.code);
           const href = url.href;

@@ -7,12 +7,29 @@ window.JONEZIE_ADMIN_CONFIG = {
 
   // Add full product objects here in the same shape as catalog-data.js.
   // Optional: include featured: true to also inject into featured cards.
-  addProducts: [],
+  // Standalone retail price. The historical CP10 sheet row describes a different pack.
+  addProducts: [{
+    slug: 'cjc-1295-without-dac-plus-ipamorelin',
+    name: 'CJC + IPA',
+    sourceName: 'CJC-1295 Without DAC + Ipamorelin',
+    searchAliases: ['CJC+IPA', 'CJC IPA', 'CJC-1295 + Ipamorelin', 'CJC-1295 + IPA', 'CJC + Ipamorelin', 'CP10', '5+5 mg', '10mg (5mg+5mg)'],
+    category: 'Growth',
+    description: 'One vial contains 5 mg CJC-1295 without DAC and 5 mg ipamorelin (10 mg total).',
+    startingPriceSingle: '$56.00',
+    options: [{
+      code: 'CP10',
+      specification: '10 mg (5 mg + 5 mg) · Single Vial',
+      mgOption: '10 mg (5 mg + 5 mg)',
+      singleVialPrice: '$56.00'
+    }]
+  }],
 
   // Inventory by MG option code (example: RT20, CU100).
   // Allowed status values: in_stock, backorder, sold_out
   // internalLeadDays is intentionally not shown in the storefront UI.
   optionInventory: {
+    // Use the existing order block until CP10 inventory is confirmed.
+    CP10: { status: 'sold_out', pendingConfirmation: true },
     // Explicit inventory confirmation for the newly listed strengths.
     AOD5MG: { status: 'in_stock' },
     C255MG: { status: 'in_stock' },

@@ -170,13 +170,12 @@ window.JONEZIE_PRODUCT_CONTENT = {
       ]
     },
     'cjc-1295-without-dac-plus-ipamorelin': {
-      shortDescription: 'This blend combines a GHRH-style analogue with a ghrelin-receptor agonist for GH-axis research. It is commonly positioned around pulsatile growth-hormone release profiles and sleep-related endocrine signaling.',
-      researchSummary: 'Researchers use this type of combination to study complementary stimulation of GH release through GHRH and ghrelin-related pathways.',
-      researchFindings: [
-        'CJC-style compounds act through GHRH signaling, while ipamorelin is studied for ghrelin-receptor-mediated GH release.',
-        'The pairing is often used to examine whether dual-pathway stimulation changes GH pulse characteristics compared with either approach alone.',
-        'This is best described as endocrine and pathway-research content, not guaranteed physique language.'
-      ]
+      heroSummary: 'One vial combines 5 mg CJC-1295 without DAC and 5 mg ipamorelin (10 mg total).',
+      seoDescription: 'CJC + IPA at Jonezie Labs. One 10 mg vial with 5 mg CJC-1295 without DAC and 5 mg ipamorelin. For laboratory research only.',
+      imageAlt: 'CJC + IPA, 10 mg total (5 mg + 5 mg), single vial',
+      shortDescription: 'One vial contains 5 mg CJC-1295 without DAC and 5 mg ipamorelin (10 mg total).',
+      researchSummary: 'CJC + IPA combines both components in a single vial. For laboratory research only.',
+      researchFindings: []
     },
     dermorphin: {
       shortDescription: 'Dermorphin is a potent opioid peptide analogue used in receptor and nociception research. Interest usually centers on mu-opioid receptor selectivity and neuroendocrine signaling.',

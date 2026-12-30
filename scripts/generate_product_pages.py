@@ -184,6 +184,10 @@ def render_product_page(*, template: str, product: dict, product_content: dict, 
         else f"{selected_option.get('mgOption') or 'This strength'} · {selected_pack_label} · "
         + ("Sold out" if selected_option.get("inventoryStatus") == "sold_out" else "In stock")
     )
+    if selected_option.get("availabilityPending"):
+        selected_subtitle = "Single vial · Availability pending"
+        for attr in ("data-add-to-cart", "data-buy-now"):
+            template = template.replace(f" {attr}>", f" {attr} disabled>")
     strengths = ", ".join(profile.get("strengths") or [option.get("mgOption") for option in product.get("options") or [] if option.get("mgOption")])
     research_findings = product_content.get("researchFindings") or []
     comparison_candidates = profile.get("comparisonCandidates") or []
@@ -294,6 +298,8 @@ def render_option_cards(product: dict, selected_option: dict) -> str:
         selected = " is-selected" if option.get("code") == selected_option.get("code") else ""
         status = option.get("inventoryStatus") or "in_stock"
         label = {"in_stock": "In Stock", "backorder": "Backorder", "sold_out": "Sold Out"}.get(status, "In Stock")
+        if option.get("availabilityPending"):
+            label = "Unavailable"
         cards.append(
             f"""
         <button type="button" class="spec-card spec-card-button{selected}" data-option-code="{escape(option.get('code') or '', quote=True)}">

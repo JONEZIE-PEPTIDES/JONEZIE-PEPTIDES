@@ -26,6 +26,7 @@
           || (status === 'backorder' ? defaults.backorderLeadDays : defaults.inStockLeadDays)
           || null;
         option.inventoryStatus = status;
+        if (inventory.pendingConfirmation && status === 'sold_out') option.availabilityPending = true;
         option.internalLeadDays = internalLeadDays;
       });
     });

@@ -262,7 +262,7 @@ function renderShopCard(product, selectionOverride) {
   const preview = Boolean(product.hideUntilNewImage);
   const view = window.jonezieVialView?.(product.slug, option);
   const canAdd = !preview && selection && status === 'in_stock';
-  const stockLabel = preview ? 'Preview only' : canAdd ? 'In stock' : status === 'backorder' ? 'Backorder' : 'Sold out';
+  const stockLabel = option?.availabilityPending ? 'Unavailable' : preview ? 'Preview only' : canAdd ? 'In stock' : status === 'backorder' ? 'Backorder' : 'Sold out';
   const title = escapeHtml(getCardTitle(product));
   const photo = window.jonezieStudioPhoto?.(option);
   const imageSrc = getImageSrc(photo || product.cardImage || product.image);

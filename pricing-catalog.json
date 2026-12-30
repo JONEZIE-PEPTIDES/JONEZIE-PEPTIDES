@@ -1704,6 +1704,39 @@
       "hasUpdatedLabel": true,
       "cardImage": "assets/products/optical/5AM5-3938e390df25.webp",
       "hideUntilNewImage": false
+    },
+    {
+      "slug": "cjc-1295-without-dac-plus-ipamorelin",
+      "name": "CJC + IPA",
+      "sourceName": "CJC-1295 Without DAC + Ipamorelin",
+      "searchAliases": [
+        "CJC+IPA",
+        "CJC IPA",
+        "CJC-1295 + Ipamorelin",
+        "CJC-1295 + IPA",
+        "CJC + Ipamorelin",
+        "CP10",
+        "5+5 mg",
+        "10mg (5mg+5mg)"
+      ],
+      "category": "Growth",
+      "description": "One vial contains 5 mg CJC-1295 without DAC and 5 mg ipamorelin (10 mg total).",
+      "startingPriceSingle": "$56.00",
+      "options": [
+        {
+          "code": "CP10",
+          "specification": "10 mg (5 mg + 5 mg) · Single Vial",
+          "mgOption": "10 mg (5 mg + 5 mg)",
+          "singleVialPrice": "$56.00",
+          "inventoryStatus": "sold_out",
+          "availabilityPending": true,
+          "internalLeadDays": "5-10"
+        }
+      ],
+      "image": "assets/products/optical/CP10-4d9e2a8294a2.webp",
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/CP10-4d9e2a8294a2.webp",
+      "hideUntilNewImage": false
     }
   ],
   "merch": [

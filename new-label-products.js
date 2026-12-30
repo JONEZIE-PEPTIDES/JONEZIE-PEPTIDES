@@ -23,6 +23,7 @@
     ["nad","NAD100MG"],
     ["kpv","KPV10MG"],
     ["cjc-1295-without-dac","C1W5MG"],
+    ["cjc-1295-without-dac-plus-ipamorelin","CP10"],
     ["mt-2","M210MG"],
     ["pt-141","P110MG"],
     ["epithalon","EPI10MG"],
@@ -262,6 +263,13 @@
     "caption": "Cerebrolysin 60mg",
     "ml": 20,
     "front": "assets/products/optical/CER60MG-bbe34ddd3d27.webp"
+  },
+  "CP10": {
+    "slug": "cjc-1295-without-dac-plus-ipamorelin",
+    "preview": false,
+    "caption": "CJC + IPA · 10 mg (5 mg + 5 mg)",
+    "ml": 3,
+    "front": "assets/products/optical/CP10-4d9e2a8294a2.webp"
   },
   "C1W5MG": {
     "slug": "cjc-1295-without-dac",

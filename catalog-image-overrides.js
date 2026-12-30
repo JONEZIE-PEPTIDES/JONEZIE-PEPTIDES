@@ -38,7 +38,6 @@
     pnc27: 'pnc27-new-hero-product-image.webp',
     tb500: 'assets/products/20261022/tb500.webp',
     'ghrp-6-acetate': 'ghrp-6-new-hero-product-image.webp',
-    'cjc-1295-without-dac-plus-ipamorelin': 'cjc-1295-without-dac-official.png',
     'ghk-cu-35mg-plus-tb-500-10mg-plus-bpc-157-5mg': 'glow-official.png',
     'ghk-cu-50mg-plus-kpv-10mg-plus-bpc-157-10mg': 'klow-official.png',
     'ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg': 'assets/products/20261022/ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg.webp',

@@ -40,9 +40,15 @@ COMPARISON_THEME_RULES = [
 
 def main() -> None:
     text = CATALOG_SYNC_PATH.read_text()
-    removed_slugs = get_removed_product_slugs()
+    ctx = quickjs.Context()
+    ctx.eval("var window = {};")
+    ctx.eval(CATALOG_ADMIN_CONFIG_PATH.read_text())
+    config = json.loads(ctx.eval("JSON.stringify(window.JONEZIE_ADMIN_CONFIG)"))
+    removed_slugs = set(config.get("removeProductSlugs", []))
     products = [product for product in build_product_records(text) if product["slug"] not in removed_slugs]
-    unique_slugs = [product["slug"] for product in products]
+    # Direct retail additions have no source row or sheet-based comparison entry.
+    unique_slugs = sorted(({p["slug"] for p in products} |
+                           {p["slug"] for p in config.get("addProducts", [])}) - removed_slugs)
 
     base_urls = [
         f"{SITE_ORIGIN}/",
@@ -61,13 +67,6 @@ def main() -> None:
     current, archive = load_records()
     coa_urls = [f"{SITE_ORIGIN}/{href(r)}" for r in current + archive]
     write_sitemap(base_urls + product_urls + comparison_urls + coa_urls, lastmod)
-
-
-def get_removed_product_slugs() -> set[str]:
-    ctx = quickjs.Context()
-    ctx.eval("var window = {};")
-    ctx.eval(CATALOG_ADMIN_CONFIG_PATH.read_text())
-    return set(json.loads(ctx.eval("JSON.stringify(window.JONEZIE_ADMIN_CONFIG.removeProductSlugs || [])")))
 
 
 def parse_product_rows(text: str) -> list[list[object]]:
