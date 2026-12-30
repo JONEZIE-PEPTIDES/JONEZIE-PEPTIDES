@@ -3,7 +3,7 @@
     ['catalog.html', 'Full Products'],
     ['index.html#featured', 'Popular Products'],
     ['why-jonezie.html', 'Why Jonezie'],
-    ['partners.html', 'Become an Affiliate'],
+    ['partners.html', 'Become a Partner'],
     ['lab-results.html', 'Lab Results & COAs'],
     ['research-guides.html', 'Research Guides'],
     ['comparison.html', 'Comparisons'],
