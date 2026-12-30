@@ -57,7 +57,7 @@
 #gallery {padding:34px 0 42px;border-top:1px solid var(--rule)}
 .coolers #archive-title {font-size:clamp(32px,4vw,48px)}
 #gallery .sub {margin-top:7px}
-#grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;margin:24px 0}
+#grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;margin:24px 0}
 #grid button {display:flex;flex-direction:column;border-radius:16px;background:var(--card);overflow:hidden;text-align:left;border:1px solid var(--rule)}
 #grid button.chosen {border-color:var(--shop-mint)}
 #grid button:hover,#enlarge:hover,.option:hover {border-color:#89cbb1}
@@ -79,7 +79,6 @@ html:has(dialog[open]) {overflow:hidden}
 @media(max-width:980px) {
   #cases {grid-template-columns:1fr 1fr;gap:24px}
   .coolers .fit b {display:block}
-  #grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px) {
   .coolers .wrap {width:min(92%,540px)}
@@ -108,6 +107,7 @@ html:has(dialog[open]) {overflow:hidden}
   .coolers .fit {margin:14px 0;padding:12px 0}
   #gallery {padding:24px 0}
   #grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin:16px 0}
+  #grid button:last-child:nth-child(odd) {grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
   #grid button span {padding:12px 10px}
   #grid button {border-radius:13px}
   #grid strong {font-size:16px}
@@ -125,6 +125,4 @@ body.coolers {--cream:var(--jl-cream);--quiet:var(--jl-body);--rule:var(--jl-rul
 .coolers :is(button,a):focus-visible,.coolers #variants input:focus-visible+.option {outline-color:var(--jl-pink)}
 @media(max-width:500px){.coolers .intro h1 {font-size:clamp(2rem,9.6vw,2.8rem)}}
 
-/* Keep the year with Midnight on narrow cards and in the detail view. */
-#grid button[value="midnight"] strong,
-#detail-art[src*="midnight-26"] + #detail-name {text-wrap:balance}
+#grid strong,#detail-name {text-wrap:balance}

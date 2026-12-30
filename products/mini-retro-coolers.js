@@ -5,7 +5,13 @@ const colors = {
   'drive-in-86': ['#042444','#bb5b5c','#ffdf64','#e9d9c6'],
   'field-trip-94': ['#65c878','#09274b','#ff1685','#fff7ef']
 };
+const concepts = [
+  ['midnight-velvet-89', 'Midnight Velvet ’89', 'Deep Plum body · Mint handle · Warm Cream lid'],
+  ['night-swim-93', 'Night Swim ’93', 'Deep Teal body · Butter Yellow handle · Lavender lid · Cream lettering'],
+  ['mauve-motel-87', 'Mauve Motel ’87', 'Dusty Rose body · Wine handle · Navy lid']
+];
 const designs = [
+  ...concepts,
   ['griswold-89', 'Griswold ’89', 'Pine Green · Christmas Red · Bone White', [['griswold-original','Original finish']]],
   ['poolside-92', 'Poolside ’92', 'Arctic Teal · Pastel Banana · Lotus Pink · Matte White'],
   ['drive-in-86', 'Drive-In ’86', 'Dark Blue body · Heather Red handle and Labs lettering · Banana Yellow bolts and dot · Bone White lid and Jonezie lettering'],
@@ -39,12 +45,13 @@ const interiors = {
 };
 const dialog = document.querySelector('dialog');
 const packingId = 'drive-in-86';
-const order = ['poolside-92', 'field-trip-94', packingId, 'griswold-89',
+const order = [...concepts.map(([id]) => id), 'poolside-92', 'field-trip-94', packingId, 'griswold-89',
   'riverside', 'seaholm', 'midnight', 'sunflower'];
 const archive = [...order.map(get), ...designs.filter(d => !order.includes(d.id))];
 const current = () => document.documentElement.classList.contains('packing-banner-active');
 const statusOf = id => {
   if (id === packingId && current()) return 'Packing now';
+  if (concepts.some(([key]) => key === id)) return 'Design preview';
   if (id === 'midnight') return 'Production edition';
   return past.has(id) ? 'Past edition' : '';
 };
@@ -187,24 +194,9 @@ function populate(items) {
   }
   updateCaptions();
 }
-$('expand').onclick = () => {
-  const expand = $('expand').getAttribute('aria-expanded') === 'false';
-  $('expand').setAttribute('aria-expanded',String(expand));
-  $('expand').textContent = expand ? 'Show fewer' : 'View all ' + archive.length;
-  if (expand) {
-    populate(archive.slice(order.length));
-    $('grid').children[order.length].focus();
-  } else {
-    while ($('grid').children.length > order.length) {
-      const last = $('grid').lastElementChild;
-      near?.unobserve(last.querySelector('img'));
-      last.remove();
-    }
-  }
-};
 restore();
 refreshPacking();
-populate(archive.slice(0,order.length));
+populate(archive);
 window.addEventListener('popstate',restore);
 window.addEventListener('pageshow',refreshPacking);
 document.addEventListener('visibilitychange',refreshPacking);
