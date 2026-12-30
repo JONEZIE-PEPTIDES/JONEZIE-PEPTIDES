@@ -30,7 +30,10 @@
   control.type = 'button';
   control.hidden = true;
   control.className = 'cooler-motion-control';
-  box.after(control);
+  // Keep the scene free of overlays and preserve the adjacent trust strip.
+  const strip = box.closest('.hero-home')?.nextElementSibling;
+  if (!strip?.matches('.trust-section-home')) return;
+  strip.prepend(control);
   let animation;
   let source, player, holdFrame, deadline, frame, idle, request;
   let state = 'poster', generation = 0, painted = false, explicit = false;
@@ -55,12 +58,8 @@
   function setState(next) {
     state = next;
     const playing = ['playing','suspended'].includes(next);
-    const label = playing ? 'Pause motion' : next === 'paused' ? 'Resume motion' : 'Play animation';
-    control.hidden = next === 'poster' || (next === 'blocked' && (limited() || imageMode));
-    control.toggleAttribute('data-pause',playing);
-    control.setAttribute('aria-label',label);
-    control.title = label;
-    control.textContent = '';
+    control.hidden = !playing && next !== 'paused';
+    control.textContent = playing ? 'Pause animation' : 'Resume animation';
   }
   function stopImage() {
     if (animation) {
@@ -135,6 +134,7 @@
     node.width = mobile ? 1280 : 1920;
     node.height = mobile ? 720 : 1080;
     node.loop = true;
+    node.controls = false;
     node.setAttribute('muted','');
     node.setAttribute('playsinline','');
     node.setAttribute('webkit-playsinline','');
@@ -217,9 +217,9 @@
     if (['starting','playing'].includes(state)) pause('suspended');
   }
   control.addEventListener('click', () => {
-    if (state === 'starting' && control.hasAttribute('data-pause')) return pause('paused');
-    if (state === 'starting') return;
+    if (state === 'starting' && !control.hidden) return pause('paused');
     if (['playing','suspended'].includes(state)) return pause('paused');
+    if (state !== 'paused' || limited()) return;
     explicit = true;
     start(true);
   });

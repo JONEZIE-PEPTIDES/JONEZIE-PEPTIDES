@@ -54,29 +54,19 @@
   }
 
 }
-/* Quiet icon in the empty upper corner, with a full-size tap target. */
-.cooler-motion-control {
-  position:absolute;top:12px;right:16px;z-index:2;pointer-events:auto;
-  width:44px;height:44px;padding:0;display:grid;place-items:center;
-  background:transparent;border:none;cursor:pointer;border-radius:50%;
-}
-.cooler-motion-control[hidden] {display:none}
-.cooler-motion-control::after {
-  content:"";position:absolute;inset:7px;border:1px solid #b9d9cd70;
-  border-radius:50%;background:#06241eb8;z-index:-1;
-}
-.cooler-motion-control::before {
-  content:"";display:block;margin-left:3px;border:6px solid transparent;
-  border-left:9px solid #efffee;border-right:0;
-}
-.cooler-motion-control[data-pause]::before {
-  width:9px;height:11px;box-sizing:border-box;margin:0;
-  border:0;border-inline:3px solid #efffee;
-}
-.cooler-motion-control:hover::after {background:#0c302b;border-color:#c4e9d4}
-@media(max-width:850px) {
-  .cooler-motion-control {top:clamp(0px,10vw - 32px,18px);right:2vw}
-}
 
-.cooler-motion-control[data-pause]:not(:hover):not(:focus-visible)::after {background:none;border-color:transparent}
-.cooler-motion-control[data-pause]::before {width:8px;height:10px;border-inline-width:2px;opacity:.82}
+/* Never paint native transport chrome over the decorative inline video. */
+.cooler-scene video::-webkit-media-controls {display:none !important}
+.cooler-scene video::-webkit-media-controls-start-playback-button {display:none !important}
+
+/* A text control in the next section, available to screen readers and on Tab. */
+.cooler-motion-control[hidden] {display:none}
+.cooler-motion-control:not(:focus) {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+  margin:0;padding:0;border:0;white-space:nowrap;pointer-events:none;
+}
+.cooler-motion-control:focus {
+  display:block;margin:0 auto 16px;padding:10px 16px;min-height:44px;
+  background:#0a211b;color:#fff4de;border:1px solid currentColor;
+  font:inherit;border-radius:7px;
+}
