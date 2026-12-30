@@ -202,16 +202,20 @@ body .page-shell .studio-card :is(a,button,select):focus-visible {outline:3px so
 }
 #featured .collection-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 18px}
 #featured .collection-title {margin:0}
-#featured .trustpilot-collector {width:auto;flex:none;padding:0}
-#featured .trustpilot-review-link {background:none;color:#c6e3d4;border:0;padding:6px;box-shadow:none}
-#featured .trustpilot-review-link strong {color:inherit}
+/* Place the existing review mark beneath the actions, following their alignment. */
+.hero-home #trustpilot-collector {justify-content:flex-start;margin-top:8px;scroll-margin-top:160px}
+@media(max-width:850px) {
+  .hero-home #trustpilot-collector {justify-content:center;margin-top:10px}
+}
+#trustpilot-collector .trustpilot-review-link {background:none;color:#c6e3d4;border:0;padding:6px;box-shadow:none}
+#trustpilot-collector .trustpilot-review-link strong {color:inherit}
 @media(min-width:1151px) {
   .packing-banner-active #featured .december-headline {font-size:clamp(42px,4vw,58px);line-height:1.03}
   .packing-banner-active #featured .home-offer-copy {max-width:360px}
 }
 @media(max-width:600px) {
   #featured .collection-heading {flex-wrap:wrap;gap:0}
-  #featured .trustpilot-review-link {padding-left:0;min-height:34px}
+  #trustpilot-collector .trustpilot-review-link {padding-left:0;min-height:34px}
   #featured .collection-title {font-size:32px}
   #featured .featured-promo {width:calc(100% + 16px);margin-inline:-8px}
 }
