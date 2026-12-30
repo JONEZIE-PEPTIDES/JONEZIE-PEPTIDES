@@ -7650,11 +7650,10 @@ body.product-sticky-visible { padding-bottom: 100px; }
 .partner-home-kicker { margin:0 0 9px; color:var(--shop-pink); font:800 .72rem Manrope,sans-serif; letter-spacing:.16em; text-transform:uppercase; }
 .partner-home-invite h2 { margin:0; color:var(--paper); font:700 clamp(1.4rem,2.4vw,2rem)/1.2 'Space Grotesk',sans-serif; }
 .partner-home-invite p:last-child { margin:12px 0 0; color:#bdd2c7; line-height:1.65; }
-.partner-home-invite > a { flex:none; display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:15px 20px; border:1px solid #bb7e944d; border-radius:10px; background:#132b23; color:var(--paper); font-weight:700; text-decoration:none; }
-.partner-home-invite > a:hover { background:#1d392e; border-color:var(--shop-pink); }
+.partner-home-invite > a { flex:none; max-width:100%; text-align:center; }
 body main > #home-partner-invite { margin-top:32px; }
 body main > #home-partner-invite + .section-shell { margin-top:44px; }
-@media(max-width:760px) { .partner-home-invite { display:grid; gap:20px; padding:25px 20px; } .partner-home-invite > a { justify-self:start; width:100%; } }
+@media(max-width:760px) { .partner-home-invite { display:grid; gap:20px; padding:25px 20px; } .partner-home-invite > a { justify-self:start; width:fit-content; } }
 
 /* One continuous pine canvas. These are section wrappers, never navigation or controls. */
 html { background-color: var(--bg); }
@@ -7824,7 +7823,7 @@ body[data-product-slug] .product-page-order .variant-notice {
   --jl-radius:10px; --jl-page:min(1240px,100% - 2 * var(--jl-gutter));
 }
 body:not(.ad-store-page) :is(.site-footer,.site-header,.partner-main,.legal-layout,.legal-header,.why-story-page,
-  .resource-hub-shell,.guides-main,.catalog-page,.checkout-layout,#faq,#contact,#home-partner-invite)
+  .resource-hub-shell,.guides-main,.catalog-page,.checkout-layout,#faq,#contact)
   :is(a,summary,button,select,input,textarea):focus-visible {
   outline:3px solid var(--jl-pink);outline-offset:3px;
 }

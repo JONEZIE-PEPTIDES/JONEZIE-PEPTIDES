@@ -28,8 +28,7 @@ window.JONEZIE_ADMIN_CONFIG = {
   // Allowed status values: in_stock, backorder, sold_out
   // internalLeadDays is intentionally not shown in the storefront UI.
   optionInventory: {
-    // Use the existing order block until CP10 inventory is confirmed.
-    CP10: { status: 'sold_out', pendingConfirmation: true },
+    CP10: { status: 'in_stock' },
     // Explicit inventory confirmation for the newly listed strengths.
     AOD5MG: { status: 'in_stock' },
     C255MG: { status: 'in_stock' },

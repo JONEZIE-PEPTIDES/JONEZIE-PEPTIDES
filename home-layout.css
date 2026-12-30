@@ -16,7 +16,6 @@ body .home-shell .hero-home + .trust-section-home { margin-top: 0; padding-block
 body .home-shell #featured { margin-top: clamp(12px, 2vw, 28px); }
 .home-shell .partner-home-invite { padding-block: clamp(24px,3vw,38px); }
 .home-shell .partner-home-lede { margin: 14px 0 0; color: var(--shop-mint); font-size: 1.05rem; line-height: 1.5; }
-.home-shell .partner-home-invite > a { background: var(--panel); }
 
 /* Resource links read as an editorial group rather than four nested panels. */
 body .home-shell .resource-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 16px 0; }
@@ -118,13 +117,11 @@ body .home-shell main > :is(#home-partner-invite,#research-resources,#faq,#conta
   background:transparent;border-radius:0;padding:var(--jl-space) 0;
 }
 body .home-shell #featured .featured-catalog-action .button,
-body .home-shell #home-partner-invite > a,
 body .home-shell #contact .vendor-submit {
   background:var(--jl-mint);color:#05271c;border:0;border-radius:var(--jl-radius);
   padding:14px 22px;min-height:48px;box-shadow:none;font:800 .96rem/1.4 Manrope,sans-serif;
 }
 body .home-shell #featured .featured-catalog-action .button:hover,
-body .home-shell #home-partner-invite > a:hover,
 body .home-shell #contact .vendor-submit:hover {background:var(--jl-cream)}
 .home-shell main :is(#home-partner-invite,#research-resources,#contact) :is(.partner-home-kicker,.eyebrow),
 .home-shell #faq .faq-support-label {
@@ -147,7 +144,6 @@ body .home-shell main > #home-partner-invite {
 }
 .home-shell #home-partner-invite > div {max-width:740px}
 .home-shell #home-partner-invite p:last-child {max-width:60ch;color:var(--jl-body);font-size:1.02rem}
-.home-shell #home-partner-invite a span {font-size:1.2rem}
 body .home-shell main > #research-resources {content-visibility:visible;contain-intrinsic-size:none}
 .home-shell #research-resources .section-heading {max-width:100%;text-align:left;margin:0 0 clamp(28px,4vw,48px);padding:0;display:block}
 .home-shell #research-resources .section-heading p:not(.eyebrow) {margin:14px 0 0;color:var(--jl-body);font:500 1rem/1.65 Manrope,sans-serif}

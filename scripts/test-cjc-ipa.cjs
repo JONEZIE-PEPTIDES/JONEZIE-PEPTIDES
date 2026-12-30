@@ -22,6 +22,7 @@ test('CP10 is one 5 + 5 mg single vial with no inferred kit or stock', () => {
     assert.equal(option[packKey], undefined);
     assert.throws(() => pricing.quote([{...item, packKey}], catalog), /no longer available/);
   }
-  assert.equal(option.availabilityPending, true);
-  assert.throws(() => pricing.quote([item], catalog), /unavailable/);
+  assert.equal(option.inventoryStatus, 'in_stock');
+  assert.equal(pricing.quote([item], catalog).merchandiseCents, 4760);
+  assert.equal(pricing.quote([{...item, quantity: 3}], catalog).merchandiseCents, 11760);
 });

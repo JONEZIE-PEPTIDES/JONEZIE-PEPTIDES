@@ -1728,8 +1728,7 @@
           "specification": "10 mg (5 mg + 5 mg) · Single Vial",
           "mgOption": "10 mg (5 mg + 5 mg)",
           "singleVialPrice": "$56.00",
-          "inventoryStatus": "sold_out",
-          "availabilityPending": true,
+          "inventoryStatus": "in_stock",
           "internalLeadDays": "5-10"
         }
       ],
