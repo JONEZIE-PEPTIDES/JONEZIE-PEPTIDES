@@ -10,7 +10,7 @@
       "startingPriceSingle": "$30.27",
       "startingPrice8": "$211.44",
       "startingPrice10": "$250.61",
-      "image": "assets/products/20261022/mt-1.webp",
+      "image": "assets/products/optical/M15MG-3f7d87324020.webp",
       "options": [
         {
           "code": "M15MG",
@@ -24,7 +24,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/mt-1.webp",
+      "cardImage": "assets/products/optical/M15MG-3f7d87324020.webp",
       "hideUntilNewImage": false
     },
     {
@@ -36,7 +36,7 @@
       "startingPriceSingle": "$27.95",
       "startingPrice8": "$195.21",
       "startingPrice10": "$231.38",
-      "image": "assets/products/20261022/mt-2.webp",
+      "image": "assets/products/optical/M210MG-7bc24c1bab2a.webp",
       "options": [
         {
           "code": "M210MG",
@@ -50,7 +50,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/mt-2.webp",
+      "cardImage": "assets/products/optical/M210MG-7bc24c1bab2a.webp",
       "hideUntilNewImage": false
     },
     {
@@ -62,7 +62,7 @@
       "startingPriceSingle": "$27.99",
       "startingPrice8": "$195.49",
       "startingPrice10": "$231.71",
-      "image": "assets/products/20261022/pt-141.webp",
+      "image": "assets/products/optical/P110MG-f1aac93d918b.webp",
       "options": [
         {
           "code": "P110MG",
@@ -76,7 +76,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/pt-141.webp",
+      "cardImage": "assets/products/optical/P110MG-f1aac93d918b.webp",
       "hideUntilNewImage": false
     },
     {
@@ -88,7 +88,7 @@
       "startingPriceSingle": "$30.27",
       "startingPrice8": "$211.44",
       "startingPrice10": "$250.61",
-      "image": "assets/products/20261022/selank.webp",
+      "image": "assets/products/optical/SEL5MG-c0e08e2fce0f.webp",
       "options": [
         {
           "code": "SEL5MG",
@@ -112,7 +112,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/selank.webp",
+      "cardImage": "assets/products/optical/SEL5MG-c0e08e2fce0f.webp",
       "hideUntilNewImage": false
     },
     {
@@ -124,7 +124,7 @@
       "startingPriceSingle": "$20.18",
       "startingPrice8": "$140.96",
       "startingPrice10": "$167.08",
-      "image": "oxytocin-acetate-new-hero-product-image.webp",
+      "image": "assets/products/optical/OA2MG-ca2e8ea528ed.webp",
       "options": [
         {
           "code": "OA2MG",
@@ -137,9 +137,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/OA2MG-ca2e8ea528ed.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "Epithalon",
@@ -150,7 +150,7 @@
       "startingPriceSingle": "$27.99",
       "startingPrice8": "$195.49",
       "startingPrice10": "$231.71",
-      "image": "assets/products/20261022/epithalon.webp",
+      "image": "assets/products/optical/EPI10MG-2f3b4336f37e.webp",
       "options": [
         {
           "code": "EPI10MG",
@@ -174,7 +174,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/epithalon.webp",
+      "cardImage": "assets/products/optical/EPI10MG-2f3b4336f37e.webp",
       "hideUntilNewImage": false
     },
     {
@@ -186,7 +186,7 @@
       "startingPriceSingle": "$26.91",
       "startingPrice8": "$187.95",
       "startingPrice10": "$222.77",
-      "image": "assets/products/20261022/bpc-157.webp",
+      "image": "assets/products/optical/B15MG-a46192ee94e1.webp",
       "options": [
         {
           "code": "B15MG",
@@ -210,7 +210,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/bpc-157.webp",
+      "cardImage": "assets/products/optical/B15MG-a46192ee94e1.webp",
       "hideUntilNewImage": false
     },
     {
@@ -222,7 +222,7 @@
       "startingPriceSingle": "$65.91",
       "startingPrice8": "$460.34",
       "startingPrice10": "$545.62",
-      "image": "assets/products/20261022/wolverine.webp",
+      "image": "assets/products/optical/B5P10MG-8fb4570ba2c6.webp",
       "options": [
         {
           "code": "B5P10MG",
@@ -236,7 +236,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/wolverine.webp",
+      "cardImage": "assets/products/optical/B5P10MG-8fb4570ba2c6.webp",
       "hideUntilNewImage": false
     },
     {
@@ -248,7 +248,7 @@
       "startingPriceSingle": "$26.91",
       "startingPrice8": "$187.95",
       "startingPrice10": "$222.77",
-      "image": "assets/products/20261022/semax.webp",
+      "image": "assets/products/optical/SEM5MG-61697bec8eec.webp",
       "options": [
         {
           "code": "SEM5MG",
@@ -272,7 +272,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/semax.webp",
+      "cardImage": "assets/products/optical/SEM5MG-61697bec8eec.webp",
       "hideUntilNewImage": false
     },
     {
@@ -284,7 +284,7 @@
       "startingPriceSingle": "$26.91",
       "startingPrice8": "$187.95",
       "startingPrice10": "$222.77",
-      "image": "assets/products/20261022/semaglutide-20261028.webp",
+      "image": "assets/products/optical/SEM5MG2-dfdc72fb73c2.webp",
       "options": [
         {
           "code": "SEM5MG2",
@@ -338,7 +338,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/semaglutide-20261028.webp",
+      "cardImage": "assets/products/optical/SEM5MG2-dfdc72fb73c2.webp",
       "hideUntilNewImage": false
     },
     {
@@ -350,7 +350,7 @@
       "startingPriceSingle": "$47.09",
       "startingPrice8": "$328.91",
       "startingPrice10": "$389.84",
-      "image": "assets/products/20261022/ss-31.webp",
+      "image": "assets/products/optical/S310MG-a2b236307130.webp",
       "options": [
         {
           "code": "S310MG",
@@ -374,7 +374,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/ss-31.webp",
+      "cardImage": "assets/products/optical/S310MG-a2b236307130.webp",
       "hideUntilNewImage": false
     },
     {
@@ -386,7 +386,7 @@
       "startingPriceSingle": "$33.64",
       "startingPrice8": "$234.94",
       "startingPrice10": "$278.46",
-      "image": "assets/products/20261022/tirzepatide-20261027.webp",
+      "image": "assets/products/optical/TIR10MG-1e8878d1300f.webp",
       "options": [
         {
           "code": "TIR10MG",
@@ -430,7 +430,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/tirzepatide-20261027.webp",
+      "cardImage": "assets/products/optical/TIR10MG-1e8878d1300f.webp",
       "hideUntilNewImage": false
     },
     {
@@ -442,7 +442,7 @@
       "startingPriceSingle": "$43.73",
       "startingPrice8": "$305.42",
       "startingPrice10": "$362.00",
-      "image": "assets/products/20261022/cjc-1295-without-dac.webp",
+      "image": "assets/products/optical/C1W5MG-bd17811eaada.webp",
       "options": [
         {
           "code": "C1W5MG",
@@ -466,7 +466,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/cjc-1295-without-dac.webp",
+      "cardImage": "assets/products/optical/C1W5MG-bd17811eaada.webp",
       "hideUntilNewImage": false
     },
     {
@@ -478,7 +478,7 @@
       "startingPriceSingle": "$50.46",
       "startingPrice8": "$352.40",
       "startingPrice10": "$417.69",
-      "image": "assets/products/20261022/hcg.webp",
+      "image": "assets/products/optical/HCG5KIU-4e0be62296aa.webp",
       "options": [
         {
           "code": "HCG5KIU",
@@ -502,7 +502,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/hcg.webp",
+      "cardImage": "assets/products/optical/HCG5KIU-4e0be62296aa.webp",
       "hideUntilNewImage": false
     },
     {
@@ -514,7 +514,7 @@
       "startingPriceSingle": "$47.99",
       "startingPrice8": "$335.18",
       "startingPrice10": "$397.27",
-      "image": "OFFICAL%20PRODUCT%20IMAGES%20FOR%20JONEZIE%20LABS%20SITE/AOD_5MG_3ML_Vial_Jonezie_Labs_.webp?v=20260501a",
+      "image": "assets/products/optical/AOD5MG-13cbff9b55f8.webp",
       "options": [
         {
           "code": "AOD5MG",
@@ -527,9 +527,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/AOD5MG-13cbff9b55f8.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "Tesamorelin",
@@ -540,7 +540,7 @@
       "startingPriceSingle": "$53.82",
       "startingPrice8": "$375.90",
       "startingPrice10": "$445.54",
-      "image": "assets/products/20261022/tesamorelin.webp",
+      "image": "assets/products/optical/TES5MG-a105b399b0cc.webp",
       "options": [
         {
           "code": "TES5MG",
@@ -574,7 +574,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/tesamorelin.webp",
+      "cardImage": "assets/products/optical/TES5MG-a105b399b0cc.webp",
       "hideUntilNewImage": false
     },
     {
@@ -586,7 +586,7 @@
       "startingPriceSingle": "$25.77",
       "startingPrice8": "$179.99",
       "startingPrice10": "$213.33",
-      "image": "assets/products/20261022/ghk-cu.webp",
+      "image": "assets/products/optical/GC50MG-1f32f8fd9fc4.webp",
       "options": [
         {
           "code": "GC50MG",
@@ -610,7 +610,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/ghk-cu.webp",
+      "cardImage": "assets/products/optical/GC50MG-1f32f8fd9fc4.webp",
       "hideUntilNewImage": false
     },
     {
@@ -622,7 +622,7 @@
       "startingPriceSingle": "$33.64",
       "startingPrice8": "$234.94",
       "startingPrice10": "$278.46",
-      "image": "assets/products/20261022/kisspeptin-10.webp",
+      "image": "assets/products/optical/K15MG-42ab3e1e5c3d.webp",
       "options": [
         {
           "code": "K15MG",
@@ -646,7 +646,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/kisspeptin-10.webp",
+      "cardImage": "assets/products/optical/K15MG-42ab3e1e5c3d.webp",
       "hideUntilNewImage": false
     },
     {
@@ -658,7 +658,7 @@
       "startingPriceSingle": "$37.50",
       "startingPrice8": "$261.91",
       "startingPrice10": "$310.43",
-      "image": "assets/products/20261022/mots-c.webp",
+      "image": "assets/products/optical/MC10MG-444c6a3bf3c0.webp",
       "options": [
         {
           "code": "MC10MG",
@@ -682,7 +682,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/mots-c.webp",
+      "cardImage": "assets/products/optical/MC10MG-444c6a3bf3c0.webp",
       "hideUntilNewImage": false
     },
     {
@@ -694,7 +694,7 @@
       "startingPriceSingle": "$37.50",
       "startingPrice8": "$261.91",
       "startingPrice10": "$310.43",
-      "image": "assets/products/20261022/kpv.webp",
+      "image": "assets/products/optical/KPV10MG-6010f3f2dd24.webp",
       "options": [
         {
           "code": "KPV10MG",
@@ -708,7 +708,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/kpv.webp",
+      "cardImage": "assets/products/optical/KPV10MG-6010f3f2dd24.webp",
       "hideUntilNewImage": false
     },
     {
@@ -720,7 +720,7 @@
       "startingPriceSingle": "$54.59",
       "startingPrice8": "$381.28",
       "startingPrice10": "$451.91",
-      "image": "assets/products/20261022/retatrutide.webp",
+      "image": "assets/products/optical/RET10MG-75dc3699baa7.webp",
       "options": [
         {
           "code": "RET10MG",
@@ -764,7 +764,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/retatrutide.webp",
+      "cardImage": "assets/products/optical/RET10MG-75dc3699baa7.webp",
       "hideUntilNewImage": false,
       "searchAliases": [
         "reta",
@@ -780,7 +780,7 @@
       "startingPriceSingle": "$33.64",
       "startingPrice8": "$234.94",
       "startingPrice10": "$278.46",
-      "image": "dermorphin-new-hero-product-image.webp",
+      "image": "assets/products/optical/DER5MG-4a668d41c3e3.webp",
       "options": [
         {
           "code": "DER5MG",
@@ -793,9 +793,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/DER5MG-4a668d41c3e3.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "Glutathione",
@@ -806,7 +806,7 @@
       "startingPriceSingle": "$26.91",
       "startingPrice8": "$187.95",
       "startingPrice10": "$222.77",
-      "image": "assets/products/20261022/glutathione.webp",
+      "image": "assets/products/optical/GLU600MG-97a9f824a4dc.webp",
       "options": [
         {
           "code": "GLU600MG",
@@ -840,7 +840,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/glutathione.webp",
+      "cardImage": "assets/products/optical/GLU600MG-97a9f824a4dc.webp",
       "hideUntilNewImage": false
     },
     {
@@ -852,7 +852,7 @@
       "startingPriceSingle": "$10.09",
       "startingPrice8": "$70.48",
       "startingPrice10": "$83.54",
-      "image": "assets/products/20261022/bac-water.webp",
+      "image": "assets/products/optical/BW10ML-62fc4bf11452.webp",
       "options": [
         {
           "code": "BW10ML",
@@ -866,7 +866,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/bac-water.webp",
+      "cardImage": "assets/products/optical/BW10ML-62fc4bf11452.webp",
       "hideUntilNewImage": false
     },
     {
@@ -878,7 +878,7 @@
       "startingPriceSingle": "$17.00",
       "startingPrice8": "$136.00",
       "startingPrice10": "$170.00",
-      "image": "assets/products/20261022/b12-3000mcg-3ml.webp",
+      "image": "assets/products/optical/B113000MCG-d90095426a65.webp",
       "options": [
         {
           "code": "B113000MCG",
@@ -902,7 +902,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/b12-3000mcg-3ml.webp",
+      "cardImage": "assets/products/optical/B113000MCG-d90095426a65.webp",
       "hideUntilNewImage": false
     },
     {
@@ -914,7 +914,7 @@
       "startingPriceSingle": "$53.82",
       "startingPrice8": "$375.90",
       "startingPrice10": "$445.54",
-      "image": "OFFICAL%20PRODUCT%20IMAGES%20FOR%20JONEZIE%20LABS%20SITE/CAG_SEMA_5MG_3ML_Vial.webp?v=20260501a",
+      "image": "assets/products/optical/C255MG-e5764e736115.webp",
       "options": [
         {
           "code": "C255MG",
@@ -927,9 +927,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/C255MG-e5764e736115.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "Cagrilintide 5mg + Semaglutide 5mg",
@@ -940,7 +940,7 @@
       "startingPriceSingle": "$90.82",
       "startingPrice8": "$634.33",
       "startingPrice10": "$751.84",
-      "image": "assets/products/20261022/cagrilintide-5mg-plus-semaglutide-5mg-20261028.webp",
+      "image": "assets/products/optical/C5P10MG-d55a2df20baf.webp",
       "options": [
         {
           "code": "C5P10MG",
@@ -954,34 +954,8 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/cagrilintide-5mg-plus-semaglutide-5mg-20261028.webp",
+      "cardImage": "assets/products/optical/C5P10MG-d55a2df20baf.webp",
       "hideUntilNewImage": false
-    },
-    {
-      "name": "HMG",
-      "sourceName": "HMG",
-      "slug": "hmg",
-      "category": "Growth",
-      "description": "HMG is an active growth listing at Jonezie. A growth-axis research compound used in endocrine, recovery, and body-composition signaling studies.",
-      "startingPriceSingle": "$40.36",
-      "startingPrice8": "$281.92",
-      "startingPrice10": "$334.15",
-      "image": "hmg-new-hero-product-image.webp",
-      "options": [
-        {
-          "code": "HMG75IU",
-          "specification": "75iu*10vials",
-          "mgOption": "75iu",
-          "singleVialPrice": "$40.36",
-          "eightVialPrice": "$281.92",
-          "tenVialPrice": "$334.15",
-          "inventoryStatus": "in_stock",
-          "internalLeadDays": "5-10"
-        }
-      ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
     },
     {
       "name": "Cerebrolysin 60mg",
@@ -992,7 +966,7 @@
       "startingPriceSingle": "$37.00",
       "startingPrice8": "$258.43",
       "startingPrice10": "$306.31",
-      "image": "assets/products/20261022/cerebrolysin.webp",
+      "image": "assets/products/optical/CER60MG-bbe34ddd3d27.webp",
       "options": [
         {
           "code": "CER60MG",
@@ -1006,7 +980,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/cerebrolysin.webp",
+      "cardImage": "assets/products/optical/CER60MG-bbe34ddd3d27.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1018,7 +992,7 @@
       "startingPriceSingle": "$46.74",
       "startingPrice8": "$326.45",
       "startingPrice10": "$386.93",
-      "image": "assets/products/20261022/cagrilintide.webp",
+      "image": "assets/products/optical/CAG5MG-2be30325a21c.webp",
       "options": [
         {
           "code": "CAG5MG",
@@ -1042,7 +1016,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/cagrilintide.webp",
+      "cardImage": "assets/products/optical/CAG5MG-2be30325a21c.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1054,7 +1028,7 @@
       "startingPriceSingle": "$42.50",
       "startingPrice8": "$296.83",
       "startingPrice10": "$351.83",
-      "image": "assets/products/20261022/ara-290.webp",
+      "image": "assets/products/optical/A210MG-b681765fa7e3.webp",
       "options": [
         {
           "code": "A210MG",
@@ -1068,7 +1042,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/ara-290.webp",
+      "cardImage": "assets/products/optical/A210MG-b681765fa7e3.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1080,7 +1054,7 @@
       "startingPriceSingle": "$27.45",
       "startingPrice8": "$191.72",
       "startingPrice10": "$227.24",
-      "image": "assets/products/20261022/snap-8.webp",
+      "image": "assets/products/optical/S810MG-5df82a3b5b38.webp",
       "options": [
         {
           "code": "S810MG",
@@ -1094,7 +1068,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/snap-8.webp",
+      "cardImage": "assets/products/optical/S810MG-5df82a3b5b38.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1106,7 +1080,7 @@
       "startingPriceSingle": "$26.91",
       "startingPrice8": "$187.95",
       "startingPrice10": "$222.77",
-      "image": "pinealon-new-hero-product-image.webp",
+      "image": "assets/products/optical/PIN5MG-d443dcb306be.webp",
       "options": [
         {
           "code": "PIN5MG",
@@ -1139,9 +1113,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/PIN5MG-d443dcb306be.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "PNC27",
@@ -1152,7 +1126,7 @@
       "startingPriceSingle": "$53.82",
       "startingPrice8": "$375.90",
       "startingPrice10": "$445.54",
-      "image": "pnc27-new-hero-product-image.webp",
+      "image": "assets/products/optical/PNC5MG-0384132af2ea.webp",
       "options": [
         {
           "code": "PNC5MG",
@@ -1175,9 +1149,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/PNC5MG-0384132af2ea.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "KLOW",
@@ -1188,7 +1162,7 @@
       "startingPriceSingle": "$97.99",
       "startingPrice8": "$684.40",
       "startingPrice10": "$811.19",
-      "image": "assets/products/20261022/ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg.webp",
+      "image": "assets/products/optical/GC580MG-9eb20710c25d.webp",
       "options": [
         {
           "code": "GC580MG",
@@ -1202,7 +1176,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/ghk-cu-50mg-plus-tb-500-10mg-plus-bpc-157-10mg-plus-kpv-10mg.webp",
+      "cardImage": "assets/products/optical/GC580MG-9eb20710c25d.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1214,7 +1188,7 @@
       "startingPriceSingle": "$40.36",
       "startingPrice8": "$281.92",
       "startingPrice10": "$334.15",
-      "image": "assets/products/20261022/tb500.webp",
+      "image": "assets/products/optical/TB55MG-c6ab9319926f.webp",
       "options": [
         {
           "code": "TB55MG",
@@ -1238,7 +1212,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/tb500.webp",
+      "cardImage": "assets/products/optical/TB55MG-c6ab9319926f.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1250,7 +1224,7 @@
       "startingPriceSingle": "$26.91",
       "startingPrice8": "$187.95",
       "startingPrice10": "$222.77",
-      "image": "assets/products/20261022/ipamorelin.webp",
+      "image": "assets/products/optical/IPA5MG-82d1aafc9715.webp",
       "options": [
         {
           "code": "IPA5MG",
@@ -1274,7 +1248,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/ipamorelin.webp",
+      "cardImage": "assets/products/optical/IPA5MG-82d1aafc9715.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1286,7 +1260,7 @@
       "startingPriceSingle": "$26.91",
       "startingPrice8": "$187.95",
       "startingPrice10": "$222.77",
-      "image": "assets/products/20261022/nad.webp",
+      "image": "assets/products/optical/NAD100MG-33064618dacb.webp",
       "options": [
         {
           "code": "NAD100MG",
@@ -1320,7 +1294,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/nad.webp",
+      "cardImage": "assets/products/optical/NAD100MG-33064618dacb.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1332,7 +1306,7 @@
       "startingPriceSingle": "$87.99",
       "startingPrice8": "$614.55",
       "startingPrice10": "$728.40",
-      "image": "assets/products/20261022/bpc-157-10mg-plus-ghk-cu-50mg-plus-tb500-10mg.webp",
+      "image": "assets/products/optical/B1170MG-d8bec80853ae.webp",
       "options": [
         {
           "code": "B1170MG",
@@ -1346,34 +1320,8 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/bpc-157-10mg-plus-ghk-cu-50mg-plus-tb500-10mg.webp",
+      "cardImage": "assets/products/optical/B1170MG-d8bec80853ae.webp",
       "hideUntilNewImage": false
-    },
-    {
-      "name": "Survodutide",
-      "sourceName": "Survodutide",
-      "slug": "survodutide",
-      "category": "Metabolic",
-      "description": "Survodutide is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
-      "startingPriceSingle": "$158.10",
-      "startingPrice8": "$1,104.20",
-      "startingPrice10": "$1,308.76",
-      "image": "survodutide-new-hero-product-image.webp",
-      "options": [
-        {
-          "code": "SUR10MG",
-          "specification": "10mg*10vials",
-          "mgOption": "10mg",
-          "singleVialPrice": "$158.10",
-          "eightVialPrice": "$1,104.20",
-          "tenVialPrice": "$1,308.76",
-          "inventoryStatus": "in_stock",
-          "internalLeadDays": "5-10"
-        }
-      ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
     },
     {
       "name": "SLU-PP-322",
@@ -1384,7 +1332,7 @@
       "startingPriceSingle": "$67.27",
       "startingPrice8": "$469.87",
       "startingPrice10": "$556.92",
-      "image": "slu-pp-322-new-hero-product-image.webp",
+      "image": "assets/products/optical/SP35MG-dd457bc55c6b.webp",
       "options": [
         {
           "code": "SP35MG",
@@ -1397,9 +1345,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/SP35MG-dd457bc55c6b.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "IGF-1LR3",
@@ -1410,7 +1358,7 @@
       "startingPriceSingle": "$23.55",
       "startingPrice8": "$164.46",
       "startingPrice10": "$194.92",
-      "image": "assets/products/20261022/igf-1lr3.webp",
+      "image": "assets/products/optical/I10P1MG-6a6a26f3e765.webp",
       "options": [
         {
           "code": "I10P1MG",
@@ -1434,7 +1382,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/igf-1lr3.webp",
+      "cardImage": "assets/products/optical/I10P1MG-6a6a26f3e765.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1446,7 +1394,7 @@
       "startingPriceSingle": "$47.09",
       "startingPrice8": "$328.91",
       "startingPrice10": "$389.84",
-      "image": "assets/products/20261022/vip-20261029.webp",
+      "image": "assets/products/optical/VIP5MG-98341acbfda4.webp",
       "options": [
         {
           "code": "VIP5MG",
@@ -1470,7 +1418,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/vip-20261029.webp",
+      "cardImage": "assets/products/optical/VIP5MG-98341acbfda4.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1482,7 +1430,7 @@
       "startingPriceSingle": "$16.82",
       "startingPrice8": "$117.47",
       "startingPrice10": "$139.23",
-      "image": "ghrp-6-new-hero-product-image.webp",
+      "image": "assets/products/optical/G6A5MG-9dcb9ee9d2b7.webp",
       "options": [
         {
           "code": "G6A5MG",
@@ -1505,35 +1453,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
-    },
-    {
-      "name": "Mazdutide",
-      "sourceName": "Mazdutide",
-      "slug": "mazdutide",
-      "category": "Metabolic",
-      "description": "Mazdutide is an active metabolic listing at Jonezie. A metabolic research compound in the active Jonezie lineup, commonly tracked for appetite, energy-balance, and glucose-signaling pathways.",
-      "startingPriceSingle": "$107.64",
-      "startingPrice8": "$751.80",
-      "startingPrice10": "$891.07",
-      "image": "mazdutide-new-hero-product-image.webp",
-      "options": [
-        {
-          "code": "MAZ10MG",
-          "specification": "10mg*10vials",
-          "mgOption": "10mg",
-          "singleVialPrice": "$107.64",
-          "eightVialPrice": "$751.80",
-          "tenVialPrice": "$891.07",
-          "inventoryStatus": "in_stock",
-          "internalLeadDays": "5-10"
-        }
-      ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/G6A5MG-9dcb9ee9d2b7.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "Thymalin",
@@ -1544,7 +1466,7 @@
       "startingPriceSingle": "$33.64",
       "startingPrice8": "$234.94",
       "startingPrice10": "$278.46",
-      "image": "thymalin-new-hero-product-image.webp",
+      "image": "assets/products/optical/THY10MG-4705a913695b.webp",
       "options": [
         {
           "code": "THY10MG",
@@ -1557,9 +1479,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/THY10MG-4705a913695b.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "DSIP",
@@ -1570,7 +1492,7 @@
       "startingPriceSingle": "$27.45",
       "startingPrice8": "$191.72",
       "startingPrice10": "$227.24",
-      "image": "dsip-new-hero-product-image.webp",
+      "image": "assets/products/optical/DSI5MG-79e399a80ef0.webp",
       "options": [
         {
           "code": "DSI5MG",
@@ -1593,9 +1515,9 @@
           "internalLeadDays": "5-10"
         }
       ],
-      "hasUpdatedLabel": false,
-      "cardImage": "",
-      "hideUntilNewImage": true
+      "hasUpdatedLabel": true,
+      "cardImage": "assets/products/optical/DSI5MG-79e399a80ef0.webp",
+      "hideUntilNewImage": false
     },
     {
       "name": "Thymosin Alpha-1",
@@ -1606,7 +1528,7 @@
       "startingPriceSingle": "$50.46",
       "startingPrice8": "$352.40",
       "startingPrice10": "$417.69",
-      "image": "assets/products/20261022/thymosin-alpha-1.webp",
+      "image": "assets/products/optical/TA15MG-29ea27d43fc4.webp",
       "options": [
         {
           "code": "TA15MG",
@@ -1630,7 +1552,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/thymosin-alpha-1.webp",
+      "cardImage": "assets/products/optical/TA15MG-29ea27d43fc4.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1642,7 +1564,7 @@
       "startingPriceSingle": "$46.00",
       "startingPrice8": "$321.28",
       "startingPrice10": "$380.80",
-      "image": "assets/products/20261022/lipo-b-216mg.webp",
+      "image": "assets/products/optical/LC210MG-39ba812a21d4.webp",
       "options": [
         {
           "code": "LC210MG",
@@ -1656,7 +1578,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/lipo-b-216mg.webp",
+      "cardImage": "assets/products/optical/LC210MG-39ba812a21d4.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1668,7 +1590,7 @@
       "startingPriceSingle": "$162.00",
       "startingPrice8": "$1,131.46",
       "startingPrice10": "$1,341.08",
-      "image": "assets/products/20261022/foxo4-20261029.webp",
+      "image": "assets/products/optical/FOX10MG-5dcc2ab20bc2.webp",
       "options": [
         {
           "code": "FOX10MG",
@@ -1682,7 +1604,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/foxo4-20261029.webp",
+      "cardImage": "assets/products/optical/FOX10MG-5dcc2ab20bc2.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1694,7 +1616,7 @@
       "startingPriceSingle": "$30.00",
       "startingPrice8": "$209.53",
       "startingPrice10": "$248.35",
-      "image": "assets/products/20261022/ahk-cu-20261029.webp",
+      "image": "assets/products/optical/AC100MG-b655ef0063a4.webp",
       "options": [
         {
           "code": "AC100MG",
@@ -1708,7 +1630,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/ahk-cu-20261029.webp",
+      "cardImage": "assets/products/optical/AC100MG-b655ef0063a4.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1720,7 +1642,7 @@
       "startingPriceSingle": "$93.00",
       "startingPrice8": "$649.54",
       "startingPrice10": "$769.88",
-      "image": "assets/products/20261022/eloralintide-20261117.webp",
+      "image": "assets/products/optical/ELO5MG-958c02bb9e49.webp",
       "options": [
         {
           "code": "ELO5MG",
@@ -1744,7 +1666,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/eloralintide-20261117.webp",
+      "cardImage": "assets/products/optical/ELO5MG-958c02bb9e49.webp",
       "hideUntilNewImage": false
     },
     {
@@ -1756,7 +1678,7 @@
       "startingPriceSingle": "$23.00",
       "startingPrice8": "$160.64",
       "startingPrice10": "$190.40",
-      "image": "assets/products/20261022/5-amino-1mq.webp",
+      "image": "assets/products/optical/5AM5-3938e390df25.webp",
       "options": [
         {
           "code": "5AM5",
@@ -1780,7 +1702,7 @@
         }
       ],
       "hasUpdatedLabel": true,
-      "cardImage": "assets/products/cards/5-amino-1mq.webp",
+      "cardImage": "assets/products/optical/5AM5-3938e390df25.webp",
       "hideUntilNewImage": false
     }
   ],

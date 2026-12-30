@@ -15,7 +15,7 @@
   <script src="home-seasonal-config.js?v=20261229navoff"></script>
   <link rel="stylesheet" href="home-seasonal.css?v=20261229packing1" />
   <link rel="stylesheet" href="holiday-nav.css?v=20261210detailedlights1" />
-  <link rel="preload" as="image" href="jonezie-wordmark-black.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="jonezie-wordmark-black.webp?v=2027optical19" fetchpriority="high" />
   <script>
     function redirectLegacyCatalog() {
       if (location.hash === '#full-catalog') location.replace('catalog.html');
@@ -42,7 +42,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Caveat:wght@700&family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="favicon.png?v=20260728a" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20260728a" />
-  <link rel="stylesheet" href="styles.css?v=20261218options3" />
+  <link rel="stylesheet" href="styles.css?v=2027optical19" />
   <script src="featured-promo.js?v=20261028casereveal1" defer></script>
   <link rel="stylesheet" href="new-labels.css?v=20261206blend1" />
   <script src="new-labels.js?v=20261028lanes1" defer></script>
@@ -125,7 +125,11 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="home-layout.css?v=20261206blend1" />
+  <link rel="stylesheet" href="home-layout.css?v=2027optical19" />
+  <link rel="preload" as="image" fetchpriority="high" href="matte-poster.webp">
+  <link rel="stylesheet" href="storefront-2027.css">
+  <link rel="stylesheet" href="cooler-hero.css?v=19">
+  <script defer src="cooler-hero.js?v=19"></script>
 </head>
 <body data-home-seasonal>
   <div class="announcement-bar promo-bar promo-bar-home" role="region" aria-label="Promotions">
@@ -165,10 +169,11 @@
           </span>
         </button>
         <a class="brand-master-link" href="#top" aria-label="Jonezie Labs home">
-          <img class="brand-master-logo" src="jonezie-wordmark-black.webp" alt="Jonezie Labs" width="696" height="232" fetchpriority="high" />
+          <img class="brand-master-logo" src="jonezie-wordmark-black.webp?v=2027optical19" alt="Jonezie Labs" width="696" height="232" fetchpriority="high" />
         </a>
         <div id="brand-menu-home" class="brand-menu-panel" hidden>
           <a href="catalog.html">Full Products</a>
+          <a href="products/mini-retro-coolers.html">Mini Retro Coolers</a>
           <a href="index.html#featured">Popular Products</a>
           <a href="why-jonezie.html">Why Jonezie</a>
           <a href="partners.html">Become an Affiliate</a>
@@ -199,6 +204,7 @@
           <datalist id="nav-search-list-home"></datalist>
         </form>
         <a href="catalog.html" class="site-nav-mobile-link">Full Products</a>
+        <a href="products/mini-retro-coolers.html" class="site-nav-mobile-link">Mini Retro Coolers</a>
         <a href="#featured" class="site-nav-mobile-link">Popular Products</a>
         <a href="why-jonezie.html" class="site-nav-mobile-link">Why Jonezie</a>
         <a href="partners.html" class="site-nav-mobile-link">Become an Affiliate</a>
@@ -233,6 +239,9 @@
             <a class="button primary" href="#featured">Start Your Research</a>
             <a class="button secondary" href="catalog.html">View Full Catalog</a>
           </div>
+        </div>
+        <div class="cooler-scene" data-cooler-clip="standard08-full-hd.mp4" data-mobile-clip="standard08-mobile.mp4" data-mobile-image="poolside-inline.webp">
+          <img width="1280" height="720" src="matte-poster.webp" alt="Poolside ’92 Mini Retro Cooler" loading="eager" fetchpriority="high">
         </div>
       </section>
 
@@ -270,16 +279,15 @@
             <div class="featured-promo-offer">
               <div class="home-offer-copy">
                 <div class="december-title-group">
-                  <p class="december-eyebrow">DRIVE-IN ’86<span class="sr-only" role="img" aria-label="Dark blue Jonezie cooler with a Heather Red handle, Banana Yellow accents and Bone White lid"></span></p>
+                  <p class="december-eyebrow">DRIVE-IN <span class="edition-year">’86</span><span class="sr-only" role="img" aria-label="Dark blue Jonezie cooler with a Heather Red handle, Banana Yellow accents and Bone White lid"></span></p>
                   <h2 class="december-headline">From our cooler to yours.</h2>
                 </div>
-                <p class="december-description">All orders are currently packed in our Drive-In ’86 Retro Cooler.</p>
+                <p class="december-description">All orders are currently packed in our Drive-In ’86 Retro Cooler.<a href="products/mini-retro-coolers.html" class="packing-case-link">Explore the Retro Cooler collection <span aria-hidden="true">→</span></a></p>
 </div>
             </div>
             <div class="featured-promo-panel">
               <div class="section-heading centered featured-countdown-heading">
                 <div class="featured-countdown-card" data-shipping-countdown aria-label="Shipping cutoff countdown">
-                  <h2 class="featured-countdown-title">Featured Products</h2>
                   <div class="featured-countdown-kicker">
                     <span></span>
                     <p>Order in the next</p>
@@ -295,17 +303,18 @@
                       <strong data-countdown-minutes>00</strong>
                       <span>Min</span>
                     </div>
-                    <div class="featured-countdown-separator">:</div>
-                    <div class="featured-countdown-unit">
-                      <strong data-countdown-seconds>00</strong>
-                      <span>Sec</span>
-                    </div>
+
                   </div>
-                  <p class="featured-countdown-message" data-countdown-message>Ships Today</p>
+                  <p class="featured-countdown-message" data-countdown-message>Ships today</p>
+                  <p class="shipping-note">After order review and payment</p>
                 </div>
               </div>
             </div>
           </div>
+
+        </div>
+        <div class="collection-heading">
+          <h2 class="collection-title">Featured Products</h2>
           <section class="trustpilot-collector" id="trustpilot-collector" aria-label="Leave a review on Trustpilot">
             <a class="trustpilot-review-link" href="https://www.trustpilot.com/review/www.jonezielabs.com" target="_blank" rel="noopener noreferrer" aria-label="Review Jonezie Labs on Trustpilot (opens in a new tab)">
               <span>Review us on</span>
@@ -479,14 +488,8 @@
         <div class="faq-shell">
           <div class="faq-header-band">
             <div class="section-heading compact faq-heading">
-              <div class="faq-title-word">FAQ</div>
+              <h2 class="faq-title-word">FAQ</h2>
             </div>
-            <aside class="faq-support-card">
-              <span class="faq-support-label">Fast Support</span>
-              <strong>Need a direct answer before checkout?</strong>
-              <p>Reach out and get help with product navigation, COA questions, order flow, or shipping details without the runaround.</p>
-              <a class="button secondary faq-support-link" href="mailto:customerservice@jonezielabs.com">Email Jonezie</a>
-            </aside>
           </div>
           <div class="faq-list">
             <details open>
@@ -556,12 +559,18 @@
               <p>Reach out to <a href="mailto:customerservice@jonezielabs.com">customerservice@jonezielabs.com</a>. We respond as fast as possible and can help with product navigation, order questions, and checkout support.</p>
             </details>
           </div>
+            <aside class="faq-support-card">
+              <span class="faq-support-label">Fast Support</span>
+              <strong>Need a direct answer before checkout?</strong>
+              <p>Reach out and get help with product navigation, COA questions, order flow, or shipping details without the runaround.</p>
+              <a class="button secondary faq-support-link" href="mailto:customerservice@jonezielabs.com">Email Jonezie</a>
+            </aside>
         </div>
       </section>
 
-      <section id="contact" class="section-shell block-section contact-section">
+      <section id="contact" class="section-shell block-section contact-section" aria-label="Research notice and contact">
         <div class="cta-panel disclaimer-panel">
-          <div class="disclaimer-copy">
+          <div class="disclaimer-copy" role="note" aria-label="Research use and legal information">
             <p>The statements on this website have not been evaluated by the U.S. Food and Drug Administration. The products and information provided by Jonezie Labs are not intended to diagnose, treat, cure, or prevent any disease.</p>
             <p>Jonezie Labs LLC is a research chemical supplier. We are not a compounding pharmacy or compounding facility as defined under Section 503A of the Federal Food, Drug, and Cosmetic Act, nor are we an outsourcing facility as defined under Section 503B.</p>
             <p>Research products are sold for laboratory or analytical purposes only, not for human or veterinary use. Research-product sales are final for change of mind, with fulfillment issues handled under our <a href="returns-refunds.html">Returns &amp; Refunds Policy</a>. Customers are responsible for compliance with applicable laws.</p>
@@ -638,36 +647,37 @@
     </figure>
   </div>
 
-  <script src="catalog-data.js?v=20260914cerebrolysin1"></script>
-  <script src="catalog-sheet-sync.js?v=20261121glp3prices1"></script>
-  <script src="catalog-admin-config.js?v=20261229hcgbackorder"></script>
+  <script src="catalog-data.js?v=2027optical19"></script>
+  <script src="catalog-sheet-sync.js?v=2027optical19"></script>
+  <script src="catalog-admin-config.js?v=2027optical19"></script>
   <script src="catalog-admin.js?v=20261009tirvariants"></script>
-  <script src="new-label-products.js?v=20261119eloralintidefeatured1"></script>
-  <script src="catalog-image-overrides.js?v=20261229hcgbackorder"></script>
+  <script src="new-label-products.js?v=2027optical19"></script>
+  <script src="catalog-image-overrides.js?v=2027optical19"></script>
   <script src="analytics-events.js?v=20261107b"></script>
+
   <script src="store-pricing.js?v=20261229tiers1530"></script>
   <script src="promo-codes.js?v=20261223santasbag1"></script>
   <script src="merch-pricing.js?v=20261208release1"></script>
-  <script src="storefront-pricing.js?v=20261208release1"></script>
+  <script src="storefront-pricing.js?v=2027optical19"></script>
   <script src="promo-banner.js?v=20261229tiers1530"></script>
   <script src="home-seasonal.js?v=20261229packing1"></script>
   <script src="holiday-nav.js?v=20261210detailedlights1"></script>
   <script src="product-content.js?v=20261117productseo1"></script>
   <script src="lead-capture-config.js?v=20260513a"></script>
-  <script src="site-library.js?v=20261218seo2"></script>
+  <script src="site-library.js?v=2027optical19"></script>
   <script src="cart-nav.js?v=20261123coa1"></script>
-  <script src="nav-search.js?v=20261206correction1"></script>
+  <script src="nav-search.js?v=2027optical19"></script>
   <script src="age-gate.js?v=20261120wordmark1"></script>
-  <script src="script.js?v=20261208release1"></script>
-  <script src="site-footer.js?v=20261123coa1"></script>
+  <script src="script.js?v=2027optical19"></script>
+  <script src="site-footer.js?v=2027optical19"></script>
   <script src="lead-capture.js?v=20261120wordmark1"></script>
+
   <script>
     (() => {
       const countdown = document.querySelector('[data-shipping-countdown]');
       if (!countdown) return;
       const hoursNode = countdown.querySelector('[data-countdown-hours]');
       const minutesNode = countdown.querySelector('[data-countdown-minutes]');
-      const secondsNode = countdown.querySelector('[data-countdown-seconds]');
       const messageNode = countdown.querySelector('[data-countdown-message]');
 
       const timeZone = 'America/New_York';
@@ -723,13 +733,11 @@
         const totalSeconds = Math.max(0, Math.floor((cutoff.getTime() - now.getTime()) / 1000));
         const hours = Math.floor(totalSeconds / 3600);
         const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
 
         if (hoursNode) hoursNode.textContent = String(hours).padStart(2, '0');
         if (minutesNode) minutesNode.textContent = String(minutes).padStart(2, '0');
-        if (secondsNode) secondsNode.textContent = String(seconds).padStart(2, '0');
         if (messageNode) {
-          messageNode.textContent = beforeTodayCutoff ? 'Ships Today' : 'Next Shipment Window';
+          messageNode.textContent = beforeTodayCutoff ? 'Ships today' : 'Next Shipment Window';
         }
       }
 

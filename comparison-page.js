@@ -346,7 +346,8 @@
     return `
       <article class="comparison-product-card">
         <div class="comparison-product-media">
-          <img src="${escapeHtml(getImageSrc(product.image))}" alt="${escapeHtml(product.name)} product image" loading="eager" decoding="async" />
+          <img src="${escapeHtml(getImageSrc(window.jonezieProofPhoto?.(product.slug,
+            product.options?.find(o => o.inventoryStatus !== 'sold_out') || product.options?.[0]) || product.image))}" alt="${escapeHtml(product.name)} product image" loading="eager" decoding="async" />
         </div>
         <div class="comparison-product-copy">
           <p class="eyebrow">${escapeHtml(profile.researchCategory)}</p>

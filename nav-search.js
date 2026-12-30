@@ -12,6 +12,25 @@
     ['terms.html', 'Policies']
   ];
 
+  // Main storefront only. Keep the separate campaign entry points intact.
+  if (document.querySelector('.site-header-home') && !document.body.matches('.ad-store-page,.checkout-page')) {
+    NAV_CATEGORY_LINKS.splice(2, 0, ['products/mini-retro-coolers.html', 'Mini Retro Coolers']);
+    const mobile = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#site-nav');
+    const desktop = document.querySelector('.brand-menu-trigger');
+    mobile?.setAttribute('aria-label', 'Site menu');
+    desktop?.setAttribute('aria-label', 'Site menu');
+    nav?.setAttribute('aria-label', 'Main navigation');
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.target.closest('[data-nav-search-input][aria-expanded="true"]')) return;
+      if (nav?.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        mobile?.setAttribute('aria-expanded', 'false');
+        mobile?.focus();
+      } else if (desktop?.getAttribute('aria-expanded') === 'true') desktop.focus();
+    }, true);
+  }
+
   installMeasuredHeaderClearance();
   installSearchResultsStyle();
   syncSiteNavigation();
@@ -27,7 +46,7 @@
   const products = [];
   const seen = new Set();
   [...(catalog?.featured || []), ...(catalog?.products || [])].forEach((product) => {
-    if (!product?.slug || product.hideUntilNewImage || seen.has(product.slug)) return;
+    if (!product?.slug || (product.hideUntilNewImage && !window.jonezieCanPreview?.(product)) || seen.has(product.slug)) return;
     seen.add(product.slug);
     const name = library?.getProductDisplayName?.(product) || product.name;
     products.push({

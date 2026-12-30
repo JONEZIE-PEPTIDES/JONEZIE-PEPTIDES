@@ -87,6 +87,11 @@ for (const file of [
   ...fs.readdirSync(path.join(root, 'products')).filter((file) => file.endsWith('.html')).map((file) => `products/${file}`)
 ]) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
+  // This new accessory gallery has no ordering or ad campaign.
+  if (file === 'products/mini-retro-coolers.html') {
+    assert.doesNotMatch(html, /tiktok-pixel\.js/, file);
+    continue;
+  }
   assert.match(html, /<script src="tiktok-pixel\.js\?v=20261107b"><\/script>/, file);
 }
 

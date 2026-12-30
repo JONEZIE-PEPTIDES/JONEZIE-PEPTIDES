@@ -15,3 +15,27 @@ a { color:var(--pink); text-underline-offset:4px; } a:hover { color:#ffcee4; } :
 /* Reports share the continuous canvas; only records and controls retain a surface. */
 .reading, .report-body, .lab-filters, .lab-footer { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .lab-card, .report-metrics { background: var(--panel); box-shadow: none; }
+
+
+/* The standalone library doesn't load storefront CSS. */
+:root {--bg:#041c15;--panel:#0a2b21;--line:#315749;--text:#fff5dd;--muted:#c3d9cc;--mint:#92efd2;--pink:#ff83b5}
+.lab-nav {border-radius:18px}
+.lab-nav nav a {display:inline-flex;min-height:44px;align-items:center}
+.lab-main :is(.lab-hero,.report-hero) h1 {
+  font:400 clamp(2.45rem,4.8vw,4.65rem)/1.06 Georgia,serif;
+  color:var(--text);letter-spacing:-.045em;text-wrap:balance;
+}
+.lab-main :is(.lab-hero,.report-hero) h1 span {color:var(--mint)}
+.lab-main :is(.library-heading,.reading,.assay-section,.report-source) h2 {font:400 clamp(2rem,3.55vw,3.15rem)/1.09 Georgia,serif;letter-spacing:-.04em;color:var(--text)}
+.lab-main .eyebrow {letter-spacing:.14em;font-size:.74rem}
+.lab-main :is(.lab-card,.report-metrics) {border:1px solid var(--line);border-radius:16px}
+.lab-main :is(.lab-card,.report-metrics)::before {background:var(--line)}
+.lab-main .lab-card:hover {border-color:var(--mint)}
+.lab-main :is(.lab-filters input,.lab-filters select,.lab-filters button,.lab-button) {font-size:1rem;min-height:46px;border-radius:10px}
+.lab-main .lab-filters {padding:20px 0;border-block:1px solid var(--line)}
+.lab-main :is(.lab-filters button,.hero-stats a,.breadcrumbs a,.card-link),.lab-footer a {color:var(--mint)}
+.lab-main .reading {padding:40px 0;border-top:1px solid var(--line)}
+.lab-footer {border-top:1px solid var(--line);color:var(--muted);padding-block:32px}
+.lab-footer a {display:inline-flex;align-items:center;min-height:44px}
+body :is(a,button,input,select,[tabindex]):focus-visible {outline:3px solid var(--pink);outline-offset:3px}
+@media(max-width:540px){.lab-main .report-hero h1 {font-size:clamp(2rem,9vw,2.65rem);overflow-wrap:anywhere}.lab-nav nav {flex-wrap:wrap;row-gap:0}}

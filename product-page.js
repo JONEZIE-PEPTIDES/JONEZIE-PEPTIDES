@@ -288,7 +288,14 @@ function renderProductPage() {
   }
   const product = (catalogData.products || []).find((item) => item.slug === slug)
     || (catalogData.featured || []).find((item) => item.slug === slug);
+  if (!product && (window.JONEZIE_ADMIN_CONFIG?.removeProductSlugs || []).includes(slug)) {
+    if (!document.body.dataset.productSlug) {
+      document.querySelector('main').innerHTML = '<section class="section-shell block-section"><h1>Product discontinued</h1><p>This product is no longer offered.</p><a class="button secondary" href="catalog.html">Browse the catalog</a></section>';
+    }
+    return;
+  }
   if (!product) return;
+  const preview = Boolean(product.hideUntilNewImage);
   const displayName = siteLibrary?.getProductDisplayName?.(product) || product.name;
   const adSale = Boolean(window.JONEZIE_PROMO?.isAdSaleContext?.());
   const adSalePrice = price => price;
@@ -300,7 +307,8 @@ function renderProductPage() {
 
 
   const requestedSelection = new URLSearchParams(window.location.search);
-  const requestedOption = product.options.find((option) => option.code === requestedSelection.get('variant') && getInventoryStatus(option) !== 'sold_out');
+  const linkedOption = product.options.find(option => option.code === requestedSelection.get('variant'));
+  const requestedOption = linkedOption && getInventoryStatus(linkedOption) !== 'sold_out' ? linkedOption : null;
   const firstAvailableOption = product.options.find((option) => getInventoryStatus(option) !== 'sold_out');
   let selectedOption = requestedOption || firstAvailableOption || product.options[0] || null;
   let selectedPackKey = selectedOption && selectedOption.singleVialPrice ? 'singleVialPrice' : 'eightVialPrice';
@@ -310,6 +318,16 @@ function renderProductPage() {
   if (selectedOption && getAvailablePacks(selectedOption).some((pack) => pack.key === requestedSelection.get('pack'))) selectedPackKey = requestedSelection.get('pack');
 
   const titleNode = document.querySelector('[data-product-title]');
+  // Explain the existing sold-out fallback without changing selection or eligibility.
+  if (titleNode && linkedOption && linkedOption !== selectedOption && !requestedOption) {
+    const note = document.createElement('p');
+    note.className = 'variant-notice';
+    note.setAttribute('role', 'status');
+    note.textContent = getInventoryStatus(selectedOption) === 'sold_out'
+      ? `${linkedOption.mgOption} is sold out. The displayed ${selectedOption.mgOption} is also sold out.`
+      : `${linkedOption.mgOption} is sold out. Showing ${selectedOption.mgOption} instead.`;
+    titleNode.after(note);
+  }
   const eyebrowNode = document.querySelector('[data-product-category]');
   const descriptionNode = document.querySelector('[data-product-description]');
   if (descriptionNode) descriptionNode.insertAdjacentHTML('afterend', '<p class="offer-eligibility-link"><a href="catalog.html#offer-eligibility">Automatic savings · See offer eligibility</a></p>');
@@ -376,7 +394,7 @@ function renderProductPage() {
   const ogImageUrl = getAbsoluteSiteUrl(product.image || PRODUCT_FALLBACK_IMAGE);
   const baseMetaDescription = shortDescription;
   upsertLink('link[rel="canonical"]', { rel: 'canonical', href: canonicalUrl });
-  upsertMeta('meta[name="robots"]', {
+  if (!document.querySelector('meta[name="robots"][content*="noindex"]')) upsertMeta('meta[name="robots"]', {
     name: 'robots',
     content: `${isStaticProductRoute() ? 'index' : 'noindex'},follow,max-image-preview:large`
   });
@@ -412,8 +430,19 @@ function renderProductPage() {
   if (eyebrowNode) eyebrowNode.textContent = 'Research use only';
   if (descriptionNode) descriptionNode.textContent = productContent?.heroSummary
     || `Available in ${product.options.map((option) => option.mgOption).filter(Boolean).join(', ')}. Choose a pack format to see current pricing.`;
+  if (preview) {
+    // These artwork previews are independent of eligibility, prices and stock.
+    if (descriptionNode) descriptionNode.textContent = 'Price preview only. Ordering is unavailable.';
+    const title = document.querySelector('.product-choice-group h2');
+    if (title) title.textContent = 'Preview strengths';
+    packPicker?.previousElementSibling?.remove();
+    packPicker?.remove();
+    document.querySelectorAll('.product-choice-group .purchase-actions, .product-quantity-price, .purchase-note, .product-selection-note, .offer-eligibility-link').forEach(node => node.remove());
+    stickyBar.remove();
+  }
   if (heroImageNode) {
-    heroImageNode.src = getProductImageSrc(product.image);
+    heroImageNode.hidden = false;
+    heroImageNode.src = getProductImageSrc(window.jonezieProofPhoto?.(product.slug, selectedOption) || product.image);
     heroImageNode.alt = productContent?.imageAlt || `${displayName} product image`;
     heroImageNode.loading = 'eager';
     heroImageNode.decoding = 'async';
@@ -501,7 +530,7 @@ function renderProductPage() {
       return `
         <button type="button" class="spec-card spec-card-button${isActive ? ' is-selected' : ''}${isSoldOut ? ' is-sold-out' : ''}" data-option-code="${escapeHtml(option.code)}" aria-pressed="${Boolean(isActive)}" ${isSoldOut ? 'disabled aria-disabled="true"' : ''}>
           <strong>${escapeHtml(option.mgOption)}</strong>
-          <span class="inventory-pill inventory-${inventoryStatus}">${getInventoryLabel(inventoryStatus)}</span>
+          ${preview ? '' : `<span class="inventory-pill inventory-${inventoryStatus}">${getInventoryLabel(inventoryStatus)}</span>`}
         </button>`;
     }).join('');
 
@@ -512,12 +541,30 @@ function renderProductPage() {
         renderOptionCards();
         renderPackPicker();
         renderSelectionSummary();
+        optionsGrid.querySelector('.is-selected')?.focus({preventScroll:true});
       });
     });
   }
 
+  function renderPreviewRates() {
+    if (!optionsGrid || !selectedOption) return;
+    let rates = document.querySelector('[data-preview-rates]');
+    if (!rates) {
+      rates = document.createElement('div');
+      rates.dataset.previewRates = '';
+      rates.setAttribute('aria-live', 'polite');
+      rates.className = 'preview-rates';
+      optionsGrid.after(rates);
+    }
+    rates.innerHTML = getAvailablePacks(selectedOption).map(pack => {
+      const item = {slug: product.slug, code: selectedOption.code, packKey: pack.key};
+      const price = window.JONEZIE_STOREFRONT.previewMarkup(item, {support:false});
+      return price ? `<div data-preview-pack="${pack.key}"><span>${escapeHtml(pack.label)}</span>${price}</div>` : '';
+    }).join('');
+  }
+
   function renderPackPicker() {
-    if (!packPicker || !selectedOption) return;
+    if (preview || !packPicker || !selectedOption) return;
     const packs = getAvailablePacks(selectedOption);
     packPicker.innerHTML = packs.map((pack) => `
       <button type="button" class="pack-choice${pack.key === selectedPackKey ? ' is-selected' : ''}" data-pack-key="${pack.key}" aria-pressed="${pack.key === selectedPackKey}">
@@ -530,6 +577,7 @@ function renderProductPage() {
         selectedPackKey = button.getAttribute('data-pack-key');
         renderPackPicker();
         renderSelectionSummary();
+        packPicker.querySelector('.is-selected')?.focus({preventScroll:true});
       });
     });
   }
@@ -544,7 +592,14 @@ function renderProductPage() {
   }
 
   function renderSelectionSummary() {
+    if (heroImageNode && selectedOption) {
+      const src = getProductImageSrc(window.jonezieStudioPhoto?.(selectedOption) || product.image);
+      if (heroImageNode.getAttribute('src') !== src) heroImageNode.src = src;
+      const view = window.jonezieVialView?.(product.slug, selectedOption);
+      if (view) heroImageNode.alt = view.caption + (view.pending ? ' · Image pending' : '');
+    }
     if (!selectedOption) return;
+    if (preview) { renderPreviewRates(); batchCoa?.update(selectedOption); return; }
     renderPackPicker();
     const quantity = Math.max(1, Number.parseInt(qtyInput.value || '1', 10) || 1);
     qtyInput.value = String(quantity);
@@ -570,14 +625,29 @@ function renderProductPage() {
       }
     }
     if (selectedPrice) {
-      if (!isSoldOut && unitPrice !== null) selectedPrice.innerHTML = window.JONEZIE_STOREFRONT.markup({slug:product.slug,code:selectedOption.code,packKey:selectedPackKey,quantity:1},{items:purchasePricingCart()});
+      if (unitPrice !== null) selectedPrice.innerHTML = window.JONEZIE_STOREFRONT.markup({slug:product.slug,code:selectedOption.code,packKey:selectedPackKey,quantity:1},{items:purchasePricingCart()});
       else selectedPrice.textContent = isSoldOut ? 'Sold Out' : (unitPrice !== null ? formatMoney(unitPrice) : 'Pending');
     }
     if (selectedTotal) {
-      if (!isSoldOut && unitPrice !== null) selectedTotal.innerHTML = adPriceMarkup(unitPrice, quantity);
+      if (unitPrice !== null) selectedTotal.innerHTML = adPriceMarkup(unitPrice, quantity);
       else selectedTotal.textContent = isSoldOut ? 'Sold Out' : (total !== null ? formatMoney(total) : 'Pending');
     }
 
+    // Keep sold-out deep links on the existing fallback. Show disabled strengths'
+    // prices for the selected pack too, with no new selectable purchase controls.
+    optionsGrid?.querySelectorAll('button.is-sold-out').forEach(button => {
+      const code = button.dataset.optionCode;
+      const other = product.options.find(o => o.code === code);
+      if (!other?.[selectedPackKey] || other === selectedOption) return;
+      let line = button.querySelector('[data-unavailable-price]');
+      if (!line) {
+        line = document.createElement('div');
+        line.dataset.unavailablePrice = '';
+        button.append(line);
+      }
+      line.innerHTML = window.JONEZIE_STOREFRONT.markup(
+        {slug:product.slug, code, packKey:selectedPackKey, quantity:1}, {support:false});
+    });
     const disabled = unitPrice === null || isSoldOut;
     if (addToCartButton) addToCartButton.disabled = disabled;
     if (buyNowButton) buyNowButton.disabled = disabled;
@@ -587,7 +657,7 @@ function renderProductPage() {
   }
 
   function getSelectedCartItem() {
-    if (!selectedOption) return null;
+    if (preview || !selectedOption) return null;
     const selectedStatus = getInventoryStatus(selectedOption);
     if (selectedStatus === 'sold_out') return null;
     const unitPrice = parsePrice(selectedOption[selectedPackKey]);
@@ -608,7 +678,7 @@ function renderProductPage() {
       unitPrice,
       unitPriceDisplay: selectedOption[selectedPackKey],
       quantity,
-      image: product.image,
+      image: window.jonezieStudioPhoto?.(selectedOption) || product.image,
       inventoryStatus: selectedStatus,
       backorderNote: selectedStatus === 'backorder' ? getBackorderNote(product, selectedOption) : ''
     };
@@ -722,22 +792,29 @@ function renderProductPage() {
       <div class="product-related-heading"><p class="eyebrow">Explore more</p><h2>More products to browse</h2><p>Quick add a listed single vial, or open a product to choose another strength or pack.</p></div>
       <div class="product-related-list">
         ${relatedProducts.map((relatedProduct) => {
-          const option = (relatedProduct.options || []).find((candidate) =>
+          const choices = relatedProduct.options || [];
+          const quickOption = !relatedProduct.hideUntilNewImage && choices.find((candidate) =>
             getInventoryStatus(candidate) === 'in_stock' && getAvailablePacks(candidate).some((pack) => parsePrice(pack.price) > 0));
+          const option = quickOption || choices.find(o => getInventoryStatus(o) !== 'sold_out') || choices[0];
           const pack = option && getAvailablePacks(option).find((candidate) => parsePrice(candidate.price) > 0);
-          if (option && pack) quickAdds.set(relatedProduct.slug, { product: relatedProduct, option, pack });
-          const href = siteLibrary.getProductUrl(relatedProduct.slug);
+          if (quickOption && pack) quickAdds.set(relatedProduct.slug, { product: relatedProduct, option, pack });
+          const price = relatedProduct.hideUntilNewImage ? window.JONEZIE_STOREFRONT.previewMarkup : window.JONEZIE_STOREFRONT.markup;
+          const note = relatedProduct.hideUntilNewImage ? ' · Preview only' : quickOption || !option ? '' :
+            getInventoryStatus(option) === 'backorder' ? ' · Backorder' : ' · Sold out';
+          const url = new URL(siteLibrary.getProductUrl(relatedProduct.slug), document.baseURI);
+          if (option) url.searchParams.set('variant', option.code);
+          const href = url.href;
           const name = siteLibrary.getProductDisplayName(relatedProduct);
           return `
             <article class="product-related-card">
               <a class="product-related-image" href="${escapeHtml(href)}" aria-label="View ${escapeHtml(name)} options">
-                <img src="${escapeHtml(getProductImageSrc(relatedProduct.image))}" alt="${escapeHtml(name)} product image" loading="lazy" />
+                <img src="${escapeHtml(getProductImageSrc(window.jonezieProofPhoto?.(relatedProduct.slug, option) || relatedProduct.image))}" alt="${escapeHtml(name)} product image" loading="lazy" />
               </a>
               <div class="product-related-content">
                 <a class="product-related-name" href="${escapeHtml(href)}">${escapeHtml(name)}</a>
-                ${pack ? `<div class="product-related-selection">${escapeHtml(option.mgOption)} · ${escapeHtml(pack.label)}${window.JONEZIE_STOREFRONT.markup({slug:relatedProduct.slug,code:option.code,packKey:pack.key,quantity:1},{support:false})}</div>` : '<p class="product-related-selection">View available options</p>'}
+                ${pack ? `<div class="product-related-selection">${escapeHtml(option.mgOption)} · ${escapeHtml(pack.label)}${note}${price({slug:relatedProduct.slug,code:option.code,packKey:pack.key,quantity:1},{support:false})}</div>` : '<p class="product-related-selection">View available options</p>'}
                 <div class="product-related-actions">
-                  ${pack ? `<button type="button" data-related-add="${escapeHtml(relatedProduct.slug)}">+ Add to cart</button>` : ''}
+                  ${quickOption && pack ? `<button type="button" data-related-add="${escapeHtml(relatedProduct.slug)}">+ Add to cart</button>` : ''}
                   <a href="${escapeHtml(href)}">View options &rarr;</a>
                 </div>
               </div>

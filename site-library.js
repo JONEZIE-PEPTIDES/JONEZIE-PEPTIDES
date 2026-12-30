@@ -60,7 +60,7 @@ window.JONEZIE_SITE_LIBRARY = (() => {
       faq: [
         {
           question: 'Which products are included in metabolic research?',
-          answer: 'This category includes products such as semaglutide, tirzepatide, GLP-3(RT), survodutide, mazdutide, cagrilintide, AOD, and SLU-PP-322 when listed in the active catalog.'
+          answer: 'This category includes products such as semaglutide, tirzepatide, GLP-3(RT), cagrilintide, AOD, and SLU-PP-322 when listed in the active catalog.'
         },
         {
           question: 'What should I compare first?',
@@ -119,7 +119,7 @@ window.JONEZIE_SITE_LIBRARY = (() => {
       summary: 'Explore compounds associated with growth-hormone signaling, secretagogue activity, endocrine pathways, and related laboratory models.',
       intro: 'Growth-axis research often compares secretagogue activity, GHRH-related compounds, endocrine signaling, and related endocrine-response models. The most useful review starts with compound class, available strengths, and product-specific documentation.',
       bullets: [
-        'Compare CJC-1295 variants, ipamorelin, IGF-1 LR3, HCG, HMG, and related growth-axis products when available.',
+        'Compare CJC-1295 variants, ipamorelin, IGF-1 LR3, HCG, and related growth-axis products when available.',
         'Review strength options carefully because several listings have multiple tiers.',
         'Use related comparisons to separate secretagogues, direct growth-signaling compounds, and endocrine-support products.'
       ],
@@ -361,7 +361,7 @@ window.JONEZIE_SITE_LIBRARY = (() => {
       key: 'metabolic-incretin',
       label: 'Incretin and satiety-pathway compounds',
       category: 'Metabolic',
-      fragments: ['semaglutide', 'tirzepatide', 'retatrutide', 'survodutide', 'mazdutide', 'cagrilintide']
+      fragments: ['semaglutide', 'tirzepatide', 'retatrutide', 'cagrilintide']
     },
     {
       key: 'metabolic-body-composition',
@@ -409,7 +409,7 @@ window.JONEZIE_SITE_LIBRARY = (() => {
       key: 'growth-fertility',
       label: 'Fertility-signaling compounds',
       category: 'Growth',
-      fragments: ['hcg', 'hmg', 'kisspeptin']
+      fragments: ['hcg', 'kisspeptin']
     },
     {
       key: 'cognitive-focus',

@@ -1,9 +1,9 @@
 window.JONEZIE_ADMIN_CONFIG = {
   // Remove by slug (example: ['tesamorelin'])
-  removeProductSlugs: ['bpc-10mg-plus-tb-10mg'],
+  removeProductSlugs: ['bpc-10mg-plus-tb-10mg', 'mazdutide', 'survodutide', 'hmg'],
 
   // Hide individual configurations without removing the product.
-  removeOptionCodes: ['TIR5MG', 'TIR40MG', 'TIR50MG'],
+  removeOptionCodes: ['TIR5MG', 'TIR40MG', 'TIR50MG', 'HMG75IU', 'SUR10MG', 'MAZ10MG'],
 
   // Add full product objects here in the same shape as catalog-data.js.
   // Optional: include featured: true to also inject into featured cards.
@@ -13,6 +13,22 @@ window.JONEZIE_ADMIN_CONFIG = {
   // Allowed status values: in_stock, backorder, sold_out
   // internalLeadDays is intentionally not shown in the storefront UI.
   optionInventory: {
+    // Explicit inventory confirmation for the newly listed strengths.
+    AOD5MG: { status: 'in_stock' },
+    C255MG: { status: 'in_stock' },
+    DER5MG: { status: 'in_stock' },
+    DSI5MG: { status: 'in_stock' },
+    DSI15MG: { status: 'in_stock' },
+    G6A5MG: { status: 'in_stock' },
+    G6A10MG: { status: 'in_stock' },
+    OA2MG: { status: 'in_stock' },
+    PIN5MG: { status: 'in_stock' },
+    PIN10MG: { status: 'in_stock' },
+    PIN20MG: { status: 'in_stock' },
+    PNC5MG: { status: 'in_stock' },
+    PNC10MG: { status: 'in_stock' },
+    SP35MG: { status: 'in_stock' },
+    THY10MG: { status: 'in_stock' },
     HCG5KIU: { status: 'backorder' },
     HCG10KIU: { status: 'backorder' },
     B113000MCG: { status: 'sold_out' },

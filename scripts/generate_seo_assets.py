@@ -47,6 +47,7 @@ def main() -> None:
     base_urls = [
         f"{SITE_ORIGIN}/",
         f"{SITE_ORIGIN}/catalog.html",
+        f"{SITE_ORIGIN}/products/mini-retro-coolers.html",
         f"{SITE_ORIGIN}/lab-results.html",
         f"{SITE_ORIGIN}/comparison.html",
         f"{SITE_ORIGIN}/research-guides.html",

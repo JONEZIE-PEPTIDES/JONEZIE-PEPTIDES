@@ -21,7 +21,7 @@
         variants.push({
           '@type': 'Product', '@id': variantUrl + '#product',
           name: `${name} | ${option.mgOption} | ${label}`,
-          description, image, sku: option.code, productID: `${option.code}-${packKey}`, url: variantUrl,
+          description, image: window.jonezieProofPhoto?.(product.slug, option) ? origin + '/' + window.jonezieProofPhoto(product.slug, option) : image, sku: option.code, productID: `${option.code}-${packKey}`, url: variantUrl,
           size: `${option.mgOption} · ${label}`,
           brand: { '@type': 'Brand', name: 'Jonezie Labs' },
           offers: {

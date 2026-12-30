@@ -1,0 +1,130 @@
+.coolers {
+  --page:#041c15;--card:#0b3328;--rule:#2b5244;--cream:#fff5e1;--quiet:#bed6c9;
+  background:var(--page);color:var(--cream);font:500 16px/1.5 Manrope,Arial,sans-serif;
+}
+.coolers [hidden] {display:none!important}
+.coolers :is(h1,h2,h3,p,fieldset) {margin:0;padding:0;border:0;color:inherit}
+.coolers :is(h1,h2,h3) {font:700 32px/1.08 'Space Grotesk',Manrope,sans-serif;letter-spacing:-.04em}
+.coolers :is(a,button,input) {font:inherit;color:inherit;cursor:pointer}
+.coolers button {appearance:none;padding:0;background:none;border:none}
+.coolers :is(button,a):focus-visible,#variants input:focus-visible+.option {outline:3px solid #ff97bc;outline-offset:3px}
+.coolers .wrap {width:min(1140px,90%);margin:auto}
+.coolers .row {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.coolers header {border-bottom:1px solid var(--rule);background:#031610}
+.coolers header .row {min-height:68px}
+.coolers header img {width:150px;height:auto;display:block}
+.coolers :is(a,.line) {display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700}
+.coolers :is(.line,.foot a) {color:var(--shop-mint);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.coolers .return:before {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-right:8px}
+.coolers :is(a,.line):hover {color:white}
+.coolers .tag {color:var(--shop-mint);font:800 12px/1.4 Manrope,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.coolers .intro {padding:32px 0 24px;align-items:end}
+.coolers h1,.coolers #archive-title {font:400 clamp(44px,5.3vw,72px)/1.09 Georgia,serif;letter-spacing:-.05em}
+.coolers h1 {margin-top:4px}
+#packing {display:flex;align-items:center;gap:20px;border-block:1px solid var(--rule);padding:11px 0}
+#packing #look {flex:none;overflow:hidden;border-radius:10px}
+#packing img {display:block;width:92px;height:auto}
+#packing .tag {color:#ff98be;margin-bottom:4px}
+#packing p {font-size:15px}
+#packing p span {white-space:nowrap}
+#look span {display:block;font-size:12px;font-weight:700;color:var(--shop-mint);text-decoration:underline;text-underline-offset:3px;padding:2px 0 5px}
+#look img {border-radius:10px}
+.coolers .hold {color:#ffadc9;font-size:13px;font-weight:700}
+.coolers #angles button {flex:1}
+.coolers #angles:not(:empty) {margin-top:6px}
+#angles:not(:empty)+#detail-art {aspect-ratio:1.2}
+.coolers #angles[hidden]+#detail-art {aspect-ratio:1.28}
+#cases {display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(32px,5vw,82px);align-items:center;margin:34px 0 48px;scroll-margin-top:18px}
+#enlarge {position:relative;display:block;overflow:hidden;border:1px solid var(--rule);border-radius:20px;width:100%;background:#06231c;cursor:zoom-in}
+#case-art,#detail-art,#grid img {display:block;aspect-ratio:1.28;width:100%;height:auto;object-fit:cover}
+#enlarge span {position:absolute;right:16px;bottom:14px;padding:5px 12px;border-radius:50px;background:#021711db;color:var(--cream);font-size:13px;font-weight:700}
+#selected-name {font-size:clamp(38px,4vw,54px);margin:6px 0}
+#palette,#description,.coolers .sub {color:var(--quiet);font-size:15px}
+#variants {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 10px}
+#variants label {position:relative;cursor:pointer;min-width:0}
+#variants input {position:absolute;opacity:0;width:1px;height:1px}
+.coolers .option {display:grid;gap:9px;padding:14px 16px;background:var(--card);border:1px solid #476759;border-radius:12px;font-size:15px;font-weight:800}
+#variants input:checked+.option {box-shadow:inset 0 0 0 1px var(--shop-mint);border-color:var(--shop-mint);background:#124635}
+#variants input:checked+.option:after {content:"";position:absolute;top:16px;right:16px;width:6px;height:12px;border:solid var(--shop-mint);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.coolers .swatches {display:flex;gap:4px}
+.coolers .swatches i {width:17px;height:17px;border:1px solid #ffffff38;border-radius:50%}
+.coolers .case-only {font-size:14px;font-weight:700}
+.coolers .fit {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 0;margin:18px 0;border-block:1px solid var(--rule);font-size:14px;color:var(--quiet)}
+.coolers .fit b {color:var(--cream);font-size:17px}
+.coolers .notice {font-size:14px;color:var(--quiet)}
+.coolers .notice p+p {margin-top:8px}
+.coolers .notice strong {color:var(--cream)}
+#gallery {padding:34px 0 42px;border-top:1px solid var(--rule)}
+.coolers #archive-title {font-size:clamp(32px,4vw,48px)}
+#gallery .sub {margin-top:7px}
+#grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px;margin:24px 0}
+#grid button {display:flex;flex-direction:column;border-radius:16px;background:var(--card);overflow:hidden;text-align:left;border:1px solid var(--rule)}
+#grid button.chosen {border-color:var(--shop-mint)}
+#grid button:hover,#enlarge:hover,.option:hover {border-color:#89cbb1}
+#grid button span {padding:16px;display:grid;gap:3px}
+#grid strong {font:700 clamp(18px,1.6vw,23px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.025em}
+#grid small {color:var(--shop-mint);font-weight:700;font-size:13px}
+#grid small:empty {display:none}
+.coolers dialog {width:min(540px,94%);max-height:92dvh;overscroll-behavior:contain;background:var(--card);border:1px solid var(--rule);border-radius:18px;color:var(--cream);padding:12px 22px 22px}
+.coolers dialog::backdrop {background:#00110dda}
+html:has(dialog[open]) {overflow:hidden}
+#close {width:44px;height:44px;line-height:1;font-size:30px}
+#detail-art {border-radius:12px;object-fit:contain;max-height:46dvh;background:#041c15}
+#detail-name {margin:14px 0 5px}
+#views,#angles {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#views:empty,#angles:empty {display:none}
+.coolers dialog button:not(#close) {font-size:14px;font-weight:700;border-radius:10px;border:1px solid #709181;min-height:44px;padding:8px 14px}
+.coolers dialog button[aria-pressed=true] {border-color:var(--shop-mint);color:var(--shop-mint);background:#164c39}
+.coolers dialog #preview {color:var(--page);background:var(--shop-mint);margin-top:10px;width:100%}
+@media(max-width:980px) {
+  #cases {grid-template-columns:1fr 1fr;gap:24px}
+  .coolers .fit b {display:block}
+  #grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  .coolers .wrap {width:min(92%,540px)}
+  .coolers header .row {min-height:55px}
+  .coolers header img {width:120px}
+  .coolers :is(.line,.return,.foot a) {font-size:13px}
+  .coolers .intro {padding:20px 0 14px;align-items:start;position:relative}
+  .coolers .intro .line {position:absolute;right:0;top:6px}
+  .coolers h1 {font-size:clamp(34px,9.7vw,48px);margin-top:10px}
+  .coolers .tag {font-size:11px}
+  #look span {font-size:11px}
+  #packing {gap:12px;padding:10px 0}
+  #packing img {width:68px}
+  #packing p {font-size:13px;line-height:1.4;text-wrap:pretty}
+  .coolers .hold {font-size:12px}
+  #palette {min-height:1.5em}
+  #cases {display:flex;flex-direction:column;align-items:stretch;gap:16px;margin:20px 0 30px;scroll-margin-top:12px}
+  #case-art {max-height:320px;object-fit:contain}
+  #enlarge span {font-size:11px;right:8px;bottom:7px}
+  #selected-name {font-size:33px}
+  #palette,.coolers .sub,#description {font-size:13px}
+  #variants {margin:12px 0 8px;gap:8px}
+  .coolers .option {font-size:14px;padding:10px 12px;gap:5px}
+  .coolers .swatches i {width:14px;height:14px}
+  #variants input:checked+.option:after {top:10px}
+  .coolers .fit {margin:14px 0;padding:12px 0}
+  #gallery {padding:24px 0}
+  #grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin:16px 0}
+  #grid button span {padding:12px 10px}
+  #grid button {border-radius:13px}
+  #grid strong {font-size:16px}
+  #grid small {font-size:12px}
+  .coolers dialog {padding:6px 14px 16px}
+  .coolers #archive-title {font-size:clamp(26px,7vw,32px)}
+}
+
+body.coolers {--cream:var(--jl-cream);--quiet:var(--jl-body);--rule:var(--jl-rule);--page:var(--jl-pine)}
+.coolers .intro h1 {font:var(--jl-display);letter-spacing:-.045em}
+.coolers #archive-title {font:var(--jl-heading);letter-spacing:-.04em}
+.coolers .intro .tag,.coolers #packing-title,.coolers #preview-title {color:var(--jl-mint);font:var(--jl-label);letter-spacing:.14em}
+.coolers .hold {color:var(--jl-pink)}
+.coolers .foot {border-top:1px solid var(--jl-rule);padding-top:18px}
+.coolers :is(button,a):focus-visible,.coolers #variants input:focus-visible+.option {outline-color:var(--jl-pink)}
+@media(max-width:500px){.coolers .intro h1 {font-size:clamp(2rem,9.6vw,2.8rem)}}
+
+/* Keep the year with Midnight on narrow cards and in the detail view. */
+#grid button[value="midnight"] strong,
+#detail-art[src*="midnight-26"] + #detail-name {text-wrap:balance}

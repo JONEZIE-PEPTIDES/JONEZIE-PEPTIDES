@@ -42,11 +42,28 @@
   function quote(items = cart(), offer = promo()) { return rules.quote(items,catalog(),offer); }
   function markup(item, {support=true,quantity=1,items=cart()}={}) {
     const price = rules.displayPrice(item,catalog(),items,promo());
+    return formatPrice(price, quantity, support);
+  }
+  // Isolated preview prices. The cart is always validated with the original catalog.
+  // Only a string escapes this scope. No order eligibility or saved item changes.
+  function previewMarkup(item, {support=true}={}) {
+    const data = catalog();
+    const product = data.products.find(p => p.slug === item.slug);
+    if (!product?.hideUntilNewImage || !window.jonezieCanPreview?.(product)) return '';
+    const option = product.options.find(o => o.code === item.code);
+    if (!option?.[item.packKey]) return '';
+    const row = {slug: product.slug, category: product.category, name: product.name,
+      automaticDiscountEligible: product.automaticDiscountEligible, options: [option]};
+    const displayData = {...data, products: data.products.map(p => p === product ? row : p)};
+    const price = rules.displayPrice(item, displayData, cart(), promo());
+    return formatPrice(price, 1, support);
+  }
+  function formatPrice(price, quantity, support) {
     const original = rules.money(price.regularCents * quantity), current = rules.money(price.currentCents * quantity);
     if (!price.bps) return `<span class="tier-pricing"><strong class="tier-current" aria-label="Current price ${current}">${current}</strong></span>`;
     return `<div class="tier-pricing"><div class="tier-price-row"><s class="tier-original" aria-label="Original price ${original}">${original}</s><span class="tier-current-group"><strong class="tier-current" aria-label="Current price ${current}">${current}</strong><span class="tier-discount">${Math.round(price.bps / 100)}% off</span></span></div>${support && price.support ? `<p class="tier-support">${price.support.replace(/&/g,'&amp;')}</p>`:''}</div>`;
   }
-  window.JONEZIE_STOREFRONT = { rules,catalog,cart,quote,promo,getCode,saveCode,markup,partners };
+  window.JONEZIE_STOREFRONT = { rules,catalog,cart,quote,promo,getCode,saveCode,markup,previewMarkup,partners };
   fetch('affiliate-codes.json?v=20261208',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
     for(const entry of data.activeCodes || []) if (/^[A-Z0-9_-]{4,32}$/.test(entry.code) && /^[A-Za-z0-9_-]{4,128}$/.test(entry.refCode)) partners.set(entry.code,entry.refCode);
     window.dispatchEvent(new CustomEvent('jonezie:pricing-updated'));

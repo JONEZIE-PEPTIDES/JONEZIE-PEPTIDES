@@ -56,7 +56,6 @@
     ['B12 10000mcg 10ml', '10,000mcg / 10ml', 18.80342, 150.42735, 188.03419],
     ['Cagrilintide2.5mg+Semaglutide2.5mg', '5mg', 46, 321.28, 380.8],
     ['Cagrilintide5mg+Semaglutide5mg', '10mg', 77.625, 542.16, 642.6],
-    ['HMG', '75iu', 34.5, 240.96, 285.6],
     ['cerebrolysin', '60mg', 31.625, 220.88, 261.8],
     ['Cagrilintide', '5mg', 63.25, 441.76, 523.6],
     ['Cagrilintide', '10mg', 92, 642.56, 761.6],
@@ -76,7 +75,6 @@
     ['NAD', '500mg', 34.5, 240.96, 285.6],
     ['NAD', '1000mg', 69, 481.92, 571.2],
     ['GLOW STACK (BPC 157 10mg+GHK-CU 50mg+TB500 10mg)', '70mg', 86.25, 602.4, 714],
-    ['Survodutide', '10mg', 135.125, 943.76, 1118.6],
     ['SLU-PP-322', '5mg', 57.5, 401.6, 476],
     ['IGF-1LR3', '0.1mg', 20.125, 140.56, 166.6],
     ['IGF-1LR3', '1mg', 97.75, 682.72, 809.2],
@@ -84,7 +82,6 @@
     ['VIP', '10mg', 69, 481.92, 571.2],
     ['GHRP-6 Acetate', '5mg', 14.375, 100.4, 119],
     ['GHRP-6 Acetate', '10mg', 24.15, 168.672, 199.92],
-    ['Mazdutide', '10mg', 92, 642.56, 761.6],
     ['Thymalin', '10mg', 28.75, 200.8, 238],
     ['DSIP', '5mg', 23, 160.64, 190.4],
     ['DSIP', '15mg', 46, 321.28, 380.8],
@@ -250,7 +247,6 @@
     'bac water': 'Support',
     'cagrilintide2.5mg+semaglutide2.5mg': 'Metabolic',
     'cagrilintide5mg+semaglutide5mg': 'Metabolic',
-    hmg: 'Growth',
     cerebrolysin: 'Cognitive',
     cagrilintide: 'Metabolic',
     'ara-290': 'Recovery',
@@ -262,13 +258,11 @@
     ipamorelin: 'Growth',
     nad: 'Cellular',
     'glow stack (bpc 157 10mg+ghk-cu 50mg+tb500 10mg)': 'Aesthetics',
-    survodutide: 'Metabolic',
     'slu-pp-322': 'Metabolic',
     'igf-1lr3': 'Growth',
     vip: 'Cognitive',
     foxo4: 'Cellular',
     'ghrp-6 acetate': 'Growth',
-    mazdutide: 'Metabolic',
     thymalin: 'Cellular',
     dsip: 'Cognitive',
     'thymosin alpha-1': 'Recovery',
@@ -363,10 +357,10 @@
 
   function inferCategory(rawName) {
     const name = String(rawName || '').toLowerCase();
-    if (name.includes('semaglutide') || name.includes('tirzepatide') || name.includes('retatrutide') || name.includes('cagrilintide') || name.includes('survodutide') || name.includes('mazdutide') || name.includes('aod') || name.includes('slu-pp')) return 'Metabolic';
+    if (name.includes('semaglutide') || name.includes('tirzepatide') || name.includes('retatrutide') || name.includes('cagrilintide') || name.includes('aod') || name.includes('slu-pp')) return 'Metabolic';
     if (name.includes('ghk') || name.includes('snap') || name.includes('kpv') || name.includes('mt-1') || name.includes('mt-2')) return 'Aesthetics';
     if (name.includes('tb500') || name.includes('bpc') || name.includes('tesamorelin') || name.includes('thymosin alpha')) return 'Recovery';
-    if (name.includes('ghrp') || name.includes('hcg') || name.includes('hmg') || name.includes('ipamorelin') || name.includes('igf') || name.includes('cjc')) return 'Growth';
+    if (name.includes('ghrp') || name.includes('hcg') || name.includes('ipamorelin') || name.includes('igf') || name.includes('cjc')) return 'Growth';
     if (name.includes('semax') || name.includes('selank') || name.includes('dsip') || name.includes('pinealon') || name.includes('vip') || name.includes('cerebrolysin') || name.includes('oxytocin')) return 'Cognitive';
     if (name.includes('nad') || name.includes('ss-31') || name.includes('mots') || name.includes('epithalon') || name.includes('thymalin') || name.includes('pnc')) return 'Cellular';
     return 'Support';

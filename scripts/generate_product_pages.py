@@ -59,6 +59,7 @@ def main() -> None:
         products = [product for product in products if product["slug"] in requested]
     expected_files = {f"{product['slug']}.html" for product in products}
 
+    expected_files.update({"mini-retro-coolers.html", "hmg.html", "mazdutide.html", "survodutide.html"})
     OUTPUT_DIR.mkdir(exist_ok=True)
     if not args.slug:
         for existing in OUTPUT_DIR.glob("*.html"):
@@ -246,7 +247,8 @@ def render_product_page(*, template: str, product: dict, product_content: dict, 
     html = replace_wrapped(r'(<p class="product-intro" data-product-description>).*?(</p>)', escape(hero_summary))
     html = re.sub(
         r'<img data-product-hero-image src=".*?" alt=".*?" />',
-        f'<img data-product-hero-image src="{image_src}" alt="{image_alt}" />',
+        f'<noscript><img src="{image_src}" alt="{image_alt}" /></noscript>'
+        f'<img data-product-hero-image hidden width="740" height="740" alt="{image_alt}" />',
         html,
         count=1,
     )

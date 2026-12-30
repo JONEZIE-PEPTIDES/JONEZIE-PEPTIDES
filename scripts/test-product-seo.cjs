@@ -4,7 +4,7 @@ const catalog = require('./build-pricing-catalog.cjs')();
 const rules = require('../store-pricing.js');
 const window = { JONEZIE_CATALOG: catalog, JONEZIE_PRICING: rules };
 const context = vm.createContext({ window, console });
-for (const file of ['product-content.js', 'site-library.js', 'product-seo.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
+for (const file of ['new-label-products.js', 'product-content.js', 'site-library.js', 'product-seo.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
 test('every published product uses matching static/runtime schema and trusted public variant prices', () => {
   let variants = 0;
   for (const product of catalog.products) {

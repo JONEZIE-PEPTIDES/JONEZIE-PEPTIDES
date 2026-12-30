@@ -127,3 +127,13 @@
 
 .why-story-page :is(.why-hero, .why-founder) { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .why-story-page .why-benefit-card { background: var(--panel); box-shadow: none; }
+
+.why-jonezie-page .why-story-page .why-hero h1 {font:400 clamp(2.35rem,4.5vw,4.45rem)/1.07 var(--jl-serif);letter-spacing:-.045em;color:var(--jl-cream)}
+.why-jonezie-page .why-story-page .why-hero h1 span:last-child {color:var(--jl-mint)}
+.why-jonezie-page .why-story-page h2 {font:var(--jl-heading);color:var(--jl-cream);letter-spacing:-.04em}
+.why-jonezie-page .why-story-page :is(.why-story,.why-benefits,.why-founder,.why-closing) {border-top:1px solid var(--jl-rule)}
+.why-jonezie-page .why-story-page .why-kicker {font:var(--jl-label);color:var(--jl-mint)}
+.why-jonezie-page .why-story-page .why-benefit-card {background:transparent;border:0;border-top:1px solid var(--jl-rule);border-radius:0;padding:24px 0}
+.why-jonezie-page .why-story-page .why-benefit-grid {column-gap:clamp(20px,4vw,60px)}
+.why-jonezie-page .why-story-page .why-actions a.button.primary {background:var(--jl-mint);color:var(--jl-deep);border-color:transparent;box-shadow:none}
+.why-jonezie-page .why-story-page .why-actions a.button.secondary {border-radius:var(--jl-radius);background:transparent;border-color:#678e7c;color:var(--jl-cream)}

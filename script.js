@@ -240,48 +240,114 @@ function getCatalogCardSelection(product, strength, stock, format) {
   return pack ? { option, pack } : null;
 }
 
-function renderShopCard(product, selectionOverride = undefined) {
-    const selection = selectionOverride === undefined ? getFeaturedQuickAdd(product) : selectionOverride;
-    const canAdd = selection && String(selection.option.inventoryStatus || 'in_stock').toLowerCase() === 'in_stock';
-    const pricing = renderCardPricing(product, selection?.pack.price, selection);
-    const imageSrc = getImageSrc(product.cardImage || product.image);
-    const fallbackImageSrc = `${PRODUCT_FALLBACK_IMAGE}?v=${IMAGE_ASSET_VERSION}`;
-    const loadingMode = 'lazy';
-    const fetchPriority = 'low';
-    const imageDimensions = product.hasUpdatedLabel ? 'width="768" height="768"' : '';
-    const productUrl = getProductUrl(product.slug);
-    const title = getCardTitle(product);
-    const selectionLabel = selection
-      ? `${selection.option.mgOption} · ${selection.pack.label}${canAdd ? '' : ` · ${String(selection.option.inventoryStatus || '').toLowerCase() === 'backorder' ? 'Backorder' : 'Sold out'}`}`
-      : getCardStockLabel(product);
-    return `
-      <article class="product-card featured-shop-card ${getAccent(product.category)}" data-updated-label="${Boolean(product.hasUpdatedLabel)}">
-      <a class="featured-card-image" data-product-slug="${escapeHtml(product.slug)}" href="${productUrl}" aria-label="View ${escapeHtml(title)} options">
-        ${product.hasUpdatedLabel ? '<div class="product-card-media">' : ''}
-        <img src="${imageSrc}" ${imageDimensions} alt="${escapeHtml(product.name)} product visual" loading="${loadingMode}" decoding="async" fetchpriority="${fetchPriority}" onerror="this.onerror=null;this.src='${fallbackImageSrc}'" />
-        ${product.hasUpdatedLabel ? '</div>' : ''}
-      </a>
-      <div class="product-copy">
-        <a class="featured-card-name" data-product-slug="${escapeHtml(product.slug)}" href="${productUrl}"><h3>${escapeHtml(title)}</h3></a>
-        <p class="featured-card-selection">${escapeHtml(selectionLabel)}</p>
-        <div class="product-top product-top-price">${pricing}</div>
-        <div class="featured-card-actions">
-          ${canAdd ? `<button type="button" data-featured-add="${escapeHtml(product.slug)}" data-option-code="${escapeHtml(selection.option.code)}" data-pack-key="${escapeHtml(selection.pack.key)}" aria-label="Add ${escapeHtml(title)}, ${escapeHtml(selectionLabel)}, to cart">+ Add to cart</button>` : ''}
-          <a data-product-slug="${escapeHtml(product.slug)}" href="${productUrl}">View options <span aria-hidden="true">&rarr;</span></a>
-        </div>
+// Retain the selected variant when the shared cart or pricing layer refreshes.
+const cardChoices = new Map();
+
+function renderShopCard(product, selectionOverride) {
+  const format = document.querySelector('[data-catalog-format]')?.value || '';
+  const stock = document.querySelector('[data-catalog-stock]')?.value || '';
+  const strength = document.querySelector('[data-catalog-strength]')?.value || '';
+  const choices = product.options.filter(option =>
+    (!stock || (option.inventoryStatus || 'in_stock') === stock) &&
+    (!strength || option.mgOption === strength) &&
+    (!format || parsePrice(option[format]) > 0));
+  // When all strengths are sold out, lead with an exact image if one exists.
+  const fallback = choices.every(o => o.inventoryStatus === 'sold_out')
+    ? choices.find(o => window.jonezieStudioPhoto?.(o)) : null;
+  const chosen = choices.find(o => o.code === cardChoices.get(product.slug)) || fallback;
+  const selection = (chosen && getCatalogCardSelection(product, chosen.mgOption, stock, format)) ||
+    selectionOverride || getFeaturedQuickAdd(product) || getCatalogCardSelection(product, strength, stock, format);
+  const option = selection?.option || choices[0];
+  const status = option?.inventoryStatus || 'in_stock';
+  const preview = Boolean(product.hideUntilNewImage);
+  const view = window.jonezieVialView?.(product.slug, option);
+  const canAdd = !preview && selection && status === 'in_stock';
+  const stockLabel = preview ? 'Preview only' : canAdd ? 'In stock' : status === 'backorder' ? 'Backorder' : 'Sold out';
+  const title = escapeHtml(getCardTitle(product));
+  const photo = window.jonezieStudioPhoto?.(option);
+  const imageSrc = getImageSrc(photo || product.cardImage || product.image);
+  const productUrl = getProductUrl(product.slug);
+  const variantUrl = selection ? productUrl + '?variant=' + encodeURIComponent(option.code) +
+    '&amp;pack=' + encodeURIComponent(selection.pack.key) : productUrl;
+  const price = !selection ? '' : preview
+    ? window.JONEZIE_STOREFRONT.previewMarkup({slug:product.slug, code:option.code, packKey:selection.pack.key})
+    : renderCardPricing(product, selection.pack.price, selection);
+  const formatText = selection?.pack.label || 'Single Vial';
+  const picker = choices.length > 1
+    ? `<label class="card-choice"><span>Strength</span>
+         <select data-card-choice="${escapeHtml(product.slug)}" aria-label="${title} strength">
+           ${choices.map(o => `<option value="${escapeHtml(o.code)}"${o === option ? ' selected' : ''}>${escapeHtml(o.mgOption)}</option>`).join('')}
+         </select>
+       </label>`
+    : `<p class="card-choice">${escapeHtml(option?.mgOption)} · ${formatText}</p>`;
+  return `<article class="product-card featured-shop-card studio-card" data-updated-label="${Boolean(product.hasUpdatedLabel)}">
+    <a class="featured-card-image" data-product-slug="${product.slug}" href="${variantUrl}" aria-label="View ${title} options">
+      <div class="product-card-media">
+        <img src="${imageSrc}" width="768" height="768" alt="${escapeHtml(view?.caption || product.name)}${view?.pending ? ' · Image pending' : ''}"
+          loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${getImageSrc(PRODUCT_FALLBACK_IMAGE)}'">
+        ${!photo && product.options.length > 1 ? '<span class="sample-photo">Representative image</span>' : ''}
       </div>
-      </article>`;
+    </a>
+    <div class="product-copy">
+      <a class="featured-card-name" data-product-slug="${product.slug}" href="${variantUrl}">
+        <h3>${title}</h3>
+        ${canAdd ? '<span class="card-details-link">View details <span aria-hidden="true">→</span></span>' : ''}
+      </a>
+      ${picker}
+      <div class="card-quote" aria-live="polite">
+        <div>${price}</div><span class="stock-note${canAdd ? ' is-in-stock' : ''}">${stockLabel}</span>
+      </div>
+      <div class="featured-card-actions">
+        ${canAdd ? `<button type="button" data-featured-add="${product.slug}" data-option-code="${escapeHtml(option.code)}"
+          data-pack-key="${selection.pack.key}" aria-label="Add ${title}, ${escapeHtml(option.mgOption)}, ${formatText}, to cart">Add to cart${formatText === 'Single Vial' ? '' : ' · ' + formatText}</button>`
+        : `<a data-product-slug="${product.slug}" href="${variantUrl}">${status === 'backorder' ? 'View backorder details' : 'View details'} →</a>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+function defaultCardOrder(list) {
+  const order = ['retatrutide','tirzepatide','semaglutide'];
+  const head = order.map(slug => list.find(item => item.slug === slug)).filter(Boolean);
+  const rest = list.filter(item => !order.includes(item.slug));
+  const mt1 = rest.find(item => item.slug === 'mt-1'), mt2 = rest.find(item => item.slug === 'mt-2');
+  if (mt1 && mt2) {
+    const at = Math.min(rest.indexOf(mt1),rest.indexOf(mt2));
+    const others = rest.filter(item => item !== mt1 && item !== mt2);
+    others.splice(at,0,mt1,mt2);
+    return head.concat(others);
+  }
+  return head.concat(rest);
 }
 
 function renderFeatured() {
   const grid = document.querySelector('[data-featured-grid]');
   if (!grid || !catalogData) return;
-  grid.innerHTML = (catalogData.featured || []).filter((product) => product && !product.hideUntilNewImage)
+  const lead = ['bac-water', 'cjc-1295-without-dac', 'retatrutide', 'eloralintide'];
+  const rank = p => lead.includes(p.slug) ? lead.indexOf(p.slug) : lead.length;
+  grid.innerHTML = defaultCardOrder((catalogData.featured || []).filter(product => product && !product.hideUntilNewImage)
+    .concat((catalogData.products || []).filter(p => p.hideUntilNewImage && window.jonezieCanPreview?.(p)))
+    .sort((a,b) => rank(a) - rank(b)))
     .map((product) => renderShopCard(product)).join('');
 }
 
 function bindShopCardQuickAdds(grid) {
   if (!grid) return;
+  grid.addEventListener('change', event => {
+    const select = event.target.closest('[data-card-choice]');
+    if (!select) return;
+    const slug = select.dataset.cardChoice;
+    const product = [...(catalogData.featured || []), ...(catalogData.products || [])].find(item => item.slug === slug);
+    if (!product) return;
+    cardChoices.set(slug, select.value);
+    const card = select.closest('.studio-card');
+    const template = document.createElement('template');
+    template.innerHTML = renderShopCard(product);
+    const next = template.content.firstElementChild;
+    card.replaceWith(next);
+    bindProductClickTracking(next);
+    next.querySelector('select')?.focus({preventScroll: true});
+  });
   grid.addEventListener('click', (event) => {
     const button = event.target.closest('[data-featured-add]');
     if (!button || !grid.contains(button)) return;
@@ -301,14 +367,19 @@ function bindShopCardQuickAdds(grid) {
       unitPrice: parsePrice(pack.price),
       unitPriceDisplay: pack.price,
       quantity: 1,
-      image: product.image,
+      image: window.jonezieStudioPhoto?.(option) || product.image,
       inventoryStatus: 'in_stock',
       backorderNote: ''
     };
     addItemToCart(item);
     window.JONEZIE_ANALYTICS?.addToCart(item);
-    button.textContent = 'Added to cart';
-    window.setTimeout(() => { if (button.isConnected) button.textContent = '+ Add to cart'; }, 1400);
+    const current = grid.querySelector(`[data-featured-add="${CSS.escape(product.slug)}"]`);
+    if (current) {
+      const text = current.textContent;
+      current.textContent = 'Added to cart ✓';
+      current.focus({preventScroll: true});
+      window.setTimeout(() => { if (current.isConnected) current.textContent = text; }, 1400);
+    }
   });
 }
 
@@ -321,7 +392,7 @@ function renderCatalog() {
   const format = document.querySelector('[data-catalog-format]')?.value || '';
   const products = [...(catalogData.products || [])]
     .filter((product) => {
-      if (product.hideUntilNewImage) return false;
+      if (product.hideUntilNewImage && (stock || !window.jonezieCanPreview?.(product))) return false;
       const options = product.options || [];
       const searchTerms = [getCardTitle(product), product.name, product.sourceName, product.slug, ...(product.searchAliases || []), ...options.map((option) => option.mgOption)]
         .filter(Boolean).join(' ').toLowerCase();
@@ -339,14 +410,15 @@ function renderCatalog() {
     grid.innerHTML = '<div class="catalog-empty"><h2>No products found</h2><p>Try a different name, strength, or filter.</p></div>';
     return;
   }
-  grid.innerHTML = products.map((product) =>
+  const cards = search || strength || stock || format ? products : defaultCardOrder(products);
+  grid.innerHTML = cards.map((product) =>
     renderShopCard(product, getCatalogCardSelection(product, strength, stock, format))).join('');
 }
 
 function initCatalogControls() {
   const strengthSelect = document.querySelector('[data-catalog-strength]');
   if (!strengthSelect || !catalogData) return;
-  const strengths = [...new Set((catalogData.products || []).filter((product) => !product.hideUntilNewImage).flatMap((product) =>
+  const strengths = [...new Set((catalogData.products || []).filter((product) => !product.hideUntilNewImage || window.jonezieCanPreview?.(product)).flatMap((product) =>
     (product.options || []).map((option) => option.mgOption).filter(Boolean)))];
   strengths.sort((a, b) => (parsePrice(a) || 0) - (parsePrice(b) || 0) || a.localeCompare(b));
   strengthSelect.insertAdjacentHTML('beforeend', strengths.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join(''));
@@ -388,7 +460,7 @@ function handlePromoUpdated(event) {
 
 function renderCounts() {
   if (!catalogData) return;
-  const visibleProducts = (catalogData.products || []).filter((product) => !product.hideUntilNewImage);
+  const visibleProducts = (catalogData.products || []).filter((product) => !product.hideUntilNewImage || window.jonezieCanPreview?.(product));
   document.querySelectorAll('[data-total-products]').forEach((node) => {
     node.textContent = String(visibleProducts.length);
   });
